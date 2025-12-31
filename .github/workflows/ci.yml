@@ -48,3 +48,7 @@ jobs:
           tests/test_guide_challenge.py
           tests/test_guide_challenge_figure.py
           tests/test_shortlist_art.py
+          tests/test_donor_source.py
+          tests/test_donor_policies.py
+          tests/test_donor_inference.py
+          tests/test_donor_results.py
