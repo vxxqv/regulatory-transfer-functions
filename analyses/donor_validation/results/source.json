@@ -1,0 +1,2396 @@
+{
+  "protocol_commit": "90cfb614a0223183545aa205318881c01a51956f",
+  "url": "https://genome-scale-tcell-perturb-seq.s3.amazonaws.com/marson2025_data/GWCD4i.DE_stats.by_donors.h5mu",
+  "source_bytes": 16866278447,
+  "etag": "1f405d8c2d202c6e845c1d11e59f2e47-2011",
+  "source_documentation": "https://virtualcellmodels.cziscience.com/dataset/genome-scale-tcell-perturb-seq",
+  "upstream_selection_code": "https://github.com/emdann/GWT_perturbseq_analysis_2025/blob/aa5c84a973c0e1a090b0072dc5b080bf7fbbed38/src/3_DE_analysis/donor_robustness/get_donor_robustness_expanded_set.ipynb",
+  "upstream_donor_model": "https://github.com/emdann/GWT_perturbseq_analysis_2025/blob/aa5c84a973c0e1a090b0072dc5b080bf7fbbed38/src/3_DE_analysis/donor_robustness/get_donor_robustness.py",
+  "upstream_ascertainment": "Expanded source panel selected using pooled total DE genes >30 and targeted cells >50.",
+  "upstream_checked_target_states": 4880,
+  "upstream_rule_exceptions": 0,
+  "upstream_state_counts": {
+    "Rest": 1584,
+    "Stim8hr": 1694,
+    "Stim48hr": 1602
+  },
+  "source_selection_scope": "Targets and states represented in the published donor object, within one study.",
+  "threshold": "finite stored adjusted P <0.10; exclude exact target Ensembl ID",
+  "target_ids": "All released targets and assay features are unique Ensembl genes within the appropriate axes. Unique symbols were cross-checked, including absent cis features.",
+  "different_symbols_for_same_stable_id": [
+    {
+      "target": "ENSG00000116922",
+      "symbol": "AIRIM",
+      "cis_axis_symbol": "C1orf109"
+    },
+    {
+      "target": "ENSG00000162148",
+      "symbol": "SAXO4",
+      "cis_axis_symbol": "PPP1R32"
+    },
+    {
+      "target": "ENSG00000165118",
+      "symbol": "QNG1",
+      "cis_axis_symbol": "C9orf64"
+    },
+    {
+      "target": "ENSG00000183354",
+      "symbol": "BRD10",
+      "cis_axis_symbol": "KIAA2026"
+    }
+  ],
+  "pairs": {
+    "AB": "CE0006864_CE0008162",
+    "AC": "CE0006864_CE0008678",
+    "AD": "CE0006864_CE0010866",
+    "BC": "CE0008162_CE0008678",
+    "BD": "CE0008162_CE0010866",
+    "CD": "CE0008678_CE0010866"
+  },
+  "assayed_genes_per_modality": 10273,
+  "selected_adjusted_p_layer_bytes": 2406265336,
+  "metadata_and_independent_check_bytes": 36247967,
+  "rows": 46638,
+  "observed_rows": 29279,
+  "targets": 2591,
+  "controls_or_ambiguous_rows": 0,
+  "conflicting_duplicates": 0,
+  "invariant_obs_across_pairs": {
+    "n_downstream": true,
+    "ontarget_effect_size": true,
+    "target_baseMean": true,
+    "n_cells_target": true
+  },
+  "published_columns": "Source obs values for audit only. Inherited fields are excluded from scoring and eligibility.",
+  "cis": "Pair-specific log FC was not extracted because the secondary logistic rule already lacked control-only expression. cis_on_axis and cis_padj distinguish measured, untested and absent cis features.",
+  "expr": "No pair-specific control-only baseline was available. obs/target_baseMean was inherited. The layer baseMean is a model-wide normalized mean across samples.",
+  "missing": "A missing donor row or row without any finite non-cis test has a missing count. Zero requires at least one finite non-cis adjusted P.",
+  "independent_check": "First 12 rows per pair/state in SHA-256 order of pair|target|state, compared with direct HDF5 per-gene masking and the reported obs count.",
+  "per_pair_state": [
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1581
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "source_rows": 1602,
+      "not_in_modality": 989,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1599
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1686
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1584
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "source_rows": 1602,
+      "not_in_modality": 989,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1598
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1692
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1582
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "source_rows": 1602,
+      "not_in_modality": 989,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1599
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1692
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1584
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "source_rows": 1601,
+      "not_in_modality": 990,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1595
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1690
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1584
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "source_rows": 1602,
+      "not_in_modality": 989,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1602
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1694
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "source_rows": 1584,
+      "not_in_modality": 1007,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 180,
+      "pair_matrix_count_differs_from_obs": 1581
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "source_rows": 1602,
+      "not_in_modality": 989,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 150,
+      "pair_matrix_count_differs_from_obs": 1598
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "source_rows": 1694,
+      "not_in_modality": 897,
+      "no_finite_distal": 0,
+      "cis_absent_from_assayed_genes": 166,
+      "pair_matrix_count_differs_from_obs": 1692
+    }
+  ],
+  "checked_rows": [
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000179941",
+      "source_row": 4469,
+      "tested_distal": 10268,
+      "cis_padj": 5.468482183885604e-11,
+      "distal_count": 97,
+      "obs_n_downstream": 43
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000148690",
+      "source_row": 772,
+      "tested_distal": 10206,
+      "cis_padj": 3.5966855896750792e-09,
+      "distal_count": 26,
+      "obs_n_downstream": 32
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000134107",
+      "source_row": 367,
+      "tested_distal": 9835,
+      "cis_padj": 1.422080051640638e-65,
+      "distal_count": 206,
+      "obs_n_downstream": 464
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000236287",
+      "source_row": 542,
+      "tested_distal": 2503,
+      "cis_padj": null,
+      "distal_count": 135,
+      "obs_n_downstream": 57
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000062725",
+      "source_row": 3631,
+      "tested_distal": 7563,
+      "cis_padj": 4.510525898253695e-16,
+      "distal_count": 28,
+      "obs_n_downstream": 30
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000163832",
+      "source_row": 1728,
+      "tested_distal": 9850,
+      "cis_padj": 0.6800910027191944,
+      "distal_count": 25,
+      "obs_n_downstream": 72
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000141401",
+      "source_row": 4203,
+      "tested_distal": 10272,
+      "cis_padj": 0.0266541667263982,
+      "distal_count": 4,
+      "obs_n_downstream": 1144
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000141378",
+      "source_row": 3249,
+      "tested_distal": 10272,
+      "cis_padj": 0.7203712660477299,
+      "distal_count": 11,
+      "obs_n_downstream": 85
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000141027",
+      "source_row": 2074,
+      "tested_distal": 9290,
+      "cis_padj": 4.593062846310885e-58,
+      "distal_count": 747,
+      "obs_n_downstream": 1698
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000120948",
+      "source_row": 1365,
+      "tested_distal": 4039,
+      "cis_padj": null,
+      "distal_count": 40,
+      "obs_n_downstream": 181
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000128463",
+      "source_row": 4199,
+      "tested_distal": 9073,
+      "cis_padj": 2.05968862827164e-30,
+      "distal_count": 68,
+      "obs_n_downstream": 60
+    },
+    {
+      "pair": "AB",
+      "state": "Rest",
+      "target": "ENSG00000112984",
+      "source_row": 755,
+      "tested_distal": 941,
+      "cis_padj": null,
+      "distal_count": 29,
+      "obs_n_downstream": 322
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000167797",
+      "source_row": 1077,
+      "tested_distal": 10272,
+      "cis_padj": 1.0570955832485862e-14,
+      "distal_count": 2,
+      "obs_n_downstream": 56
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000172732",
+      "source_row": 3915,
+      "tested_distal": 10021,
+      "cis_padj": 0.0005716352116375,
+      "distal_count": 19,
+      "obs_n_downstream": 31
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000182247",
+      "source_row": 2786,
+      "tested_distal": 10045,
+      "cis_padj": 0.0005094359700198,
+      "distal_count": 424,
+      "obs_n_downstream": 1523
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000154265",
+      "source_row": 3511,
+      "tested_distal": 10272,
+      "cis_padj": 0.000202593541003,
+      "distal_count": 0,
+      "obs_n_downstream": 32
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000100104",
+      "source_row": 4842,
+      "tested_distal": 4518,
+      "cis_padj": 2.586417015918533e-23,
+      "distal_count": 30,
+      "obs_n_downstream": 132
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000084093",
+      "source_row": 1849,
+      "tested_distal": 10253,
+      "cis_padj": 0.1584896168650474,
+      "distal_count": 110,
+      "obs_n_downstream": 186
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000110042",
+      "source_row": 6,
+      "tested_distal": 10225,
+      "cis_padj": null,
+      "distal_count": 572,
+      "obs_n_downstream": 187
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000172315",
+      "source_row": 232,
+      "tested_distal": 10223,
+      "cis_padj": 7.070395057143893e-06,
+      "distal_count": 36,
+      "obs_n_downstream": 77
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000243667",
+      "source_row": 243,
+      "tested_distal": 10034,
+      "cis_padj": 0.6792098758136204,
+      "distal_count": 25,
+      "obs_n_downstream": 45
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000213079",
+      "source_row": 891,
+      "tested_distal": 8164,
+      "cis_padj": 1.1283322390142028e-25,
+      "distal_count": 31,
+      "obs_n_downstream": 58
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000168061",
+      "source_row": 881,
+      "tested_distal": 10272,
+      "cis_padj": 4.363607848994389e-07,
+      "distal_count": 2,
+      "obs_n_downstream": 36
+    },
+    {
+      "pair": "AB",
+      "state": "Stim8hr",
+      "target": "ENSG00000114850",
+      "source_row": 2154,
+      "tested_distal": 10272,
+      "cis_padj": 1.0842141199127262e-118,
+      "distal_count": 4,
+      "obs_n_downstream": 30
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000176476",
+      "source_row": 4824,
+      "tested_distal": 10242,
+      "cis_padj": 4.232135272701438e-11,
+      "distal_count": 3805,
+      "obs_n_downstream": 4868
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000124587",
+      "source_row": 2112,
+      "tested_distal": 10272,
+      "cis_padj": 0.0065652612611092,
+      "distal_count": 0,
+      "obs_n_downstream": 79
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000125447",
+      "source_row": 1208,
+      "tested_distal": 10272,
+      "cis_padj": 0.0543582634695147,
+      "distal_count": 2,
+      "obs_n_downstream": 174
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000165525",
+      "source_row": 4260,
+      "tested_distal": 10272,
+      "cis_padj": 3.879369771614137e-06,
+      "distal_count": 2,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000075426",
+      "source_row": 4081,
+      "tested_distal": 10265,
+      "cis_padj": 2.085886054981932e-07,
+      "distal_count": 23,
+      "obs_n_downstream": 197
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000130348",
+      "source_row": 4244,
+      "tested_distal": 10272,
+      "cis_padj": 1.9976659711923128e-06,
+      "distal_count": 5,
+      "obs_n_downstream": 268
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000148459",
+      "source_row": 2125,
+      "tested_distal": 10272,
+      "cis_padj": 0.2344200385526292,
+      "distal_count": 0,
+      "obs_n_downstream": 112
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000113615",
+      "source_row": 658,
+      "tested_distal": 6202,
+      "cis_padj": 0.0100091164231081,
+      "distal_count": 36,
+      "obs_n_downstream": 63
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000112651",
+      "source_row": 1103,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 30,
+      "obs_n_downstream": 505
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000125877",
+      "source_row": 4549,
+      "tested_distal": 8123,
+      "cis_padj": 4.632722264620108e-17,
+      "distal_count": 28,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000100764",
+      "source_row": 1455,
+      "tested_distal": 4855,
+      "cis_padj": 0.1587474909612553,
+      "distal_count": 76,
+      "obs_n_downstream": 121
+    },
+    {
+      "pair": "AB",
+      "state": "Stim48hr",
+      "target": "ENSG00000091157",
+      "source_row": 647,
+      "tested_distal": 4316,
+      "cis_padj": null,
+      "distal_count": 228,
+      "obs_n_downstream": 149
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000163872",
+      "source_row": 378,
+      "tested_distal": 3857,
+      "cis_padj": null,
+      "distal_count": 253,
+      "obs_n_downstream": 511
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000168924",
+      "source_row": 183,
+      "tested_distal": 10130,
+      "cis_padj": 0.5260005285992653,
+      "distal_count": 87,
+      "obs_n_downstream": 37
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000160050",
+      "source_row": 777,
+      "tested_distal": 7470,
+      "cis_padj": 0.306990130980336,
+      "distal_count": 898,
+      "obs_n_downstream": 417
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000175595",
+      "source_row": 3465,
+      "tested_distal": 9655,
+      "cis_padj": 0.0241240448148956,
+      "distal_count": 172,
+      "obs_n_downstream": 256
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000149930",
+      "source_row": 920,
+      "tested_distal": 6714,
+      "cis_padj": 0.0012372447670586,
+      "distal_count": 1012,
+      "obs_n_downstream": 164
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000136997",
+      "source_row": 2611,
+      "tested_distal": 1757,
+      "cis_padj": null,
+      "distal_count": 23,
+      "obs_n_downstream": 38
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000104205",
+      "source_row": 352,
+      "tested_distal": 10272,
+      "cis_padj": 0.9998001415321762,
+      "distal_count": 25,
+      "obs_n_downstream": 39
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000164985",
+      "source_row": 177,
+      "tested_distal": 10272,
+      "cis_padj": 6.051270728657975e-05,
+      "distal_count": 34,
+      "obs_n_downstream": 122
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000174718",
+      "source_row": 1533,
+      "tested_distal": 10272,
+      "cis_padj": 2.6739068438874836e-83,
+      "distal_count": 10,
+      "obs_n_downstream": 49
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000115523",
+      "source_row": 4745,
+      "tested_distal": 10272,
+      "cis_padj": 0.9262459765583716,
+      "distal_count": 0,
+      "obs_n_downstream": 52
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000142197",
+      "source_row": 918,
+      "tested_distal": 10272,
+      "cis_padj": 0.9997398480764962,
+      "distal_count": 1,
+      "obs_n_downstream": 988
+    },
+    {
+      "pair": "AC",
+      "state": "Rest",
+      "target": "ENSG00000139697",
+      "source_row": 4754,
+      "tested_distal": 2546,
+      "cis_padj": 0.0335796297574747,
+      "distal_count": 36,
+      "obs_n_downstream": 228
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000276234",
+      "source_row": 2793,
+      "tested_distal": 5677,
+      "cis_padj": 2.4108272574548408e-09,
+      "distal_count": 25,
+      "obs_n_downstream": 52
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000113163",
+      "source_row": 2989,
+      "tested_distal": 5409,
+      "cis_padj": 6.15322527386482e-11,
+      "distal_count": 79,
+      "obs_n_downstream": 82
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000166888",
+      "source_row": 880,
+      "tested_distal": 9873,
+      "cis_padj": 3.925205683915821e-35,
+      "distal_count": 19,
+      "obs_n_downstream": 232
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000105771",
+      "source_row": 3039,
+      "tested_distal": 8595,
+      "cis_padj": 1.8388159471242347e-09,
+      "distal_count": 494,
+      "obs_n_downstream": 940
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000130348",
+      "source_row": 1813,
+      "tested_distal": 10201,
+      "cis_padj": 1.6393784666387673e-15,
+      "distal_count": 30,
+      "obs_n_downstream": 95
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000115216",
+      "source_row": 3742,
+      "tested_distal": 10257,
+      "cis_padj": 0.0001317311635622,
+      "distal_count": 151,
+      "obs_n_downstream": 627
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000128590",
+      "source_row": 1413,
+      "tested_distal": 10272,
+      "cis_padj": 7.698823504206324e-13,
+      "distal_count": 7,
+      "obs_n_downstream": 117
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000187257",
+      "source_row": 2285,
+      "tested_distal": 7817,
+      "cis_padj": 7.896140199507635e-70,
+      "distal_count": 43,
+      "obs_n_downstream": 178
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000167118",
+      "source_row": 3717,
+      "tested_distal": 7012,
+      "cis_padj": 5.163024998633682e-07,
+      "distal_count": 40,
+      "obs_n_downstream": 437
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000173039",
+      "source_row": 4717,
+      "tested_distal": 5670,
+      "cis_padj": 2.74400379160964e-05,
+      "distal_count": 147,
+      "obs_n_downstream": 105
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000178562",
+      "source_row": 333,
+      "tested_distal": 6758,
+      "cis_padj": 1.0903353414302716e-52,
+      "distal_count": 364,
+      "obs_n_downstream": 1505
+    },
+    {
+      "pair": "AC",
+      "state": "Stim8hr",
+      "target": "ENSG00000149925",
+      "source_row": 719,
+      "tested_distal": 10258,
+      "cis_padj": null,
+      "distal_count": 45,
+      "obs_n_downstream": 233
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000113845",
+      "source_row": 1202,
+      "tested_distal": 4318,
+      "cis_padj": 3.82215119878309e-44,
+      "distal_count": 140,
+      "obs_n_downstream": 119
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000101457",
+      "source_row": 4083,
+      "tested_distal": 9137,
+      "cis_padj": 2.1489449270475936e-16,
+      "distal_count": 513,
+      "obs_n_downstream": 1903
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000126775",
+      "source_row": 563,
+      "tested_distal": 10272,
+      "cis_padj": 0.4933129982604897,
+      "distal_count": 2,
+      "obs_n_downstream": 266
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000166503",
+      "source_row": 3565,
+      "tested_distal": 9746,
+      "cis_padj": 8.889293615269488e-31,
+      "distal_count": 15,
+      "obs_n_downstream": 38
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000103522",
+      "source_row": 453,
+      "tested_distal": 6464,
+      "cis_padj": 3.89687821286617e-09,
+      "distal_count": 58,
+      "obs_n_downstream": 106
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000023287",
+      "source_row": 3281,
+      "tested_distal": 7300,
+      "cis_padj": 0.0449926124992647,
+      "distal_count": 146,
+      "obs_n_downstream": 580
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000108946",
+      "source_row": 3136,
+      "tested_distal": 10117,
+      "cis_padj": 5.409517975092826e-07,
+      "distal_count": 446,
+      "obs_n_downstream": 900
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000144736",
+      "source_row": 1223,
+      "tested_distal": 7570,
+      "cis_padj": 0.8885301918031101,
+      "distal_count": 114,
+      "obs_n_downstream": 46
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000106028",
+      "source_row": 3537,
+      "tested_distal": 6743,
+      "cis_padj": null,
+      "distal_count": 573,
+      "obs_n_downstream": 1363
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000100644",
+      "source_row": 3536,
+      "tested_distal": 7563,
+      "cis_padj": 0.0027065802646857,
+      "distal_count": 32,
+      "obs_n_downstream": 128
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000142871",
+      "source_row": 1967,
+      "tested_distal": 10008,
+      "cis_padj": null,
+      "distal_count": 219,
+      "obs_n_downstream": 111
+    },
+    {
+      "pair": "AC",
+      "state": "Stim48hr",
+      "target": "ENSG00000181885",
+      "source_row": 2332,
+      "tested_distal": 9361,
+      "cis_padj": null,
+      "distal_count": 61,
+      "obs_n_downstream": 318
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000188290",
+      "source_row": 1390,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 6,
+      "obs_n_downstream": 35
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000197779",
+      "source_row": 2741,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 0,
+      "obs_n_downstream": 44
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000135940",
+      "source_row": 517,
+      "tested_distal": 7365,
+      "cis_padj": 0.0012172657592803,
+      "distal_count": 1249,
+      "obs_n_downstream": 536
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000104205",
+      "source_row": 352,
+      "tested_distal": 10272,
+      "cis_padj": 0.4307382342362785,
+      "distal_count": 3,
+      "obs_n_downstream": 39
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000135677",
+      "source_row": 2418,
+      "tested_distal": 10272,
+      "cis_padj": 0.1839491806168672,
+      "distal_count": 0,
+      "obs_n_downstream": 369
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000161960",
+      "source_row": 1524,
+      "tested_distal": 9525,
+      "cis_padj": 1.30142551697382e-07,
+      "distal_count": 37,
+      "obs_n_downstream": 178
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000081721",
+      "source_row": 1897,
+      "tested_distal": 5320,
+      "cis_padj": 0.0110638985869892,
+      "distal_count": 652,
+      "obs_n_downstream": 1238
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000145388",
+      "source_row": 1919,
+      "tested_distal": 9878,
+      "cis_padj": 0.2627650483153102,
+      "distal_count": 47,
+      "obs_n_downstream": 55
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000106028",
+      "source_row": 2948,
+      "tested_distal": 9507,
+      "cis_padj": 0.2225630013737535,
+      "distal_count": 65,
+      "obs_n_downstream": 131
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000137601",
+      "source_row": 414,
+      "tested_distal": 10272,
+      "cis_padj": 0.4770617272194918,
+      "distal_count": 0,
+      "obs_n_downstream": 66
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000163590",
+      "source_row": 1377,
+      "tested_distal": 9696,
+      "cis_padj": 0.9578943686618682,
+      "distal_count": 2568,
+      "obs_n_downstream": 928
+    },
+    {
+      "pair": "AD",
+      "state": "Rest",
+      "target": "ENSG00000167508",
+      "source_row": 1928,
+      "tested_distal": 10224,
+      "cis_padj": 0.3298677568273362,
+      "distal_count": 27,
+      "obs_n_downstream": 40
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000240303",
+      "source_row": 2941,
+      "tested_distal": 5355,
+      "cis_padj": null,
+      "distal_count": 195,
+      "obs_n_downstream": 410
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000168685",
+      "source_row": 2580,
+      "tested_distal": 9804,
+      "cis_padj": 0.700688126071245,
+      "distal_count": 19,
+      "obs_n_downstream": 811
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000115306",
+      "source_row": 107,
+      "tested_distal": 9798,
+      "cis_padj": 0.4257805144191628,
+      "distal_count": 1949,
+      "obs_n_downstream": 880
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000164296",
+      "source_row": 1880,
+      "tested_distal": 10271,
+      "cis_padj": 0.999808033661992,
+      "distal_count": 7,
+      "obs_n_downstream": 32
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000005844",
+      "source_row": 2344,
+      "tested_distal": 10271,
+      "cis_padj": 5.841459317887473e-68,
+      "distal_count": 5,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000145476",
+      "source_row": 4056,
+      "tested_distal": 4564,
+      "cis_padj": null,
+      "distal_count": 195,
+      "obs_n_downstream": 79
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000132846",
+      "source_row": 613,
+      "tested_distal": 10189,
+      "cis_padj": 0.9859176742825024,
+      "distal_count": 4152,
+      "obs_n_downstream": 4150
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000174197",
+      "source_row": 43,
+      "tested_distal": 10272,
+      "cis_padj": 2.7913326402803645e-21,
+      "distal_count": 59,
+      "obs_n_downstream": 130
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000196381",
+      "source_row": 2393,
+      "tested_distal": 10272,
+      "cis_padj": null,
+      "distal_count": 1,
+      "obs_n_downstream": 115
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000173011",
+      "source_row": 3916,
+      "tested_distal": 10250,
+      "cis_padj": 6.0797742133245925e-53,
+      "distal_count": 4884,
+      "obs_n_downstream": 5919
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000105879",
+      "source_row": 1251,
+      "tested_distal": 8258,
+      "cis_padj": 5.793193258602649e-16,
+      "distal_count": 576,
+      "obs_n_downstream": 531
+    },
+    {
+      "pair": "AD",
+      "state": "Stim8hr",
+      "target": "ENSG00000095564",
+      "source_row": 4385,
+      "tested_distal": 9425,
+      "cis_padj": 3.4238056350495395e-61,
+      "distal_count": 861,
+      "obs_n_downstream": 1492
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000133103",
+      "source_row": 4553,
+      "tested_distal": 8065,
+      "cis_padj": 0.0651732153815992,
+      "distal_count": 704,
+      "obs_n_downstream": 671
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000159753",
+      "source_row": 4015,
+      "tested_distal": 5370,
+      "cis_padj": 3.7550592787526185e-15,
+      "distal_count": 578,
+      "obs_n_downstream": 1917
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000083312",
+      "source_row": 645,
+      "tested_distal": 7793,
+      "cis_padj": 0.0040147132440731,
+      "distal_count": 570,
+      "obs_n_downstream": 1448
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000125820",
+      "source_row": 3397,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 5,
+      "obs_n_downstream": 103
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000168439",
+      "source_row": 1333,
+      "tested_distal": 9859,
+      "cis_padj": 1.2116580862652447e-27,
+      "distal_count": 446,
+      "obs_n_downstream": 1445
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000083168",
+      "source_row": 3382,
+      "tested_distal": 4299,
+      "cis_padj": 8.327008621264281e-25,
+      "distal_count": 34,
+      "obs_n_downstream": 142
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000128294",
+      "source_row": 1109,
+      "tested_distal": 5904,
+      "cis_padj": null,
+      "distal_count": 319,
+      "obs_n_downstream": 76
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000133858",
+      "source_row": 2118,
+      "tested_distal": 10103,
+      "cis_padj": 8.592622591455164e-16,
+      "distal_count": 164,
+      "obs_n_downstream": 366
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000101546",
+      "source_row": 1303,
+      "tested_distal": 3197,
+      "cis_padj": null,
+      "distal_count": 91,
+      "obs_n_downstream": 1165
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000172992",
+      "source_row": 4572,
+      "tested_distal": 10271,
+      "cis_padj": 3.861123958914014e-10,
+      "distal_count": 57,
+      "obs_n_downstream": 111
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000084092",
+      "source_row": 1452,
+      "tested_distal": 10272,
+      "cis_padj": 4.516670504820096e-49,
+      "distal_count": 2,
+      "obs_n_downstream": 87
+    },
+    {
+      "pair": "AD",
+      "state": "Stim48hr",
+      "target": "ENSG00000164190",
+      "source_row": 2224,
+      "tested_distal": 7255,
+      "cis_padj": 1.1744160248700817e-07,
+      "distal_count": 1037,
+      "obs_n_downstream": 583
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000127616",
+      "source_row": 763,
+      "tested_distal": 10272,
+      "cis_padj": 1.3286009818140871e-06,
+      "distal_count": 9,
+      "obs_n_downstream": 39
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000128340",
+      "source_row": 3945,
+      "tested_distal": 3054,
+      "cis_padj": 4.900671100889692e-136,
+      "distal_count": 61,
+      "obs_n_downstream": 34
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000128626",
+      "source_row": 1510,
+      "tested_distal": 8189,
+      "cis_padj": null,
+      "distal_count": 131,
+      "obs_n_downstream": 48
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000278845",
+      "source_row": 1593,
+      "tested_distal": 9162,
+      "cis_padj": null,
+      "distal_count": 190,
+      "obs_n_downstream": 78
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000166477",
+      "source_row": 1577,
+      "tested_distal": 9161,
+      "cis_padj": 5.838271112467333e-17,
+      "distal_count": 2552,
+      "obs_n_downstream": 3014
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000135972",
+      "source_row": 2816,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 1,
+      "obs_n_downstream": 46
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000014123",
+      "source_row": 4179,
+      "tested_distal": 10272,
+      "cis_padj": 0.1751757209806031,
+      "distal_count": 9,
+      "obs_n_downstream": 649
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000155903",
+      "source_row": 525,
+      "tested_distal": 10249,
+      "cis_padj": 1.815753547812559e-16,
+      "distal_count": 132,
+      "obs_n_downstream": 699
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000072506",
+      "source_row": 946,
+      "tested_distal": 10265,
+      "cis_padj": 2.087960818710982e-06,
+      "distal_count": 4,
+      "obs_n_downstream": 124
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000213588",
+      "source_row": 98,
+      "tested_distal": 7941,
+      "cis_padj": 0.0353365013129209,
+      "distal_count": 2585,
+      "obs_n_downstream": 1116
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000126895",
+      "source_row": 2412,
+      "tested_distal": 5641,
+      "cis_padj": null,
+      "distal_count": 650,
+      "obs_n_downstream": 327
+    },
+    {
+      "pair": "BC",
+      "state": "Rest",
+      "target": "ENSG00000114850",
+      "source_row": 3094,
+      "tested_distal": 8192,
+      "cis_padj": 4.0717111331392127e-134,
+      "distal_count": 23,
+      "obs_n_downstream": 65
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000091009",
+      "source_row": 2,
+      "tested_distal": 7439,
+      "cis_padj": 2.444400484289958e-07,
+      "distal_count": 44,
+      "obs_n_downstream": 725
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000181788",
+      "source_row": 2784,
+      "tested_distal": 10272,
+      "cis_padj": 7.565693038922002e-09,
+      "distal_count": 4,
+      "obs_n_downstream": 58
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000172575",
+      "source_row": 1838,
+      "tested_distal": 10271,
+      "cis_padj": 0.0270964626288959,
+      "distal_count": 1,
+      "obs_n_downstream": 992
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000130429",
+      "source_row": 863,
+      "tested_distal": 6115,
+      "cis_padj": 8.90214744534545e-13,
+      "distal_count": 70,
+      "obs_n_downstream": 43
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000005448",
+      "source_row": 1844,
+      "tested_distal": 10271,
+      "cis_padj": 6.60551478638436e-10,
+      "distal_count": 0,
+      "obs_n_downstream": 102
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000055070",
+      "source_row": 848,
+      "tested_distal": 8218,
+      "cis_padj": 3.342224971527779e-75,
+      "distal_count": 24,
+      "obs_n_downstream": 87
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000198785",
+      "source_row": 49,
+      "tested_distal": 10272,
+      "cis_padj": null,
+      "distal_count": 15,
+      "obs_n_downstream": 68
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000111605",
+      "source_row": 8,
+      "tested_distal": 9614,
+      "cis_padj": 2.018940423352396e-05,
+      "distal_count": 1005,
+      "obs_n_downstream": 2486
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000124713",
+      "source_row": 4852,
+      "tested_distal": 10272,
+      "cis_padj": 0.9999868506316336,
+      "distal_count": 3,
+      "obs_n_downstream": 54
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000181915",
+      "source_row": 1087,
+      "tested_distal": 2737,
+      "cis_padj": null,
+      "distal_count": 20,
+      "obs_n_downstream": 49
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000137770",
+      "source_row": 3751,
+      "tested_distal": 10272,
+      "cis_padj": 1.7496541966305362e-06,
+      "distal_count": 10,
+      "obs_n_downstream": 477
+    },
+    {
+      "pair": "BC",
+      "state": "Stim8hr",
+      "target": "ENSG00000135870",
+      "source_row": 2264,
+      "tested_distal": 8223,
+      "cis_padj": 1.3497244547709597e-89,
+      "distal_count": 26,
+      "obs_n_downstream": 168
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000079387",
+      "source_row": 3286,
+      "tested_distal": 10272,
+      "cis_padj": 1.4054724601731412e-28,
+      "distal_count": 3,
+      "obs_n_downstream": 366
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000092531",
+      "source_row": 802,
+      "tested_distal": 10272,
+      "cis_padj": 3.501949377540193e-12,
+      "distal_count": 2,
+      "obs_n_downstream": 187
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000262919",
+      "source_row": 1143,
+      "tested_distal": 8087,
+      "cis_padj": 0.0388443203345717,
+      "distal_count": 135,
+      "obs_n_downstream": 411
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000198851",
+      "source_row": 1039,
+      "tested_distal": 10128,
+      "cis_padj": 8.084247159386181e-07,
+      "distal_count": 1281,
+      "obs_n_downstream": 1585
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000140365",
+      "source_row": 4554,
+      "tested_distal": 2929,
+      "cis_padj": null,
+      "distal_count": 235,
+      "obs_n_downstream": 110
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000050393",
+      "source_row": 3527,
+      "tested_distal": 10272,
+      "cis_padj": 8.847299613191382e-39,
+      "distal_count": 3,
+      "obs_n_downstream": 152
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000118420",
+      "source_row": 461,
+      "tested_distal": 3758,
+      "cis_padj": null,
+      "distal_count": 183,
+      "obs_n_downstream": 331
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000183054",
+      "source_row": 4274,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 9,
+      "obs_n_downstream": 71
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000081985",
+      "source_row": 1097,
+      "tested_distal": 10272,
+      "cis_padj": 1.5060822461707971e-37,
+      "distal_count": 2,
+      "obs_n_downstream": 159
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000177485",
+      "source_row": 2685,
+      "tested_distal": 720,
+      "cis_padj": null,
+      "distal_count": 43,
+      "obs_n_downstream": 55
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000266472",
+      "source_row": 3425,
+      "tested_distal": 2658,
+      "cis_padj": null,
+      "distal_count": 98,
+      "obs_n_downstream": 683
+    },
+    {
+      "pair": "BC",
+      "state": "Stim48hr",
+      "target": "ENSG00000170802",
+      "source_row": 2682,
+      "tested_distal": 10272,
+      "cis_padj": 2.9808620492017206e-68,
+      "distal_count": 128,
+      "obs_n_downstream": 202
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000070018",
+      "source_row": 2698,
+      "tested_distal": 9728,
+      "cis_padj": null,
+      "distal_count": 549,
+      "obs_n_downstream": 1997
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000114125",
+      "source_row": 912,
+      "tested_distal": 10272,
+      "cis_padj": 3.4303657521183275e-21,
+      "distal_count": 0,
+      "obs_n_downstream": 33
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000140320",
+      "source_row": 3451,
+      "tested_distal": 10271,
+      "cis_padj": 0.0213378151666169,
+      "distal_count": 3,
+      "obs_n_downstream": 30
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000112309",
+      "source_row": 910,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 2,
+      "obs_n_downstream": 39
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000175899",
+      "source_row": 785,
+      "tested_distal": 6986,
+      "cis_padj": null,
+      "distal_count": 648,
+      "obs_n_downstream": 122
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000178952",
+      "source_row": 2630,
+      "tested_distal": 9715,
+      "cis_padj": 0.019646231532801,
+      "distal_count": 94,
+      "obs_n_downstream": 121
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000167770",
+      "source_row": 982,
+      "tested_distal": 3734,
+      "cis_padj": 9.1711236637088e-12,
+      "distal_count": 216,
+      "obs_n_downstream": 304
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000145388",
+      "source_row": 1919,
+      "tested_distal": 10266,
+      "cis_padj": 0.6545845588392077,
+      "distal_count": 35,
+      "obs_n_downstream": 55
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000125820",
+      "source_row": 3244,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 8,
+      "obs_n_downstream": 218
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000086598",
+      "source_row": 3830,
+      "tested_distal": 10271,
+      "cis_padj": 0.0101549080585953,
+      "distal_count": 1,
+      "obs_n_downstream": 128
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000114491",
+      "source_row": 3094,
+      "tested_distal": 10272,
+      "cis_padj": null,
+      "distal_count": 6,
+      "obs_n_downstream": 172
+    },
+    {
+      "pair": "BD",
+      "state": "Rest",
+      "target": "ENSG00000198171",
+      "source_row": 2842,
+      "tested_distal": 8718,
+      "cis_padj": 2.6512424923491357e-59,
+      "distal_count": 647,
+      "obs_n_downstream": 1383
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000181090",
+      "source_row": 3019,
+      "tested_distal": 10272,
+      "cis_padj": 5.491873823913369e-32,
+      "distal_count": 13,
+      "obs_n_downstream": 394
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000116478",
+      "source_row": 606,
+      "tested_distal": 10272,
+      "cis_padj": 3.5955884227784007e-54,
+      "distal_count": 3,
+      "obs_n_downstream": 89
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000167604",
+      "source_row": 3613,
+      "tested_distal": 4712,
+      "cis_padj": 6.620124387416331e-05,
+      "distal_count": 30,
+      "obs_n_downstream": 158
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000198961",
+      "source_row": 3774,
+      "tested_distal": 10271,
+      "cis_padj": 5.834098831852571e-38,
+      "distal_count": 1,
+      "obs_n_downstream": 32
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000100522",
+      "source_row": 3886,
+      "tested_distal": 10187,
+      "cis_padj": 0.0776758932647236,
+      "distal_count": 201,
+      "obs_n_downstream": 177
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000104419",
+      "source_row": 3189,
+      "tested_distal": 8315,
+      "cis_padj": null,
+      "distal_count": 391,
+      "obs_n_downstream": 165
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000140319",
+      "source_row": 4051,
+      "tested_distal": 8559,
+      "cis_padj": null,
+      "distal_count": 146,
+      "obs_n_downstream": 545
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000205726",
+      "source_row": 4328,
+      "tested_distal": 10272,
+      "cis_padj": 0.9999996303179364,
+      "distal_count": 0,
+      "obs_n_downstream": 113
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000116604",
+      "source_row": 3743,
+      "tested_distal": 10271,
+      "cis_padj": 5.068619270449219e-11,
+      "distal_count": 6,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000103184",
+      "source_row": 3689,
+      "tested_distal": 6778,
+      "cis_padj": null,
+      "distal_count": 32,
+      "obs_n_downstream": 47
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000139974",
+      "source_row": 2372,
+      "tested_distal": 10254,
+      "cis_padj": 0.9857072790369976,
+      "distal_count": 199,
+      "obs_n_downstream": 250
+    },
+    {
+      "pair": "BD",
+      "state": "Stim8hr",
+      "target": "ENSG00000138035",
+      "source_row": 312,
+      "tested_distal": 7808,
+      "cis_padj": 3.2720590511389616e-10,
+      "distal_count": 503,
+      "obs_n_downstream": 1237
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000174775",
+      "source_row": 831,
+      "tested_distal": 10272,
+      "cis_padj": 1.370684697421324e-13,
+      "distal_count": 1,
+      "obs_n_downstream": 139
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000154174",
+      "source_row": 474,
+      "tested_distal": 10272,
+      "cis_padj": 0.0171003910546828,
+      "distal_count": 1,
+      "obs_n_downstream": 59
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000173214",
+      "source_row": 1027,
+      "tested_distal": 10272,
+      "cis_padj": 1.0341006158770965e-06,
+      "distal_count": 12,
+      "obs_n_downstream": 30
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000178057",
+      "source_row": 3320,
+      "tested_distal": 6142,
+      "cis_padj": 5.506372965655463e-38,
+      "distal_count": 1296,
+      "obs_n_downstream": 1922
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000256269",
+      "source_row": 593,
+      "tested_distal": 5345,
+      "cis_padj": 2.4517524355547836e-07,
+      "distal_count": 406,
+      "obs_n_downstream": 723
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000114942",
+      "source_row": 4490,
+      "tested_distal": 10272,
+      "cis_padj": 1.2630340385792448e-39,
+      "distal_count": 4,
+      "obs_n_downstream": 53
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000198431",
+      "source_row": 2140,
+      "tested_distal": 10091,
+      "cis_padj": 0.0008382341977188,
+      "distal_count": 983,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000140992",
+      "source_row": 264,
+      "tested_distal": 9060,
+      "cis_padj": 0.6038419166439378,
+      "distal_count": 47,
+      "obs_n_downstream": 309
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000155858",
+      "source_row": 270,
+      "tested_distal": 6410,
+      "cis_padj": 0.5918782158724937,
+      "distal_count": 139,
+      "obs_n_downstream": 59
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000102786",
+      "source_row": 4338,
+      "tested_distal": 9502,
+      "cis_padj": 2.5253979702674446e-11,
+      "distal_count": 46,
+      "obs_n_downstream": 82
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000006634",
+      "source_row": 1944,
+      "tested_distal": 10272,
+      "cis_padj": 0.1179218647686946,
+      "distal_count": 4,
+      "obs_n_downstream": 33
+    },
+    {
+      "pair": "BD",
+      "state": "Stim48hr",
+      "target": "ENSG00000128789",
+      "source_row": 662,
+      "tested_distal": 10272,
+      "cis_padj": 1.9660933820194976e-18,
+      "distal_count": 3,
+      "obs_n_downstream": 40
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000143761",
+      "source_row": 372,
+      "tested_distal": 8736,
+      "cis_padj": 8.109344948313797e-09,
+      "distal_count": 56,
+      "obs_n_downstream": 1753
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000059573",
+      "source_row": 3230,
+      "tested_distal": 10270,
+      "cis_padj": 7.644501884302486e-06,
+      "distal_count": 15,
+      "obs_n_downstream": 118
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000140450",
+      "source_row": 3650,
+      "tested_distal": 9421,
+      "cis_padj": null,
+      "distal_count": 165,
+      "obs_n_downstream": 458
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000085224",
+      "source_row": 1698,
+      "tested_distal": 8238,
+      "cis_padj": 7.269541384146725e-32,
+      "distal_count": 44,
+      "obs_n_downstream": 213
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000117481",
+      "source_row": 2708,
+      "tested_distal": 9199,
+      "cis_padj": 0.0079438421700086,
+      "distal_count": 10,
+      "obs_n_downstream": 36
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000090615",
+      "source_row": 951,
+      "tested_distal": 10109,
+      "cis_padj": 0.9996040814553137,
+      "distal_count": 37,
+      "obs_n_downstream": 211
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000117676",
+      "source_row": 1706,
+      "tested_distal": 10272,
+      "cis_padj": null,
+      "distal_count": 0,
+      "obs_n_downstream": 39
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000077092",
+      "source_row": 2397,
+      "tested_distal": 10272,
+      "cis_padj": null,
+      "distal_count": 1,
+      "obs_n_downstream": 71
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000109685",
+      "source_row": 4189,
+      "tested_distal": 4367,
+      "cis_padj": 0.6633644942113225,
+      "distal_count": 45,
+      "obs_n_downstream": 177
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000198218",
+      "source_row": 2974,
+      "tested_distal": 8480,
+      "cis_padj": 1.1098385518327987e-09,
+      "distal_count": 15,
+      "obs_n_downstream": 37
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000138081",
+      "source_row": 3247,
+      "tested_distal": 10272,
+      "cis_padj": 5.037999014081292e-18,
+      "distal_count": 0,
+      "obs_n_downstream": 46
+    },
+    {
+      "pair": "CD",
+      "state": "Rest",
+      "target": "ENSG00000168404",
+      "source_row": 1929,
+      "tested_distal": 10271,
+      "cis_padj": 3.633948276495462e-61,
+      "distal_count": 8,
+      "obs_n_downstream": 32
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000168924",
+      "source_row": 4713,
+      "tested_distal": 9981,
+      "cis_padj": 0.1321496376669546,
+      "distal_count": 18,
+      "obs_n_downstream": 37
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000159199",
+      "source_row": 2924,
+      "tested_distal": 10271,
+      "cis_padj": 3.1457130167814322e-18,
+      "distal_count": 0,
+      "obs_n_downstream": 48
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000216490",
+      "source_row": 242,
+      "tested_distal": 10267,
+      "cis_padj": 1.208374223234742e-10,
+      "distal_count": 204,
+      "obs_n_downstream": 59
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000171223",
+      "source_row": 2927,
+      "tested_distal": 10271,
+      "cis_padj": 4.574324479019194e-17,
+      "distal_count": 7,
+      "obs_n_downstream": 101
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000160255",
+      "source_row": 125,
+      "tested_distal": 10271,
+      "cis_padj": 7.449549563789063e-25,
+      "distal_count": 1,
+      "obs_n_downstream": 122
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000108654",
+      "source_row": 4393,
+      "tested_distal": 10271,
+      "cis_padj": 4.095556354577732e-76,
+      "distal_count": 6,
+      "obs_n_downstream": 37
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000111615",
+      "source_row": 3192,
+      "tested_distal": 9476,
+      "cis_padj": 1.2405743999545485e-05,
+      "distal_count": 58,
+      "obs_n_downstream": 145
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000184840",
+      "source_row": 4876,
+      "tested_distal": 10108,
+      "cis_padj": 1.921562615570824e-14,
+      "distal_count": 1879,
+      "obs_n_downstream": 2576
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000179151",
+      "source_row": 2929,
+      "tested_distal": 10271,
+      "cis_padj": 2.6934259244280666e-18,
+      "distal_count": 1,
+      "obs_n_downstream": 777
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000121073",
+      "source_row": 610,
+      "tested_distal": 9841,
+      "cis_padj": 2.0723077597527442e-22,
+      "distal_count": 665,
+      "obs_n_downstream": 1541
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000015479",
+      "source_row": 1645,
+      "tested_distal": 8290,
+      "cis_padj": null,
+      "distal_count": 42,
+      "obs_n_downstream": 45
+    },
+    {
+      "pair": "CD",
+      "state": "Stim8hr",
+      "target": "ENSG00000086598",
+      "source_row": 4839,
+      "tested_distal": 3808,
+      "cis_padj": 2.2457977105409148e-10,
+      "distal_count": 15,
+      "obs_n_downstream": 158
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000162129",
+      "source_row": 1330,
+      "tested_distal": 5345,
+      "cis_padj": 0.0013033319686543,
+      "distal_count": 511,
+      "obs_n_downstream": 285
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000152234",
+      "source_row": 4107,
+      "tested_distal": 6422,
+      "cis_padj": 2.330328079742955e-20,
+      "distal_count": 717,
+      "obs_n_downstream": 1020
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000118707",
+      "source_row": 1006,
+      "tested_distal": 10272,
+      "cis_padj": 0.0013536788842458,
+      "distal_count": 6,
+      "obs_n_downstream": 105
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000145386",
+      "source_row": 1471,
+      "tested_distal": 10251,
+      "cis_padj": 1.6032825391937428e-15,
+      "distal_count": 50,
+      "obs_n_downstream": 383
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000157881",
+      "source_row": 272,
+      "tested_distal": 10272,
+      "cis_padj": 0.9799302661194846,
+      "distal_count": 1,
+      "obs_n_downstream": 42
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000198081",
+      "source_row": 1489,
+      "tested_distal": 9073,
+      "cis_padj": 0.3478719268896488,
+      "distal_count": 18,
+      "obs_n_downstream": 210
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000062582",
+      "source_row": 2100,
+      "tested_distal": 10273,
+      "cis_padj": null,
+      "distal_count": 31,
+      "obs_n_downstream": 949
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000099956",
+      "source_row": 4487,
+      "tested_distal": 9050,
+      "cis_padj": 7.477225101464778e-08,
+      "distal_count": 837,
+      "obs_n_downstream": 1036
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000115514",
+      "source_row": 1459,
+      "tested_distal": 10272,
+      "cis_padj": 3.588260358980739e-08,
+      "distal_count": 3,
+      "obs_n_downstream": 30
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000070961",
+      "source_row": 4787,
+      "tested_distal": 10272,
+      "cis_padj": 0.0862608158448236,
+      "distal_count": 6,
+      "obs_n_downstream": 41
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000134153",
+      "source_row": 3547,
+      "tested_distal": 10272,
+      "cis_padj": 3.3115136431393072e-43,
+      "distal_count": 1,
+      "obs_n_downstream": 75
+    },
+    {
+      "pair": "CD",
+      "state": "Stim48hr",
+      "target": "ENSG00000140943",
+      "source_row": 1321,
+      "tested_distal": 8555,
+      "cis_padj": 0.000136335400516,
+      "distal_count": 1530,
+      "obs_n_downstream": 1270
+    }
+  ],
+  "parquet_sha256": "f074b26d040f4e26515ed0b2f44387b3db1287c1edc4c4c07182075250167030"
+}
