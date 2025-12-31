@@ -122,3 +122,18 @@ def test_digest_cannot_be_reused_after_modifying_source_membership():
         verify_locks(corrupt, audit)
     with pytest.raises(ValueError, match="18 unique"):
         verify_locks(original, audit.iloc[:-1])
+
+
+def test_donor_inventory_absence_is_distinct_from_an_untested_row():
+    lists, rows = fixture()
+    rows["status"] = "measured"
+    absent = (rows.pair == "CD") & (rows.state == "Rest") & (rows.target == "T001")
+    untested = (rows.pair == "CD") & (rows.state == "Rest") & (rows.target == "T002")
+    rows.loc[absent | untested, "count"] = np.nan
+    rows.loc[absent, "status"] = "not_in_source_modality"
+    rows.loc[untested, "status"] = "no_finite_distal_test"
+    joined = join_outcomes(lists, rows)
+    panel = joined[(joined.source_pair == "AB") & (joined.held_state == "Rest")].set_index("target")
+    assert not panel.loc["T001", "has_destination_row"]
+    assert panel.loc["T002", "has_destination_row"]
+    assert panel.loc[["T001", "T002"], "zero"].isna().all()
