@@ -1,0 +1,24 @@
+{
+  "extension_sha256": "aefebb0a32c168c827650f04ddf7ec6cd770c06c34bbd22fd4550b325be4ad9f",
+  "runner_sha256": "eeb759fc0dd121a36539a6ea9b5f0b22808087e678df1a07c3ea2501b16b6b8a",
+  "results_sha256": "e0f0dae2e2d7b72f58fa42bef2feaf701dafd9e3d615de06061201b70b52cebb",
+  "datasets": 960,
+  "rows": 5760,
+  "workers_in_final_session": 5,
+  "single_thread_per_worker": true,
+  "datasets_run_in_final_session": 960,
+  "elapsed_final_session_seconds": 866.15478360001,
+  "dataset_seconds_sum": 4215.284898200305,
+  "dataset_seconds_median": 4.046736950054765,
+  "maximum_post_dataset_worker_rss_bytes": 177938432,
+  "failed_datasets": 0,
+  "failed_method_rows": 0,
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "python": "3.12.16"
+}
