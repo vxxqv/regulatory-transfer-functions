@@ -1,0 +1,3 @@
+scheme,analysis_status,targets,draws,extreme_draws,observed_pp,matched_mean_pp,null_low_pp,null_high_pp,two_sided_p
+Outcome block,Prespecified,2878,1999,57,7.729156842745684,4.519645915948151,1.6558856984186905,7.480887928260159,0.029
+Guide pair,Post hoc sensitivity,2878,1999,205,7.729156842745684,4.540618136646417,0.9755061814114856,8.40059461841829,0.103

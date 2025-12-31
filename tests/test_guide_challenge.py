@@ -2,6 +2,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from analyses.paired_guide_validation.run import STATES, assemble, analyse, observations
+from analyses.paired_guide_validation.permutation_sensitivity import paired_difference
 
 OUT = Path(__file__).resolve().parents[1]/"analyses/paired_guide_validation/results"
 
@@ -53,3 +54,30 @@ def test_published_persistence_and_null():
     null = pd.read_csv(OUT/"matched_null.csv").difference_pp
     assert len(null) == 1999
     np.testing.assert_allclose(actual.two_sided_p,(1+((null-null.mean()).abs() >= abs(delta-null.mean())).sum())/2000)
+
+
+def test_shuffle_reuses_each_pair_in_both_directions():
+    rng = np.random.default_rng(72)
+    counts = rng.integers(2, size=(48, 3, 2))
+    perm = np.roll(np.arange(len(counts)), 7)
+    actual = paired_difference(*observations(counts)[:2], perm)
+    rematched = counts.copy()
+    rematched[:, :, 1] = counts[perm, :, 1]
+    effects = []
+    for s in range(3):
+        for g in range(2):
+            history = (rematched[:, np.arange(3) != s, g] == 0).sum(axis=1)
+            outcome = rematched[:, s, 1-g] == 0
+            effects.append(outcome[history == 2].mean() - outcome[history == 0].mean())
+    np.testing.assert_allclose(actual, 100 * np.mean(effects))
+
+
+def test_matched_tests_use_their_own_null_distributions():
+    ref = pd.read_csv(OUT / "permutation_comparison.csv").set_index("scheme")
+    for scheme, name, extreme in [("Outcome block", "matched_null", 57), ("Guide pair", "reciprocal_null", 205)]:
+        draws = pd.read_csv(OUT / f"{name}.csv").difference_pp
+        result = ref.loc[scheme]
+        assert result.targets == 2878 and len(draws) == result.draws == 1999
+        assert ((draws-draws.mean()).abs() >= abs(result.observed_pp-draws.mean())).sum() == result.extreme_draws == extreme
+        np.testing.assert_allclose([result.matched_mean_pp, result.null_low_pp, result.null_high_pp, result.two_sided_p],
+                                   [draws.mean(), *np.quantile(draws, [.025, .975]), (extreme+1)/2000])
