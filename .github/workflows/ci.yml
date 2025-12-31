@@ -34,3 +34,6 @@ jobs:
           tests/test_response_cli.py
           tests/test_response_revision.py
           tests/test_response_figures.py
+          tests/test_simulation_production.py
+          tests/test_independent_prioritisation.py
+          tests/test_validation_figures.py
