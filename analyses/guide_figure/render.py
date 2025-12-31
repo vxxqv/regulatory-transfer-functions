@@ -17,10 +17,12 @@ CAPTION = ("Zero counts across guides and experimental conditions. Of 4,399 targ
            "give their unweighted means. (b) Difference in zero-call rate between targets with two source zeros and "
            "those with none, evaluated with the other guide. A and B are the two guides ordered by identifier within "
            "each target. (c) Equal-weight means over the six directions and their paired difference. Whiskers in b "
-           "and c are percentile 95% intervals from 2,000 whole-target bootstrap samples. (d) Differences after "
-           "permuting all six held-guide measurements together within cell-count and control-expression strata. "
-           "The test centres the observed difference on the mean of the 1,999 matched permutations. All guide "
-           "measurements come from the same primary CD4 experiment.")
+           "and c are percentile 95% intervals from 2,000 whole-target bootstrap samples. (d) Matched null "
+           "distributions with common bins and count scale. The prespecified shuffle reassigns six outcomes "
+           "together. The post hoc shuffle reassigns guide B across targets and uses each new pair in both "
+           "directions. Each test uses 1,999 draws within cell-count and control-expression strata. Dots mark "
+           "null means. The vertical line marks the observed 7.73-point difference. Two-sided P values use "
+           "deviations from each null mean. All guides come from the same CD4 experiment.")
 
 
 def build(root=ROOT):
@@ -31,8 +33,10 @@ def build(root=ROOT):
     data.mkdir(parents=True,exist_ok=True)
     rates = pd.read_csv(inputs/"rates.csv")
     comp = pd.read_csv(inputs/"contrasts.csv")
-    draws = pd.read_csv(inputs/"matched_null.csv")
-    test = pd.read_csv(inputs/"matched_test.csv").iloc[0]
+    shuffles = pd.read_csv(inputs/"permutation_comparison.csv")
+    draws = [pd.read_csv(inputs/f"{name}.csv").difference_pp.to_numpy()
+             for name in ("matched_null", "reciprocal_null")]
+    assert shuffles.scheme.tolist() == ["Outcome block", "Guide pair"]
     settings()
     fig = plt.figure(figsize=(12,7.6))
     a = fig.add_axes((.095,.605,.32,.27))
@@ -68,24 +72,33 @@ def build(root=ROOT):
     c.set(yticks=[2,1,0],yticklabels=["Same guide","Partner guide","Partner minus same"],ylim=(-.56,2.56),
           xlim=(-70,75),xticks=[-60,-30,0,30,60],xlabel="Difference (percentage points)")
     c.axvline(0,color=GREY,ls=":",lw=.8,zorder=0)
-    edges=np.histogram_bin_edges(draws.difference_pp,bins=28)
-    freq,_=np.histogram(draws.difference_pp,bins=edges)
-    hist=pd.DataFrame({"bin_left_pp":edges[:-1],"bin_right_pp":edges[1:],"permutations":freq})
-    d.stairs(freq,edges,fill=True,facecolor="#D9E5EA",edgecolor=NAVY,linewidth=.95)
-    d.axvline(test.matched_mean_pp,color=NAVY,lw=1.9,ls="--")
-    d.axvline(test.observed_pp,color=RUST,lw=2.3)
-    d.set(xlabel="Partner-guide difference (percentage points)",ylabel="Permutations")
+    edges = np.histogram_bin_edges(np.concatenate(draws), bins=28)
+    frequencies = np.stack([np.histogram(values, bins=edges)[0] for values in draws])
+    histograms, labels = [], []
+    for test, freq, baseline in zip(shuffles.itertuples(), frequencies, [1.0, 0.13], strict=True):
+        histograms.append(pd.DataFrame({"scheme":test.scheme, "bin_left_pp":edges[:-1],
+                                        "bin_right_pp":edges[1:], "permutations":freq}))
+        heights = baseline + 0.64 * freq / frequencies.max()
+        d.stairs(heights, edges, baseline=baseline, fill=True, facecolor="#D9E5EA", edgecolor=NAVY, lw=1)
+        d.plot(test.matched_mean_pp, baseline, "o", color=NAVY, markersize=5.5, zorder=4)
+        labels.append(f"{test.scheme}\nP = {test.two_sided_p:.3f}")
+    hist = pd.concat(histograms, ignore_index=True)
+    d.axvline(shuffles.observed_pp.iloc[0], color=RUST, lw=1.75, zorder=3)
+    d.set(xlabel="Partner-guide difference (percentage points)", ylim=(-.04,1.74),
+          yticks=[1.18,.31], yticklabels=labels)
+    d.tick_params(axis="y", length=0, labelsize=12, pad=6)
+    d.spines["left"].set_visible(False)
     for ax,let,lab in [(a,"a","Zero calls across conditions"),(b,"b","Partner guide by held state"),
-                       (d,"d","Quality matched permutations")]:
+                       (d,"d","Matched permutation tests")]:
         title(fig,ax,let,lab,top=.027)
     fig.text(.095,.446,"c",weight="bold",fontsize=17)
     fig.text(.122,.446,"Guide identity",weight="bold",fontsize=15.5)
     handles=[Line2D([],[],color=NAVY,marker="o",label="Same guide"),Line2D([],[],color=TEAL,marker="s",label="Partner guide"),
              Line2D([],[],ls="",marker="o",color=TEAL,label="Source A"),Line2D([],[],ls="",marker="s",mec=TEAL,mfc="white",label="Source B"),
-             Line2D([],[],color=NAVY,ls="--",label="Matched mean"),Line2D([],[],color=RUST,label="Observed difference")]
+             Line2D([],[],color=NAVY,marker="o",ls="",label="Null mean"),Line2D([],[],color=RUST,label="Observed difference")]
     fig.legend(handles=handles,loc="lower center",ncol=3,bbox_to_anchor=(.5,.006),columnspacing=2.5,
                fontsize=11.5,handlelength=2.4)
-    for label,frame in [("A",rates),("B",bb),("C",cc),("D",hist),("D_references",test.to_frame().T)]:
+    for label,frame in [("A",rates),("B",bb),("C",cc),("D",hist),("D_references",shuffles)]:
         frame.to_csv(data/f"figure9_{label}.csv",index=False,lineterminator="\n")
     stem=out/"fig09"
     fig.savefig(stem.with_suffix(".png"),dpi=600,metadata={"Author":"Vivaan Patni"})
