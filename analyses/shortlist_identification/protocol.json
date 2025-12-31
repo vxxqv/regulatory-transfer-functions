@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "d4e1a3a8e0ddf49f822fa7e1ce4fceac9e65db9d",
+  "design": "Secondary analysis specified after the original shortlist membership, floor counts and fractional-yield results were known, before calculating sharp common-tie bounds or the tie-invariant endpoint contrasts. No new biological data or fitted scores.",
+  "cohorts": {
+    "CD4": {"states": ["Rest", "Stim8hr", "Stim48hr"], "targets": 4399, "budget": 440},
+    "melanoma": {"states": ["Control", "IFNg", "Co-culture"], "targets": 201, "budget": 21, "panel": "native"}
+  },
+  "methods": ["raw", "state", "efficacy", "ridge", "historical_hgb", "calibrated_hgb"],
+  "comparator": "ridge",
+  "focal_candidate": "calibrated_hgb",
+  "eligibility": "Use all original complete targets, tested distal counts and saved target memberships. For each held condition every list has k = ceil(number of targets / 10) places. Keep the two training states and the frozen score ties and target-identifier ordering used to select it.",
+  "absolute_bounds": "The observed lowest k targets include all with counts strictly below the kth order statistic and any r of the B targets tied there. Compute the minimum and maximum possible hit rate for every shortlist, its mean under uniform resolution of the tie, and its conditional allocation SD.",
+  "paired_bounds": "For each candidate minus ridge contrast give each target a shortlist membership difference -1, 0 or +1. Add the fixed sum strictly below the cutoff to the sum of the r smallest or largest differences in the boundary tie; divide by k and multiply by 100. Use one common resolution for both lists. Report exact finite-population mean and SD for a uniform r-element subset. These ranges are sharp for each pair and measure identification at the observed sample; they are not sampling confidence intervals.",
+  "condition_averages": "Aggregate the three condition contrasts equally, retaining the original target denominator. Bounds add under arbitrary condition-specific admissible assignments, with no shared hidden order across conditions. For the supplemental uniform-assignment SD only, assume independent tie resolutions across conditions. Do not combine cohorts or claim simultaneous attainability for all six methods.",
+  "identifiable_outcomes": "Separately report detection count equal to zero and count less than or equal to the held-condition empirical kth count, including all boundary ties. Give total measured target-condition slots, selected slots, endpoint-positive slots, selected positive slots, fraction positive among selected, and fraction of all positives recovered; leave the latter undefined when there are no positives. Overall counts pool target-condition slots. The paired selected-positive-fraction gain is candidate minus ridge, averaged equally across conditions. A positive value favours the candidate. These are outcomes of the assay's detection rule.",
+  "sampling": "Copy the archived pointwise paired target-bootstrap CI for the previously reported fractional-yield gain. For the two complementary binary selected-positive-fraction gains use the original 2000 paired target resamples, NumPy default_rng seed 20261205 reinitialised per cohort; preserve targets across all states and methods, condition on frozen scores and recompute the common shortlist using the archived doubled-midrank rule. In each draw determine the inclusive kth count in the reweighted held condition; zero is fixed. Percentile 2.5 and 97.5 bounds. Equal state weights for the pooled gain. Reconstruct membership since archived bootstrap files contain summary outcomes only. No refits, multiplicity claim, new significance test or selection by sign.",
+  "robustness_rule": "Use exact integer identified contrasts before division. Mark strictly positive, strictly negative, zero throughout, nonnegative with tied alternatives, nonpositive with tied alternatives, or either direction. A uniform mean is a convention, not a way to distinguish targets with equal observed counts.",
+  "verification": "Verify source hashes; exact integer raw counts, archived log burdens, 82800 membership flags, 36 state-method fractional hit yields and all 48 prior paired fractional-yield point estimates. Compare closed forms, allocation variance and bounds against exhaustive common tie enumeration on small arrays. Check attained extrema, disjoint counts, identical lists, no ambiguous tie, and sign reversal after swapping methods. No imputation; stop at disagreement.",
+  "hash_convention": "SHA256 of file bytes; CSV line endings normalized to LF.",
+  "source_sha256": {
+    "analyses/score_benchmark/results/all_target_selections.parquet": "41b738eac45567eb937baadea00aca4863921d210276dbb1daf64fe5f0b007f2",
+    "analyses/independent_prioritisation/results/all_selections.parquet": "672c4e6b5368582d1b8c854931d8329107452077b4cd774a3c366d0bbade65ec",
+    "analyses/endpoint_sensitivity/results/target_endpoints.parquet": "53b91cfc79661fa54cde79f588944e506f98f11e4795700b636e69864110e9f7",
+    "analyses/endpoint_sensitivity/results/decision_yields.csv": "d4a0c07291d56838231cbacd77057ea599422256c7903f1e2571110bd5074a59",
+    "analyses/endpoint_sensitivity/results/contrasts.csv": "f2bdacea93e2bacee28e033fa9fe8688c85e6ad89e65e2f98788ea573d4c9225",
+    "analyses/primary/results/transfer_phenotypes.parquet": "4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f",
+    "analyses/independent_prioritisation/results/target_condition_response.csv": "fe1e032c81016105f87f5de5ddbd48bd08f621f4580f0fc48138f4bf196c06f2",
+    "analyses/response_calibration/results/all_method_scores.parquet": "e14439b1678fd4bb112b18e1425ad4492654f4ae79a6fdf030ee7d59e9d5f27c",
+    "analyses/independent_prioritisation/results/all_scores.parquet": "379bebdf0cd1653d0cbad855bd7ea794123c05721ebf35ccc214c2d340fd6f6b"
+  }
+}
