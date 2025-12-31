@@ -16,6 +16,10 @@ Ridge is the default scoring model. Calibrated boosting predicted distal burden 
 
 See the [score definitions](docs/response-score-definition.md), [comparison protocol](docs/response-scoring-protocol.md), [interpretation limits](docs/response-scoring-interpretation.md), and [retained evidence](analyses/response_evidence/README.md). Historical results are preserved, including negative and unavailable analyses.
 
+## Evaluate a shortlist
+
+The [shortlist report](docs/response-scoring-interface.md#choosing-a-shortlist-for-follow-up) evaluates the same 10% follow-up budget using saved scores. All three CD4 states had more zero-count targets than bottom-decile places. The [endpoint comparison](analyses/endpoint_sensitivity/README.md) retains those ties and compares the same lists under raw, ridge-adjusted and stratified outcomes. The [simulation weights](analyses/regime_sensitivity/README.md) show where the preferred method changes. Eight additional [primary T-cell study designs](analyses/tcell_replication_screen/README.md) were reviewed for three-state replication.
+
 ## Contents
 
 - `config` contains frozen model, validation, and sensitivity settings.
