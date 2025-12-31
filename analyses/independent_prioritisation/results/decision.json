@@ -1,0 +1,23 @@
+{
+  "study": "SCP1064",
+  "assay": "patient-derived melanoma CRISPR knockout",
+  "score_fit": "within-study target cross-fitting",
+  "seconds": 10.624,
+  "panels": {
+    "mapped": {
+      "decision": "below_minimum_complete_targets",
+      "minimum_targets": 100,
+      "eligible_targets": 99
+    },
+    "native": {
+      "targets": 201,
+      "all_three_conditions": true,
+      "prediction_improvement_established": false,
+      "prediction_improvement_contradicted": true,
+      "decision_gain_below_practical_margin": false,
+      "decision_direction_reversed": false,
+      "gain_above_practical_margin": false,
+      "joint_prediction_and_selection_pattern_replicated": false
+    }
+  }
+}

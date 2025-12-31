@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -14,7 +13,7 @@ from scipy import sparse
 from scipy.stats import t, ttest_ind
 
 from analyses.independent_prioritisation.prepare import (
-    CONDITIONS, FOLDS, GUIDES, NT, OUT, PROTOCOL, assignments, digest, file_identity, genes_in, record,
+    CONDITIONS, FOLDS, GUIDES, NT, OUT, PROTOCOL, ROOT, assignments, digest, file_identity, genes_in, record,
 )
 
 
@@ -97,7 +96,6 @@ def group_moments(x, labels, n_groups, n_genes, cache, kind):
 def element_sample(x, gene, labels, checkgroups, totals, kind):
     ptr = x["indptr"][:].astype(np.int64)
     checks = {c: np.zeros(np.count_nonzero(labels==c), dtype=float) for c in checkgroups}
-    cells = np.flatnonzero(np.isin(labels, checkgroups))
     if kind.startswith("csc"):
         sl=slice(int(ptr[gene]),int(ptr[gene+1]))
         col = sparse.csc_matrix((x["data"][sl],x["indices"][sl],[0,int(ptr[gene+1]-ptr[gene])]),
@@ -157,7 +155,7 @@ def run(path, cache):
             return average,variance
         control={s:moments(ids[(NT,s)]) for s in CONDITIONS}
         genepos={g:i for i,g in enumerate(genes)}
-        check={}
+        checks=[]
         for row in selected.itertuples():
             key=(row.target,row.state)
             i=ids[key]
@@ -173,14 +171,21 @@ def run(path, cache):
                 "expression":cm[g],"cell_count":counts[i],"control_cells":counts[ci],
                 "guide_count":row.guide_count,"distal_count":int(hits.sum()),"tested_gene_count":len(genes),
                 "cd4_mapped":bool(row.cd4_mapped),"gene_universe_id":"Frangieh_SCP1064_RNA_v1.4"})
-            if i==3:
-                sample=element_sample(h["X"],g,labels,[i,ci],library,frozen["matrix_format"])
-                pv=float(ttest_ind(sample[i],sample[ci],equal_var=False).pvalue)
-                if not np.isclose(p[g],pv,rtol=1e-8,atol=1e-12):
-                    raise AssertionError("Independent cell-vector Welch test differed")
-                check={"test_target":row.target,"condition":row.state,"cell_vector_p":pv,
-                       "moment_p":float(p[g]),"cell_vector_delta":float(sample[i].mean()-sample[ci].mean()),
-                       "moment_delta":float(delta[g])}
+            if i in {3,3+len(selected)//2,len(keys)-1}:
+                for feature in sorted({g,127}):
+                    sample=element_sample(h["X"],feature,labels,[i,ci],library,frozen["matrix_format"])
+                    a,b=sample[i],sample[ci]
+                    constant=bool(np.ptp(a)==0 and np.ptp(b)==0)
+                    if constant:
+                        pv=float(a[0]==b[0])
+                    else:
+                        pv=float(ttest_ind(a,b,equal_var=False).pvalue)
+                    diff=float(a.mean()-b.mean())
+                    if not np.isclose(p[feature],pv,rtol=1e-8,atol=1e-12) or not np.isclose(delta[feature],diff):
+                        raise AssertionError("Independent cell-vector Welch test differed")
+                    checks.append({"test_target":row.target,"condition":row.state,"gene_index":int(feature),
+                        "constant_in_both_groups":constant,"cell_vector_p":pv,"moment_p":float(p[feature]),
+                        "cell_vector_delta":diff,"moment_delta":float(delta[feature])})
         total_diag={"min":int(library.min()),"median":float(np.median(library)),"max":int(library.max())}
         for name in ("UMI_count","ncounts","n_counts"):
             if name in h["obs"] and isinstance(h["obs"][name],h5py.Dataset):
@@ -193,7 +198,7 @@ def run(path, cache):
     pd.DataFrame(records).to_csv(output,index=False,lineterminator="\n")
     record(OUT/"numerical_checks.json",{"cell_total_comparison":total_diag,
            "matrix_shape":frozen["matrix_shape"],"all_entries_nonnegative_integers":True,
-           "independent_cis_check":check,"target_conditions":len(records),"table_sha256":digest(output)})
+           "independent_cell_vector_checks":checks,"target_conditions":len(records),"table_sha256":digest(output)})
 
 
 if __name__=="__main__":
@@ -202,5 +207,5 @@ if __name__=="__main__":
     parser.add_argument("--scratch",type=Path,default=ROOT/"work/external_decision_cache")
     a=parser.parse_args()
     a.scratch.mkdir(exist_ok=True,parents=True)
-    with tempfile.TemporaryDirectory(dir=a.scratch) as d:
+    with tempfile.TemporaryDirectory(dir=a.scratch, ignore_cleanup_errors=True) as d:
         run(a.h5ad,Path(d))

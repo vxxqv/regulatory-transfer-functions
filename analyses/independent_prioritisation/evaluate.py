@@ -1,8 +1,10 @@
 """Assess prediction and selection in the independent three-condition screen."""
 from __future__ import annotations
 
+import argparse
 import json
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -26,9 +28,8 @@ def paired_r2(raw, ridge, candidate, w):
     return np.nan if sst==0 else float((w[:,None]*((raw-ridge)**2-(raw-candidate)**2)).sum()/sst)
 
 
-def fit_panel(data, panel, boot_n=2000, perm_n=1000):
+def compare_panel(data, panel, scores, folds, boot_n=2000, perm_n=1000):
     data=data.sort_values(["target","state"]).reset_index(drop=True)
-    scores,folds=crossfit(data,folds=10,seed=20261205)
     targets=sorted(data.target.unique())
     k=int(np.ceil(.1*len(targets)))
     def rect(f,col):
@@ -130,9 +131,10 @@ def fit_panel(data, panel, boot_n=2000, perm_n=1000):
             "matched_tests":pd.DataFrame(null_tests)},boot
 
 
-def main():
+def main(destination=OUT, frozen_scores=False):
     start=time.perf_counter()
-    if (OUT/"decision.json").exists():
+    destination.mkdir(parents=True, exist_ok=True)
+    if (destination/"decision.json").exists():
         raise FileExistsError("Completed external evaluation already exists")
     lock=json.loads((OUT/"metadata_lock.json").read_text())
     obs=OUT/"target_condition_response.csv"
@@ -144,10 +146,17 @@ def main():
     decisions={}
     for panel,gate in [("mapped",lock["mapped_gate"]),("native",lock["native_gate"])]:
         if not gate:
-            decisions[panel]={"decision":"insufficient_eligible_targets_or_control_metadata"}
+            decisions[panel]={"decision":"below_minimum_complete_targets", "minimum_targets":100,
+                              "eligible_targets":lock["complete_"+panel+"_targets"]}
             continue
         run=data.loc[data.cd4_mapped] if panel=="mapped" else data
-        results,boot=fit_panel(run,panel)
+        ordered=run.sort_values(['target','state']).reset_index(drop=True)
+        if frozen_scores:
+            scores=pd.read_parquet(OUT/"all_scores.parquet",filters=[("panel","=",panel)])
+            folds=pd.read_csv(OUT/"folds.csv").query("panel==@panel")
+        else:
+            scores,folds=crossfit(ordered,folds=10,seed=20261205)
+        results,boot=compare_panel(ordered,panel,scores,folds)
         for k,v in boot.items():
             draws[panel+"_"+k]=v
         for k,v in results.items():
@@ -165,14 +174,18 @@ def main():
     for k,parts in frames.items():
         result=pd.concat(parts,ignore_index=True)
         if k in {"all_scores","all_selections","matched_null"}:
-            result.to_parquet(OUT/(k+".parquet"),index=False)
+            result.to_parquet(destination/(k+".parquet"),index=False)
         else:
-            result.to_csv(OUT/(k+".csv"),index=False,lineterminator="\n")
-    np.savez_compressed(OUT/"paired_draws.npz",**draws)
-    record(OUT/"decision.json",{"study":"SCP1064","assay":"single-site melanoma CRISPR knockout",
+            result.to_csv(destination/(k+".csv"),index=False,lineterminator="\n")
+    np.savez_compressed(destination/"paired_draws.npz",**draws)
+    record(destination/"decision.json",{"study":"SCP1064","assay":"patient-derived melanoma CRISPR knockout",
            "score_fit":"within-study target cross-fitting", "seconds":round(time.perf_counter()-start,3),
            "panels":decisions})
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--frozen-scores",action="store_true",help="Reuse the archived target-held-out fits")
+    parser.add_argument("--output",type=Path,default=OUT,help="Destination for evaluation outputs")
+    args=parser.parse_args()
+    main(args.output,args.frozen_scores)

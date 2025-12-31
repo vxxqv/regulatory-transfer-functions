@@ -2,11 +2,8 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
-import os
-import re
 from pathlib import Path
 
 import h5py
