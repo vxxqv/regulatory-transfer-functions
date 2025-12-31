@@ -90,7 +90,7 @@ def main():
                'targets_improved': int((delta>0).sum()), 'targets_worsened': int((delta<0).sum()),
                'response_degree_error_association': float(spearmanr(y,delta).statistic),
                'status': 'previously_inspected_development_evidence', 'model_fits': 0,
-               'feature_audit': 'CD4 features only; full-atlas CD4 representation is transductive with respect to target identity; RPE1 readout is fitted within external target folds, not zero-shot',
+               'feature_audit': 'Source transfer features use CD4 only, alongside RPE1 cell count, control expression and on-target effect. Full-atlas CD4 representation is transductive with respect to target identity; the external readout is fitted within RPE1 target folds, not zero-shot.',
                'interpretation': 'Identifies predictive negative transfer from the vector block, not a causal biological explanation.'}
     (OUT/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     complete_missing_strata()

@@ -106,8 +106,8 @@ def main():
         delta = observed[3, h, 1] - observed[5, h, 1]
         null = nulls.loc[nulls.held_state.eq(state), 'difference'].to_numpy()
         tests.append({'held_state': state, 'difference': delta,
-                      'p_two_sided': (1+np.sum(np.abs(null) >= abs(delta)))/(len(null)+1)})
-    p = np.array([t['p_two_sided'] for t in tests]); order = np.argsort(p)
+                      'p_absolute_statistic': (1+np.sum(np.abs(null) >= abs(delta)))/(len(null)+1)})
+    p = np.array([t['p_absolute_statistic'] for t in tests]); order = np.argsort(p)
     q = np.empty(3); q[order] = np.minimum(1., np.minimum.accumulate((p[order]*3/np.arange(1,4))[::-1])[::-1])
     for t, value in zip(tests, q):
         t['q_bh_three_state_tests'] = value
