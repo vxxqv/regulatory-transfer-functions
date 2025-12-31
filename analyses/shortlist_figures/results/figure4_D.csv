@@ -1,0 +1,6 @@
+cohort,held_state,method,comparator,targets,selected_per_state,target_state_slots,selected_slots,target_ci_low_pp,uniform_pp,target_ci_high_pp
+melanoma,All,raw,ridge,201,21,603,63,2.257326007326,12.1164021164,19.57942520443
+melanoma,All,state,ridge,201,21,603,63,1.71839569161,10.75585789872,19.33343034183
+melanoma,All,efficacy,ridge,201,21,603,63,0.9517195767196,7.845804988662,16.04993386243
+melanoma,All,historical_hgb,ridge,201,21,603,63,-2.494450411744,7.581254724112,16.30196523054
+melanoma,All,calibrated_hgb,ridge,201,21,603,63,0.1437451437451,10.56689342404,20.29887881078

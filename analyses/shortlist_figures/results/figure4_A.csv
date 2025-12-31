@@ -1,0 +1,6 @@
+cohort,held_state,method,comparator,targets,selected_per_state,target_state_slots,selected_slots,lower_pp,uniform_pp,upper_pp,direction
+CD4,All,raw,ridge,4399,440,13197,1320,-26.13636363636,1.485453739353,30.37878787879,either direction
+CD4,All,state,ridge,4399,440,13197,1320,-24.39393939394,1.705741764559,29.24242424242,either direction
+CD4,All,efficacy,ridge,4399,440,13197,1320,-17.80303030303,1.678798000459,22.65151515152,either direction
+CD4,All,historical_hgb,ridge,4399,440,13197,1320,-16.06060606061,-1.193219267193,12.57575757576,either direction
+CD4,All,calibrated_hgb,ridge,4399,440,13197,1320,-15.68181818182,-1.175975717895,12.27272727273,either direction

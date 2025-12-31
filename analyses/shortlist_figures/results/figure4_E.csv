@@ -1,0 +1,4 @@
+cohort,held_state,method,comparator,targets,selected_per_state,target_state_slots,selected_slots,display,endpoint,equivalent_endpoint,positive_slots,selected_positive_slots,ridge_selected_positive_slots
+CD4,All,calibrated_hgb,ridge,4399,440,13197,1320,CD4 zero / cutoff,zero_count,inclusive_cutoff,3827,705,750
+melanoma,All,calibrated_hgb,ridge,201,21,603,63,Melanoma cutoff,inclusive_cutoff,,85,16,10
+melanoma,All,calibrated_hgb,ridge,201,21,603,63,Melanoma zero,zero_count,,4,1,0

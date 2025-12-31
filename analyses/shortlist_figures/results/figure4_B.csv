@@ -1,0 +1,6 @@
+cohort,held_state,method,comparator,targets,selected_per_state,target_state_slots,selected_slots,lower_pp,uniform_pp,upper_pp,direction
+melanoma,All,raw,ridge,201,21,603,63,7.936507936508,12.1164021164,14.28571428571,strictly positive
+melanoma,All,state,ridge,201,21,603,63,6.349206349206,10.75585789872,12.69841269841,strictly positive
+melanoma,All,efficacy,ridge,201,21,603,63,4.761904761905,7.845804988662,11.11111111111,strictly positive
+melanoma,All,historical_hgb,ridge,201,21,603,63,4.761904761905,7.581254724112,9.52380952381,strictly positive
+melanoma,All,calibrated_hgb,ridge,201,21,603,63,6.349206349206,10.56689342404,12.69841269841,strictly positive

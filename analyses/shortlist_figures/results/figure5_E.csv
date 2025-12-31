@@ -1,0 +1,4 @@
+cohort,held_state,targets,target_state_rows,zero_count,nonzero_count,budget_per_state,eligible,method,minimum_event_targets,minimum_nonevent_targets
+melanoma,Control,201,201,1,200,21,False,direct_logistic,20,20
+melanoma,IFNg,201,201,0,201,21,False,direct_logistic,20,20
+melanoma,Co-culture,201,201,3,198,21,False,direct_logistic,20,20

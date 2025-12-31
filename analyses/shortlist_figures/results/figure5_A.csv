@@ -1,0 +1,5 @@
+cohort,held_state,targets,target_state_rows,zero_count,nonzero_count,budget_per_state,eligible,method,comparator,metric,benefit,ci_low,ci_high
+CD4,Rest,4399,4399,1333,3066,440,True,direct_logistic,zero_history,brier_gain,0.0066150892245588,0.0050954504564921,0.0080468533597981
+CD4,Stim8hr,4399,4399,1286,3113,440,True,direct_logistic,zero_history,brier_gain,0.0066068168783058,0.0050722390057242,0.0080889082506323
+CD4,Stim48hr,4399,4399,1208,3191,440,True,direct_logistic,zero_history,brier_gain,0.0038358749159929,0.0026033426328301,0.0051392918754582
+CD4,All,4399,13197,3827,9370,440,True,direct_logistic,zero_history,brier_gain,0.0056859270062858,0.0048810269302583,0.0064126972038557
