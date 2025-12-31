@@ -9,6 +9,9 @@ To regenerate the panels from the archived results, run these commands from the 
 ```text
 python -m analyses.validation_figures.simulation
 python -m analyses.validation_figures.independent
+python -m analyses.validation_figures.decisions
 ```
 
 Panel tables are in `results/`. Artwork is written to `figures/methodology/`. The plotting scripts read saved scores and comparisons. Numerical checks are in `tests/test_validation_figures.py`.
+
+Figure 8 compares the original and stratified reference outcomes, tie-adjusted low-count yield and sensitivity to the mixture of simulation families. Data come from the endpoint and scenario-weight analyses. Its numerical checks are in `tests/test_decision_figure.py`.
