@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from analyses.endpoint_sensitivity.run import integer_selection, low_membership
+from analyses.shortlist_identification.run import paired_bounds
 
 
 def report(frame, states):
@@ -69,23 +70,51 @@ def report(frame, states):
     return inventory.reset_index(), pd.concat(decisions, ignore_index=True), pd.DataFrame(summaries)
 
 
+def paired_report(decisions, reference=None):
+    methods = sorted(decisions.method.unique())
+    if reference is None:
+        reference = "ridge" if "ridge" in methods else methods[0]
+    if reference not in methods:
+        raise ValueError(f"Reference method {reference!r} is absent from the score table")
+    rows = []
+    for state, group in decisions.groupby("held_state", sort=False):
+        flags = group.pivot(index="target", columns="method", values="selected")
+        observed = group.drop_duplicates("target").set_index("target").loc[flags.index, "held_log_burden"]
+        # A monotone transform preserves the boundary and avoids rounding distinct observations together.
+        levels, ranks = np.unique(observed, return_inverse=True)
+        base = flags[reference].to_numpy()
+        for method in methods:
+            selected = flags[method].to_numpy()
+            bounds = paired_bounds(ranks, selected, base)
+            cutoff = levels[bounds.pop("cutoff_count")]
+            zero = observed.to_numpy() == 0
+            a, b = int((selected & zero).sum()), int((base & zero).sum())
+            rows.append(dict(held_state=state, method=method, reference=reference, boundary_log_burden=cutoff,
+                             zero_targets=int(zero.sum()), selected_zero=a, reference_zero=b,
+                             zero_difference_pp=100*(a-b)/bounds["selected_per_state"], **bounds))
+    return pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scores", type=Path, required=True, help="Cross-fitted scores.csv from the scoring interface")
     parser.add_argument("--states", nargs=3, required=True, metavar=("FIRST", "SECOND", "THIRD"))
     parser.add_argument("--output", type=Path, required=True, help="New directory for the comparison")
+    parser.add_argument("--reference-method", help="Paired comparison reference. Defaults to ridge when present, otherwise the first method alphabetically.")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output directory already exists")
     frame = pd.read_csv(args.scores, dtype={k: str for k in ["target", "state", "method", "fold"]},
                         keep_default_na=False, float_precision="round_trip")
     outputs = report(frame, args.states)
+    comparisons = paired_report(outputs[1], args.reference_method)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent) as temp:
         dest = Path(temp) / "report"
         dest.mkdir()
         for filename, data in zip(["inventory.csv", "decisions.csv", "summary.csv"], outputs, strict=True):
             data.to_csv(dest/filename, index=False)
+        comparisons.to_csv(dest/"paired_bounds.csv", index=False)
         dest.rename(args.output)
 
 

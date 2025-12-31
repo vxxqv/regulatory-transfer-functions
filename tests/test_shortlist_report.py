@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.shortlist_report import report
+from src.shortlist_report import main, paired_report, report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,3 +44,22 @@ def test_ties_incomplete_targets_and_fold_identity():
         report(corrupted, states)
     with pytest.raises(ValueError, match="Duplicate"):
         report(pd.concat([frame, frame.iloc[:1]]), states)
+
+
+def test_reader_exports_attainable_paired_range(tmp_path, monkeypatch):
+    states = ["a","b","c"]
+    rows = [(f"T{i}", s, m, str(i % 2), i if m == "ridge" else -i,
+             0.0 if i in [0, 1, 9] else np.log(2.0)) for i in range(10) for s in states
+            for m in ["ridge","alternative"]]
+    data = pd.DataFrame(rows, columns=["target","state","method","fold","score","observed_log_burden"])
+    src, out = tmp_path/"scores.csv", tmp_path/"shortlists"
+    data.to_csv(src,index=False)
+    monkeypatch.setattr("sys.argv", ["shortlist","--scores",str(src),"--states",*states,"--output",str(out)])
+    main()
+    result = pd.read_csv(out/"paired_bounds.csv")
+    contrast = result[result.method.eq("alternative")]
+    assert len(contrast)==3 and contrast.reference.eq("ridge").all()
+    assert contrast.lower_pp.eq(-100).all() and contrast.upper_pp.eq(100).all()
+    assert contrast.uniform_pp.eq(0).all() and contrast.zero_difference_pp.eq(0).all()
+    with pytest.raises(ValueError,match="absent"):
+        paired_report(report(data,states)[1],"absent")
