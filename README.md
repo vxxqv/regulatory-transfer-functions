@@ -2,7 +2,19 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22804222.svg)](https://doi.org/10.5281/zenodo.22804222)
 
-This repository contains the code and frozen data products used to estimate transcriptional propagation after CRISPR interference in primary human CD4 T cells. The workflow separates proximal perturbation strength from distal response, quantifies signed programme rerouting across cell states, and tests portability with external perturbation, regulatory network, molecular, and genetic evidence.
+Code and frozen results for comparing distal transcriptional response scores after CRISPR interference. The workflow adjusts significant-gene burden for cis effect and observability, compares target prioritisation across measured states, and reports programme composition and external prediction limits.
+
+## Score a new dataset
+
+Supply a target-state summary and metadata describing units, controls, significance rules and the gene universe. Start with the [example workflow](examples/response_scoring/README.md) and [input specification](docs/response-scoring-interface.md).
+
+```text
+python -m src.response_cli validate --input examples/response_scoring/training.csv --metadata examples/response_scoring/metadata.json --output work/example-validation
+```
+
+The interface separates descriptive scoring from fitting and applying a frozen model. Application never refits. Ridge is the default. Calibrated boosting remains experimental because its known-truth production simulation did not pass the resource gate. In the CD4 held-state prioritisation comparison, neither boosted score improved on ridge. Removing vector features improved average prediction in the previously inspected RPE1 benchmark but worsened 238 of 490 targets.
+
+See the [score definitions](docs/response-score-definition.md), [comparison protocol](docs/response-scoring-protocol.md), [interpretation limits](docs/response-scoring-interpretation.md), and [retained evidence](analyses/response_evidence/README.md). Historical results are preserved, including negative and unavailable analyses.
 
 ## Contents
 
@@ -24,7 +36,7 @@ python -m pytest
 
 Large upstream datasets are not duplicated. Their acquisition records and integrity checks are listed in `data_manifest/sources.tsv`. Frozen processed results are included where source terms permit redistribution.
 
-Versioned releases are archived at [Zenodo](https://doi.org/10.5281/zenodo.22804222).
+Versioned releases are archived at [Zenodo](https://doi.org/10.5281/zenodo.22804222). The response-scoring revision on the main branch extends the archived release; it is not yet a separate archived version.
 
 ## Author
 
