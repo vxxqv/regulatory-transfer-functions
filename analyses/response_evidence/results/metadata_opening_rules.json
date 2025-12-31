@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "provider_revision": "5119439699a8a02b0f6ebe593cf0dd373891bd37",
+  "allowed_columns": [
+    "target",
+    "feature",
+    "target_ncells",
+    "ref_ncells"
+  ],
+  "expression_and_statistical_outcome_columns_opened": false,
+  "eligibility": {
+    "minimum_cells": 50,
+    "minimum_mapped_targets": 100,
+    "minimum_response_genes": 500,
+    "mapping": "exact_case_sensitive_symbol"
+  },
+  "ranking": "frozen_gates_then_independence_then_mapped_targets_then_genes_then_repeated_units_then_accession",
+  "prior_manifest_sha256": "8d6dc3f2c234759b198cbaad5ba6a2283a839d32544b7b0a3ea7909eb3998fdf",
+  "files": {
+    "hepg2": [
+      270954797,
+      "e7aa41777c2edb717983203802179bf8eca3760696259a0365b9f04ab94d7b89"
+    ],
+    "jurkat": [
+      322822645,
+      "4be98f03d7cce54aa4fce46552df08d7b52e31e8632eb01254356de48689b442"
+    ]
+  },
+  "download_total_bytes": 593777442,
+  "exclusions": [
+    "K562 and RPE1 previously inspected",
+    "no outcome-based target selection"
+  ]
+}

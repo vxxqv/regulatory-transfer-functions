@@ -1,0 +1,1254 @@
+target	cells	control_cells_min	genes	cd4_target_id	eligible	reason	system
+AAAS	38	4976	6642	ENSG00000094914	False	fewer_than_50_cells	hepg2
+AAR2	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+AARS	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+AATF	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+ABCB7	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+ABHD11	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+ABT1	99	4976	6642		False	no_exact_CD4_mapping	hepg2
+ACTR1B	42	4976	6642	ENSG00000115073	False	fewer_than_50_cells	hepg2
+ACTR2	71	4976	6642	ENSG00000138071	True	eligible	hepg2
+ACTR6	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+ACTR8	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+ADRM1	43	4976	6642	ENSG00000130706	False	fewer_than_50_cells	hepg2
+AFG3L2	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+AGBL5	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+AHCTF1	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+AIFM1	37	4976	6642	ENSG00000156709	False	fewer_than_50_cells	hepg2
+AKIRIN2	75	4976	6642	ENSG00000135334	True	eligible	hepg2
+ALDOA	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+ALG13	30	4976	6642	ENSG00000101901	False	fewer_than_50_cells	hepg2
+ALG2	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANAPC1	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANAPC10	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANAPC11	76	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANAPC13	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANAPC5	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANKLE2	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANKRD11	92	4976	6642	ENSG00000167522	True	eligible	hepg2
+ANKRD39	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+ANKS6	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+AP2M1	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+ARGLU1	36	4976	6642	ENSG00000134884	False	fewer_than_50_cells	hepg2
+ARL2	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+ARPC4	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+ASCC3	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+ASF1B	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATF5	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP11B	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP2A2	69	4976	6642	ENSG00000174437	True	eligible	hepg2
+ATP5ME	37	4976	6642	ENSG00000169020	False	fewer_than_50_cells	hepg2
+ATP5MF	55	4976	6642	ENSG00000241468	True	eligible	hepg2
+ATP5PD	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6AP1	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6AP2	125	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V0B	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V0C	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V0D1	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V1A	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V1B2	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V1F	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V1G1	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATP6V1H	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+ATR	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+AURKA	112	4976	6642		False	no_exact_CD4_mapping	hepg2
+AURKAIP1	51	4976	6642	ENSG00000175756	True	eligible	hepg2
+BAG6	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+BANP	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+BAP1	98	4976	6642		False	no_exact_CD4_mapping	hepg2
+BARD1	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+BCLAF1	38	4976	6642	ENSG00000029363	False	fewer_than_50_cells	hepg2
+BCR	41	4976	6642	ENSG00000186716	False	fewer_than_50_cells	hepg2
+BCS1L	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+BET1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+BMS1	104	4976	6642		False	no_exact_CD4_mapping	hepg2
+BOD1L1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+BPTF	228	4976	6642		False	no_exact_CD4_mapping	hepg2
+BRCA1	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+BRCA2	114	4976	6642		False	no_exact_CD4_mapping	hepg2
+BRD2	43	4976	6642	ENSG00000204256	False	fewer_than_50_cells	hepg2
+BRF1	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+BRIP1	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+BRIX1	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+BTAF1	34	4976	6642	ENSG00000095564	False	fewer_than_50_cells	hepg2
+BTF3	188	4976	6642		False	no_exact_CD4_mapping	hepg2
+BTF3L4	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+BUB1	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+BUB1B	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+BYSL	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+C12orf45	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+C17orf58	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+C18orf21	33	4976	6642	ENSG00000141428	False	fewer_than_50_cells	hepg2
+C19orf25	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+C19orf53	33	4976	6642	ENSG00000104979	False	fewer_than_50_cells	hepg2
+C1orf131	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+C7orf26	211	4976	6642		False	no_exact_CD4_mapping	hepg2
+C9orf16	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+C9orf78	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+CABIN1	56	4976	6642	ENSG00000099991	True	eligible	hepg2
+CALR	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+CASC3	30	4976	6642	ENSG00000108349	False	fewer_than_50_cells	hepg2
+CBX1	47	4976	6642	ENSG00000108468	False	fewer_than_50_cells	hepg2
+CCAR1	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCDC115	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCDC174	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCDC59	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCDC6	396	4976	6642	ENSG00000108091	True	eligible	hepg2
+CCDC86	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCNB1	42	4976	6642	ENSG00000134057	False	fewer_than_50_cells	hepg2
+CCNC	44	4976	6642	ENSG00000112237	False	fewer_than_50_cells	hepg2
+CCND3	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCNH	92	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCP110	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT2	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT3	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT4	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT5	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT6A	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT7	109	4976	6642		False	no_exact_CD4_mapping	hepg2
+CCT8	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+CD2BP2	31	4976	6642	ENSG00000169217	False	fewer_than_50_cells	hepg2
+CD3EAP	90	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC123	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC16	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC20	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC42	117	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC45	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDC6	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDIPT	51	4976	6642	ENSG00000103502	True	eligible	hepg2
+CDK1	134	4976	6642		False	no_exact_CD4_mapping	hepg2
+CDK2	77	4976	6642	ENSG00000123374	True	eligible	hepg2
+CDT1	93	4976	6642		False	no_exact_CD4_mapping	hepg2
+CEBPZ	121	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPC	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPJ	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPK	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPN	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPT	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+CENPW	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+CFL1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHAF1B	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHCHD1	37	4976	6642	ENSG00000172586	False	fewer_than_50_cells	hepg2
+CHCHD2	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHCHD4	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHD4	33	4976	6642	ENSG00000111642	False	fewer_than_50_cells	hepg2
+CHEK1	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHERP	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHMP4B	30	4976	6642	ENSG00000101421	False	fewer_than_50_cells	hepg2
+CHMP6	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHMP7	30	4976	6642	ENSG00000147457	False	fewer_than_50_cells	hepg2
+CHORDC1	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+CHTOP	36	4976	6642	ENSG00000160679	False	fewer_than_50_cells	hepg2
+CIAO1	70	4976	6642	ENSG00000144021	True	eligible	hepg2
+CIAPIN1	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+CLASRP	146	4976	6642		False	no_exact_CD4_mapping	hepg2
+CLPB	37	4976	6642	ENSG00000162129	False	fewer_than_50_cells	hepg2
+CMPK1	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+CMTR1	56	4976	6642	ENSG00000137200	True	eligible	hepg2
+CMTR2	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+CNN2	71	4976	6642	ENSG00000064666	True	eligible	hepg2
+CNOT1	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+CNOT10	81	4976	6642	ENSG00000182973	True	eligible	hepg2
+CNOT9	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+COA5	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+COASY	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+COG1	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+COG2	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+COG4	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+COG6	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+COMTD1	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+COPS2	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+COPS3	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+COPS4	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+COPS5	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+COPS8	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+COQ2	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+COQ4	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+COQ5	30	4976	6642	ENSG00000110871	False	fewer_than_50_cells	hepg2
+COX10	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+COX11	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+COX5A	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+COX7C	41	4976	6642	ENSG00000127184	False	fewer_than_50_cells	hepg2
+CPSF1	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+CPSF3	189	4976	6642		False	no_exact_CD4_mapping	hepg2
+CPSF4	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+CPSF6	34	4976	6642	ENSG00000111605	False	fewer_than_50_cells	hepg2
+CS	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+CSDE1	48	4976	6642	ENSG00000009307	False	fewer_than_50_cells	hepg2
+CSE1L	233	4976	6642		False	no_exact_CD4_mapping	hepg2
+CSNK2B	109	4976	6642	ENSG00000204435	True	eligible	hepg2
+CSTF1	258	4976	6642		False	no_exact_CD4_mapping	hepg2
+CSTF3	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+CTCF	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+CTNNBL1	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+CTU2	56	4976	6642	ENSG00000174177	True	eligible	hepg2
+CUL1	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+CUL2	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+CWC15	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+CWC22	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+CYC1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+CYFIP1	33	4976	6642	ENSG00000273749	False	fewer_than_50_cells	hepg2
+CYREN	39	4976	6642	ENSG00000122783	False	fewer_than_50_cells	hepg2
+DAP3	51	4976	6642	ENSG00000132676	True	eligible	hepg2
+DARS	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+DAXX	39	4976	6642	ENSG00000204209	False	fewer_than_50_cells	hepg2
+DBR1	76	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCAF6	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCTN1	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCTN2	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCTN3	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCTN4	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCTN6	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+DCUN1D5	84	4976	6642	ENSG00000137692	True	eligible	hepg2
+DDOST	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX1	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX10	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX17	62	4976	6642	ENSG00000100201	True	eligible	hepg2
+DDX18	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX19A	168	4976	6642	ENSG00000168872	True	eligible	hepg2
+DDX20	45	4976	6642	ENSG00000064703	False	fewer_than_50_cells	hepg2
+DDX21	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX23	148	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX27	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX3X	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX41	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX5	92	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX51	142	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX52	92	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX55	134	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX56	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+DDX6	46	4976	6642	ENSG00000110367	False	fewer_than_50_cells	hepg2
+DENR	52	4976	6642	ENSG00000139726	True	eligible	hepg2
+DERL2	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+DESI1	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHODH	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHPS	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHX15	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHX16	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHX29	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHX33	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+DHX36	39	4976	6642	ENSG00000174953	False	fewer_than_50_cells	hepg2
+DHX37	119	4976	6642		False	no_exact_CD4_mapping	hepg2
+DIMT1	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+DKC1	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+DLD	98	4976	6642		False	no_exact_CD4_mapping	hepg2
+DNAJA1	53	4976	6642	ENSG00000086061	True	eligible	hepg2
+DNAJA3	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+DNAJC17	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+DNAJC19	51	4976	6642	ENSG00000205981	True	eligible	hepg2
+DNAJC8	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+DNM1L	37	4976	6642	ENSG00000087470	False	fewer_than_50_cells	hepg2
+DNMT1	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+DNTTIP2	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+DOHH	84	4976	6642	ENSG00000129932	True	eligible	hepg2
+DOLK	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+DPH2	49	4976	6642	ENSG00000132768	False	fewer_than_50_cells	hepg2
+DPH3	38	4976	6642	ENSG00000154813	False	fewer_than_50_cells	hepg2
+DPH6	41	4976	6642	ENSG00000134146	False	fewer_than_50_cells	hepg2
+DRAP1	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+DRG1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+DSTYK	69	4976	6642	ENSG00000133059	True	eligible	hepg2
+DTL	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+DYNC1I2	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+DYNLL1	48	4976	6642	ENSG00000088986	False	fewer_than_50_cells	hepg2
+DYNLL2	79	4976	6642	ENSG00000264364	True	eligible	hepg2
+E2F6	54	4976	6642	ENSG00000169016	True	eligible	hepg2
+E4F1	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+EBNA1BP2	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+ECD	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+EDC4	47	4976	6642	ENSG00000038358	False	fewer_than_50_cells	hepg2
+EFR3A	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+EFTUD2	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+EHMT2	95	4976	6642	ENSG00000204371	True	eligible	hepg2
+EIF1	50	4976	6642	ENSG00000173812	True	eligible	hepg2
+EIF1AD	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF1AX	78	4976	6642	ENSG00000173674	True	eligible	hepg2
+EIF2B1	177	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2B2	175	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2B3	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2B4	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2B5	111	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2S1	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2S2	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF2S3	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF3A	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF3B	114	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF3I	87	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF3J	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF3L	43	4976	6642	ENSG00000100129	False	fewer_than_50_cells	hepg2
+EIF4A1	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF4A3	193	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF4B	200	4976	6642	ENSG00000063046	True	eligible	hepg2
+EIF4E	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF4G1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF4G2	50	4976	6642	ENSG00000110321	True	eligible	hepg2
+EIF4H	50	4976	6642	ENSG00000106682	True	eligible	hepg2
+EIF5A	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+EIF6	91	4976	6642		False	no_exact_CD4_mapping	hepg2
+ELAC2	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+ELL	230	4976	6642		False	no_exact_CD4_mapping	hepg2
+ELOB	61	4976	6642	ENSG00000103363	True	eligible	hepg2
+ELOF1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+ELOVL1	58	4976	6642	ENSG00000066322	True	eligible	hepg2
+ELP3	100	4976	6642	ENSG00000134014	True	eligible	hepg2
+ELP5	45	4976	6642	ENSG00000170291	False	fewer_than_50_cells	hepg2
+ELP6	34	4976	6642	ENSG00000163832	False	fewer_than_50_cells	hepg2
+EMC1	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+EMC4	48	4976	6642	ENSG00000128463	False	fewer_than_50_cells	hepg2
+EMC7	85	4976	6642		False	no_exact_CD4_mapping	hepg2
+ENO1	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+ENY2	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+EPRS	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+ERAL1	34	4976	6642	ENSG00000132591	False	fewer_than_50_cells	hepg2
+ERCC2	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+ERCC3	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+ESF1	154	4976	6642		False	no_exact_CD4_mapping	hepg2
+ETF1	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC1	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC2	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC3	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC4	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC5	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOC7	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC1	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC2	114	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC3	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC4	121	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC5	127	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC7	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC8	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+EXOSC9	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+FAM136A	275	4976	6642		False	no_exact_CD4_mapping	hepg2
+FAM207A	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+FAM32A	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+FARSA	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+FASN	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+FASTKD5	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+FAU	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+FBXO42	265	4976	6642	ENSG00000037637	True	eligible	hepg2
+FCF1	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+FDPS	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+FDXR	38	4976	6642	ENSG00000161513	False	fewer_than_50_cells	hepg2
+FGFR1OP	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+FNBP4	90	4976	6642	ENSG00000109920	True	eligible	hepg2
+FNTA	153	4976	6642		False	no_exact_CD4_mapping	hepg2
+FXN	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+GABPA	76	4976	6642		False	no_exact_CD4_mapping	hepg2
+GABPB1	42	4976	6642	ENSG00000104064	False	fewer_than_50_cells	hepg2
+GAR1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+GART	60	4976	6642	ENSG00000159131	True	eligible	hepg2
+GCLC	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+GEMIN4	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+GEMIN5	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+GFER	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+GFM1	717	4976	6642	ENSG00000168827	True	eligible	hepg2
+GFOD2	123	4976	6642	ENSG00000141098	True	eligible	hepg2
+GINS1	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+GINS2	60	4976	6642	ENSG00000131153	True	eligible	hepg2
+GINS4	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+GLB1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+GLE1	97	4976	6642		False	no_exact_CD4_mapping	hepg2
+GLRX3	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+GLRX5	93	4976	6642	ENSG00000182512	True	eligible	hepg2
+GMPPB	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+GNL2	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+GNL3	104	4976	6642		False	no_exact_CD4_mapping	hepg2
+GNL3L	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+GNPAT	30	4976	6642	ENSG00000116906	False	fewer_than_50_cells	hepg2
+GNPNAT1	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+GOLT1B	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+GPKOW	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+GPN1	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+GPN3	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+GPS1	269	4976	6642		False	no_exact_CD4_mapping	hepg2
+GPS2	35	4976	6642	ENSG00000132522	False	fewer_than_50_cells	hepg2
+GRPEL1	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+GRSF1	61	4976	6642	ENSG00000132463	True	eligible	hepg2
+GRWD1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+GSK3B	55	4976	6642	ENSG00000082701	True	eligible	hepg2
+GSPT1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2A1	87	4976	6642	ENSG00000165417	True	eligible	hepg2
+GTF2A2	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2E1	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2E2	450	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2F2	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2H1	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2H3	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF2H4	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF3A	41	4976	6642	ENSG00000122034	False	fewer_than_50_cells	hepg2
+GTF3C1	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF3C2	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTF3C6	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+GTPBP4	127	4976	6642		False	no_exact_CD4_mapping	hepg2
+GUK1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+GYG1	59	4976	6642	ENSG00000163754	True	eligible	hepg2
+H2AFX	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+H2AFZ	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+H3F3A	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+HARS	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+HAUS8	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+HDAC3	40	4976	6642	ENSG00000171720	False	fewer_than_50_cells	hepg2
+HDAC7	44	4976	6642	ENSG00000061273	False	fewer_than_50_cells	hepg2
+HECTD1	44	4976	6642	ENSG00000092148	False	fewer_than_50_cells	hepg2
+HERC1	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+HGS	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+HIPK1	38	4976	6642	ENSG00000163349	False	fewer_than_50_cells	hepg2
+HJURP	76	4976	6642		False	no_exact_CD4_mapping	hepg2
+HMBOX1	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+HMGA1	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+HMGB3	37	4976	6642	ENSG00000029993	False	fewer_than_50_cells	hepg2
+HMGCS1	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+HNRNPA1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+HNRNPDL	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+HNRNPH1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+HNRNPK	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+HNRNPL	147	4976	6642		False	no_exact_CD4_mapping	hepg2
+HPS5	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+HSCB	179	4976	6642		False	no_exact_CD4_mapping	hepg2
+HSD17B10	217	4976	6642	ENSG00000072506	True	eligible	hepg2
+HSD17B12	165	4976	6642		False	no_exact_CD4_mapping	hepg2
+HSP90B1	57	4976	6642	ENSG00000166598	True	eligible	hepg2
+HSPA14	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+HSPA8	53	4976	6642	ENSG00000109971	True	eligible	hepg2
+HSPA9	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+HSPE1	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+HUS1	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+HUWE1	52	4976	6642	ENSG00000086758	True	eligible	hepg2
+IARS	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+IARS2	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+ICE1	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+ILF2	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+ILF3	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+IMP4	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+IMPDH2	87	4976	6642		False	no_exact_CD4_mapping	hepg2
+INF2	42	4976	6642	ENSG00000203485	False	fewer_than_50_cells	hepg2
+INO80	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+INO80B	44	4976	6642	ENSG00000115274	False	fewer_than_50_cells	hepg2
+INTS1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS10	40	4976	6642	ENSG00000104613	False	fewer_than_50_cells	hepg2
+INTS11	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS12	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS13	153	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS14	127	4976	6642	ENSG00000138614	True	eligible	hepg2
+INTS2	150	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS3	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS4	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS5	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS6	30	4976	6642	ENSG00000102786	False	fewer_than_50_cells	hepg2
+INTS7	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+INTS8	154	4976	6642		False	no_exact_CD4_mapping	hepg2
+IPO11	56	4976	6642	ENSG00000086200	True	eligible	hepg2
+IPO7	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+IPO9	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+ISCA2	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+ISCU	108	4976	6642		False	no_exact_CD4_mapping	hepg2
+ISG20L2	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+IST1	45	4976	6642	ENSG00000182149	False	fewer_than_50_cells	hepg2
+ITGB1BP1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+IWS1	37	4976	6642	ENSG00000163166	False	fewer_than_50_cells	hepg2
+JMJD6	60	4976	6642	ENSG00000070495	True	eligible	hepg2
+KAT7	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+KCMF1	38	4976	6642	ENSG00000176407	False	fewer_than_50_cells	hepg2
+KDM1A	44	4976	6642	ENSG00000004487	False	fewer_than_50_cells	hepg2
+KDM6A	87	4976	6642	ENSG00000147050	True	eligible	hepg2
+KEAP1	97	4976	6642		False	no_exact_CD4_mapping	hepg2
+KIAA0586	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+KIAA1143	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+KIF11	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+KIN	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+KRI1	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+KRR1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+KTI12	71	4976	6642	ENSG00000198841	True	eligible	hepg2
+LAMTOR1	109	4976	6642		False	no_exact_CD4_mapping	hepg2
+LAMTOR4	31	4976	6642	ENSG00000188186	False	fewer_than_50_cells	hepg2
+LARS	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+LARS2	44	4976	6642	ENSG00000011376	False	fewer_than_50_cells	hepg2
+LAS1L	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+LDB1	44	4976	6642	ENSG00000198728	False	fewer_than_50_cells	hepg2
+LETM1	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+LIMS1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+LONP1	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+LPIN1	71	4976	6642	ENSG00000134324	True	eligible	hepg2
+LRP5	50	4976	6642	ENSG00000162337	True	eligible	hepg2
+LRR1	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSG1	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM10	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM12	61	4976	6642	ENSG00000161654	True	eligible	hepg2
+LSM2	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM3	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM4	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM5	105	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM6	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+LSM7	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+LTV1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+LYRM4	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+MAD2L1	86	4976	6642		False	no_exact_CD4_mapping	hepg2
+MAD2L2	85	4976	6642		False	no_exact_CD4_mapping	hepg2
+MAK16	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+MALSU1	40	4976	6642	ENSG00000156928	False	fewer_than_50_cells	hepg2
+MANF	63	4976	6642	ENSG00000145050	True	eligible	hepg2
+MAP2K7	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+MARS	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+MASTL	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+MAT2A	97	4976	6642		False	no_exact_CD4_mapping	hepg2
+MAX	43	4976	6642	ENSG00000125952	False	fewer_than_50_cells	hepg2
+MBD3	30	4976	6642	ENSG00000071655	False	fewer_than_50_cells	hepg2
+MBIP	37	4976	6642	ENSG00000151332	False	fewer_than_50_cells	hepg2
+MBNL1	84	4976	6642	ENSG00000152601	True	eligible	hepg2
+MBTPS1	114	4976	6642	ENSG00000140943	True	eligible	hepg2
+MCL1	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM2	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM3	145	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM3AP	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM5	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM6	123	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCM7	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+MCMBP	129	4976	6642	ENSG00000197771	True	eligible	hepg2
+MDN1	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED11	86	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED14	200	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED16	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED17	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED19	110	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED21	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED29	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED30	36	4976	6642	ENSG00000164758	False	fewer_than_50_cells	hepg2
+MED4	130	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED6	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED7	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+MED8	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+MEN1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+METAP1	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+METAP2	36	4976	6642	ENSG00000111142	False	fewer_than_50_cells	hepg2
+METTL1	33	4976	6642	ENSG00000037897	False	fewer_than_50_cells	hepg2
+METTL14	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+METTL17	30	4976	6642	ENSG00000165792	False	fewer_than_50_cells	hepg2
+METTL3	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+MICOS10	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+MIOS	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+MIPEP	41	4976	6642	ENSG00000027001	False	fewer_than_50_cells	hepg2
+MIS18BP1	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+MLLT6	124	4976	6642		False	no_exact_CD4_mapping	hepg2
+MMS19	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+MMS22L	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+MNAT1	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+MOB4	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+MON1A	92	4976	6642	ENSG00000164077	True	eligible	hepg2
+MPG	31	4976	6642	ENSG00000103152	False	fewer_than_50_cells	hepg2
+MPHOSPH10	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+MPHOSPH6	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRGBP	110	4976	6642	ENSG00000101189	True	eligible	hepg2
+MRPL1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL10	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL14	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL16	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL18	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL20	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL24	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL27	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL3	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL32	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL34	393	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL35	317	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL36	415	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL37	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL38	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL39	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL4	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL41	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL49	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL50	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL51	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL54	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPL9	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS10	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS16	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS17	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS21	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS23	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS25	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS26	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS30	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS33	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS34	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS35	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS5	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS6	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS7	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+MRPS9	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+MSL1	34	4976	6642	ENSG00000188895	False	fewer_than_50_cells	hepg2
+MSRB1	37	4976	6642	ENSG00000198736	False	fewer_than_50_cells	hepg2
+MTG2	79	4976	6642	ENSG00000101181	True	eligible	hepg2
+MTHFD1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+MTOR	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+MVD	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+MYBBP1A	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+MYBL2	133	4976	6642		False	no_exact_CD4_mapping	hepg2
+MYC	49	4976	6642	ENSG00000136997	False	fewer_than_50_cells	hepg2
+MYCBP	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+MYSM1	37	4976	6642	ENSG00000162601	False	fewer_than_50_cells	hepg2
+MZT1	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA10	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA15	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA20	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA25	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA30	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAA35	58	4976	6642	ENSG00000135040	True	eligible	hepg2
+NAA50	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+NACA	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAF1	95	4976	6642		False	no_exact_CD4_mapping	hepg2
+NAPG	79	4976	6642	ENSG00000134265	True	eligible	hepg2
+NARS	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+NARS2	76	4976	6642	ENSG00000137513	True	eligible	hepg2
+NBAS	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+NCAPD2	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+NCAPG2	44	4976	6642	ENSG00000146918	False	fewer_than_50_cells	hepg2
+NCAPH2	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDC1	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFA11	35	4976	6642	ENSG00000174886	False	fewer_than_50_cells	hepg2
+NDUFA2	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFA3	36	4976	6642	ENSG00000170906	False	fewer_than_50_cells	hepg2
+NDUFA6	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFAB1	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFAF3	39	4976	6642	ENSG00000178057	False	fewer_than_50_cells	hepg2
+NDUFAF5	34	4976	6642	ENSG00000101247	False	fewer_than_50_cells	hepg2
+NDUFAF7	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFB3	36	4976	6642	ENSG00000119013	False	fewer_than_50_cells	hepg2
+NDUFB4	34	4976	6642	ENSG00000065518	False	fewer_than_50_cells	hepg2
+NDUFB8	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+NDUFS3	30	4976	6642	ENSG00000213619	False	fewer_than_50_cells	hepg2
+NELFA	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+NELFB	104	4976	6642		False	no_exact_CD4_mapping	hepg2
+NELFCD	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+NELFE	55	4976	6642	ENSG00000204356	True	eligible	hepg2
+NEMF	43	4976	6642	ENSG00000165525	False	fewer_than_50_cells	hepg2
+NFATC2IP	53	4976	6642	ENSG00000176953	True	eligible	hepg2
+NFRKB	67	4976	6642	ENSG00000170322	True	eligible	hepg2
+NFS1	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+NFYB	90	4976	6642		False	no_exact_CD4_mapping	hepg2
+NFYC	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+NHLRC2	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+NHP2	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+NIFK	95	4976	6642		False	no_exact_CD4_mapping	hepg2
+NIP7	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+NISCH	74	4976	6642	ENSG00000010322	True	eligible	hepg2
+NKAP	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+NKAPD1	57	4976	6642	ENSG00000150776	True	eligible	hepg2
+NLE1	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+NMD3	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOB1	85	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOC3L	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOC4L	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL10	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL11	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL12	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL6	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL7	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOL8	120	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOLC1	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOM1	121	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOP14	117	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOP16	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+NOP58	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+NPLOC4	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+NPM1	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+NRBP1	45	4976	6642	ENSG00000115216	False	fewer_than_50_cells	hepg2
+NRDE2	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+NSA2	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+NSMCE2	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+NSUN4	50	4976	6642	ENSG00000117481	True	eligible	hepg2
+NUB1	78	4976	6642	ENSG00000013374	True	eligible	hepg2
+NUBP2	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUDC	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUDCD3	169	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUDT15	37	4976	6642	ENSG00000136159	False	fewer_than_50_cells	hepg2
+NUFIP1	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP107	124	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP133	203	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP153	90	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP160	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP214	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP35	51	4976	6642	ENSG00000163002	True	eligible	hepg2
+NUP43	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP54	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP62	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP85	133	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP88	197	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUP98	128	4976	6642		False	no_exact_CD4_mapping	hepg2
+NUTF2	91	4976	6642		False	no_exact_CD4_mapping	hepg2
+NVL	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+OGFOD1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+OIP5	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+OPA1	39	4976	6642	ENSG00000198836	False	fewer_than_50_cells	hepg2
+ORC3	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+ORC4	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+ORC5	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+ORC6	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+OSGEP	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+OSTC	35	4976	6642	ENSG00000198856	False	fewer_than_50_cells	hepg2
+PABPC1	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+PABPC4	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+PABPN1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+PAF1	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+PALB2	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+PAM16	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+PARN	88	4976	6642	ENSG00000140694	True	eligible	hepg2
+PAXBP1	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+PCBP1	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+PCID2	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+PCNA	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+PCNX3	57	4976	6642	ENSG00000197136	True	eligible	hepg2
+PDAP1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+PDCD11	131	4976	6642		False	no_exact_CD4_mapping	hepg2
+PDCD5	93	4976	6642	ENSG00000105185	True	eligible	hepg2
+PDCD6	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+PDCD6IP	78	4976	6642	ENSG00000170248	True	eligible	hepg2
+PDHA1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+PDRG1	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+PELP1	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+PES1	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+PET117	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+PEX19	50	4976	6642	ENSG00000162735	True	eligible	hepg2
+PFDN2	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+PFDN4	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+PFDN6	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+PFN1	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+PGAM1	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+PGD	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+PGK1	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+PGPEP1	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+PGS1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+PHB	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+PHB2	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+PHF12	46	4976	6642	ENSG00000109118	False	fewer_than_50_cells	hepg2
+PI4KA	216	4976	6642		False	no_exact_CD4_mapping	hepg2
+PIAS1	47	4976	6642	ENSG00000033800	False	fewer_than_50_cells	hepg2
+PIGH	30	4976	6642	ENSG00000100564	False	fewer_than_50_cells	hepg2
+PITRM1	76	4976	6642	ENSG00000107959	True	eligible	hepg2
+PLK1	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+PLK4	199	4976	6642		False	no_exact_CD4_mapping	hepg2
+PMF1	121	4976	6642		False	no_exact_CD4_mapping	hepg2
+PMPCA	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+PMPCB	106	4976	6642		False	no_exact_CD4_mapping	hepg2
+PNKP	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+PNN	149	4976	6642		False	no_exact_CD4_mapping	hepg2
+PNO1	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+PNPT1	46	4976	6642	ENSG00000138035	False	fewer_than_50_cells	hepg2
+POGZ	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLA1	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLD1	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLD2	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLE	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR1D	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR1E	108	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2B	111	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2C	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2E	123	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2F	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2G	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2H	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2I	133	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2K	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR2M	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3B	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3C	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3D	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3E	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3F	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLR3K	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+POLRMT	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+POP1	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+POP4	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+POP5	86	4976	6642		False	no_exact_CD4_mapping	hepg2
+POP7	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPA1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPA2	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPAN	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPIA	48	4976	6642	ENSG00000196262	False	fewer_than_50_cells	hepg2
+PPIL2	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPME1	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP1R11	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP1R15B	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP1R2	99	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP1R37	273	4976	6642	ENSG00000104866	True	eligible	hepg2
+PPP1R8	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP2CA	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP2R1A	152	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP2R3C	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+PPP6C	433	4976	6642	ENSG00000119414	True	eligible	hepg2
+PPRC1	40	4976	6642	ENSG00000148840	False	fewer_than_50_cells	hepg2
+PRC1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRDM4	34	4976	6642	ENSG00000110851	False	fewer_than_50_cells	hepg2
+PRELID1	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRELID3B	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRIM1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRIM2	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRKCA	37	4976	6642	ENSG00000154229	False	fewer_than_50_cells	hepg2
+PRORP	31	4976	6642	ENSG00000100890	False	fewer_than_50_cells	hepg2
+PRPF19	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF3	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF31	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF39	68	4976	6642	ENSG00000185246	True	eligible	hepg2
+PRPF4	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF40A	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF4B	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRPF8	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+PRRC2A	41	4976	6642	ENSG00000204469	False	fewer_than_50_cells	hepg2
+PSAT1	68	4976	6642	ENSG00000135069	True	eligible	hepg2
+PSMA3	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMA4	112	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMB1	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMB2	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMB3	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMB5	113	4976	6642	ENSG00000100804	True	eligible	hepg2
+PSMC1	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMC4	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMC5	112	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMD11	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMD14	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMD4	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSME1	37	4976	6642	ENSG00000092010	False	fewer_than_50_cells	hepg2
+PSME2	42	4976	6642	ENSG00000100911	False	fewer_than_50_cells	hepg2
+PSMG1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+PSMG2	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+PTCD3	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+PTEN	63	4976	6642	ENSG00000171862	True	eligible	hepg2
+PTMA	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+PTPMT1	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+PTPN1	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+PTPN11	53	4976	6642	ENSG00000179295	True	eligible	hepg2
+PUF60	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+PYURF	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+QARS	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+QRSL1	49	4976	6642	ENSG00000130348	False	fewer_than_50_cells	hepg2
+RAB4A	74	4976	6642	ENSG00000168118	True	eligible	hepg2
+RAB6A	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+RABGGTA	240	4976	6642		False	no_exact_CD4_mapping	hepg2
+RABGGTB	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAC1	41	4976	6642	ENSG00000136238	False	fewer_than_50_cells	hepg2
+RAC3	91	4976	6642	ENSG00000169750	True	eligible	hepg2
+RAD51	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAD51C	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAD51D	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAE1	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAMAC	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+RAN	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+RARS	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RARS2	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBBP4	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBBP5	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBBP8	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM10	168	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM17	35	4976	6642	ENSG00000134453	False	fewer_than_50_cells	hepg2
+RBM19	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM28	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM33	45	4976	6642	ENSG00000184863	False	fewer_than_50_cells	hepg2
+RBM4	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM42	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBM48	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBMX2	112	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBMXL1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+RBX1	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+RCC1	130	4976	6642		False	no_exact_CD4_mapping	hepg2
+RCL1	102	4976	6642		False	no_exact_CD4_mapping	hepg2
+RFC2	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+RFC3	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+RFC4	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RFC5	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+RHOQ	145	4976	6642		False	no_exact_CD4_mapping	hepg2
+RINT1	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+RIOK1	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+RMI1	35	4976	6642	ENSG00000178966	False	fewer_than_50_cells	hepg2
+RNASEH2C	123	4976	6642		False	no_exact_CD4_mapping	hepg2
+RNF113A	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RNF14	65	4976	6642	ENSG00000013561	True	eligible	hepg2
+RNF8	117	4976	6642	ENSG00000112130	True	eligible	hepg2
+RNGTT	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+RNPC3	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+ROMO1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPA1	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPA2	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPA3	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPAP1	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPAP2	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPAP3	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPF1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPIA	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL10	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL10A	105	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL11	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL13	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL14	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL15	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL17	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL18	76	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL18A	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL23	134	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL23A	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL24	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL26	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL27A	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL28	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL29	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL30	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL31	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL32	96	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL34	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL35	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL35A	174	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL36	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL36A	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL37A	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL38	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL4	89	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL41	101	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL5	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL6	106	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL7	110	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL7L1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL8	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPL9	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPLP0	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPP14	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPP21	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPP30	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPP40	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS11	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS12	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS13	144	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS14	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS15	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS15A	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS18	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS19	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS19BP1	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS2	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS20	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS21	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS24	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS26	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS27	87	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS27A	107	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS28	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS3	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS3A	50	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS4X	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS6	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS7	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS8	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPS9	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPSA	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+RPUSD3	75	4976	6642	ENSG00000156990	True	eligible	hepg2
+RPUSD4	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRN3	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRP12	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRP15	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRP7A	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRP9	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+RRS1	132	4976	6642		False	no_exact_CD4_mapping	hepg2
+RSL24D1	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+RTCB	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+RTRAF	110	4976	6642		False	no_exact_CD4_mapping	hepg2
+RTTN	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+RUVBL1	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+RUVBL2	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+SAE1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+SAMD4B	43	4976	6642	ENSG00000179134	False	fewer_than_50_cells	hepg2
+SAP18	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+SARS2	35	4976	6642	ENSG00000104835	False	fewer_than_50_cells	hepg2
+SART1	103	4976	6642		False	no_exact_CD4_mapping	hepg2
+SART3	337	4976	6642		False	no_exact_CD4_mapping	hepg2
+SASS6	61	4976	6642		False	no_exact_CD4_mapping	hepg2
+SBNO1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+SCAF1	79	4976	6642		False	no_exact_CD4_mapping	hepg2
+SCAP	93	4976	6642	ENSG00000114650	True	eligible	hepg2
+SCD	70	4976	6642	ENSG00000099194	True	eligible	hepg2
+SCFD1	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+SDAD1	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+SDHAF2	67	4976	6642	ENSG00000167985	True	eligible	hepg2
+SDHC	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+SDR39U1	32	4976	6642	ENSG00000100445	False	fewer_than_50_cells	hepg2
+SEC61B	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+SEC61G	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+SEH1L	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+SEM1	93	4976	6642		False	no_exact_CD4_mapping	hepg2
+SEPHS2	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+SETD1A	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+SETD5	46	4976	6642	ENSG00000168137	False	fewer_than_50_cells	hepg2
+SETDB1	62	4976	6642	ENSG00000143379	True	eligible	hepg2
+SETX	85	4976	6642	ENSG00000107290	True	eligible	hepg2
+SF3B3	279	4976	6642		False	no_exact_CD4_mapping	hepg2
+SF3B4	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+SF3B5	94	4976	6642		False	no_exact_CD4_mapping	hepg2
+SHC1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+SHOC2	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+SHQ1	168	4976	6642		False	no_exact_CD4_mapping	hepg2
+SKA3	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+SKP1	51	4976	6642		False	no_exact_CD4_mapping	hepg2
+SLBP	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+SLC1A5	455	4976	6642	ENSG00000105281	True	eligible	hepg2
+SLC39A7	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+SLC39A9	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+SLC7A6OS	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+SLU7	290	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMC1A	69	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMC5	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMC6	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMG5	153	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMG7	32	4976	6642	ENSG00000116698	False	fewer_than_50_cells	hepg2
+SMNDC1	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+SMUG1	47	4976	6642	ENSG00000123415	False	fewer_than_50_cells	hepg2
+SNAPC2	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNAPC3	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNAPC5	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP200	111	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP25	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP27	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP35	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP40	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP48	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRNP70	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPA1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPB	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPC	105	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPD1	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPD3	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPE	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNRPF	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+SNUPN	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+SOD2	42	4976	6642	ENSG00000291237	False	fewer_than_50_cells	hepg2
+SP1	77	4976	6642	ENSG00000185591	True	eligible	hepg2
+SPAG7	40	4976	6642	ENSG00000091640	False	fewer_than_50_cells	hepg2
+SPATA5L1	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+SPC25	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+SPCS3	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+SPG7	51	4976	6642	ENSG00000197912	True	eligible	hepg2
+SPOUT1	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+SPRTN	38	4976	6642	ENSG00000010072	False	fewer_than_50_cells	hepg2
+SPTSSA	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRA1	118	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRBD1	136	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRF	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRFBP1	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRP14	88	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRP54	112	4976	6642	ENSG00000100883	True	eligible	hepg2
+SRP68	119	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRP72	178	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRP9	83	4976	6642	ENSG00000143742	True	eligible	hepg2
+SRPRB	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRRM1	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRRM2	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRSF1	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+SRSF6	106	4976	6642	ENSG00000124193	True	eligible	hepg2
+SRSF7	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+SS18L2	34	4976	6642	ENSG00000008324	False	fewer_than_50_cells	hepg2
+SSBP3	175	4976	6642	ENSG00000157216	True	eligible	hepg2
+SSU72	194	4976	6642		False	no_exact_CD4_mapping	hepg2
+STIL	110	4976	6642		False	no_exact_CD4_mapping	hepg2
+STRAP	46	4976	6642	ENSG00000023734	False	fewer_than_50_cells	hepg2
+STT3B	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+STX5	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+STXBP4	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+SUDS3	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+SUGT1	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+SUMO2	45	4976	6642	ENSG00000188612	False	fewer_than_50_cells	hepg2
+SUPT16H	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+SUPT20H	77	4976	6642	ENSG00000102710	True	eligible	hepg2
+SURF6	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+SYMPK	91	4976	6642		False	no_exact_CD4_mapping	hepg2
+SYS1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+TACC3	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+TADA2B	39	4976	6642	ENSG00000173011	False	fewer_than_50_cells	hepg2
+TADA3	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF10	47	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF11	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF12	52	4976	6642	ENSG00000120656	True	eligible	hepg2
+TAF13	130	4976	6642	ENSG00000197780	True	eligible	hepg2
+TAF1B	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF1D	104	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF2	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF3	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF5	58	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF6	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF7	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAF8	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+TAMM41	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+TARS	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+TARS2	61	4976	6642	ENSG00000143374	True	eligible	hepg2
+TAZ	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+TBCA	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+TBCB	53	4976	6642		False	no_exact_CD4_mapping	hepg2
+TBCD	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+TBP	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+TBPL1	71	4976	6642	ENSG00000028839	True	eligible	hepg2
+TCERG1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+TCOF1	114	4976	6642		False	no_exact_CD4_mapping	hepg2
+TEN1	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+TERF2	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+TEX10	150	4976	6642		False	no_exact_CD4_mapping	hepg2
+TFAM	1166	4976	6642	ENSG00000108064	True	eligible	hepg2
+TFB1M	37	4976	6642	ENSG00000029639	False	fewer_than_50_cells	hepg2
+TFDP1	141	4976	6642	ENSG00000198176	True	eligible	hepg2
+TFRC	63	4976	6642		False	no_exact_CD4_mapping	hepg2
+TGS1	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+THAP1	186	4976	6642		False	no_exact_CD4_mapping	hepg2
+THAP11	83	4976	6642	ENSG00000168286	True	eligible	hepg2
+THOC1	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+THOC2	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+THOC3	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+THOC5	75	4976	6642		False	no_exact_CD4_mapping	hepg2
+THOC6	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+THOC7	201	4976	6642		False	no_exact_CD4_mapping	hepg2
+THRAP3	41	4976	6642	ENSG00000054118	False	fewer_than_50_cells	hepg2
+TIMM10	53	4976	6642	ENSG00000134809	True	eligible	hepg2
+TIMM13	66	4976	6642		False	no_exact_CD4_mapping	hepg2
+TIMM23B	260	4976	6642		False	no_exact_CD4_mapping	hepg2
+TIMM44	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+TIMM8A	56	4976	6642	ENSG00000126953	True	eligible	hepg2
+TIMM9	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+TINF2	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+TM7SF2	46	4976	6642	ENSG00000149809	False	fewer_than_50_cells	hepg2
+TMA16	31	4976	6642		False	no_exact_CD4_mapping	hepg2
+TMED10	41	4976	6642	ENSG00000170348	False	fewer_than_50_cells	hepg2
+TMEM127	39	4976	6642		False	no_exact_CD4_mapping	hepg2
+TMEM199	32	4976	6642		False	no_exact_CD4_mapping	hepg2
+TMEM214	236	4976	6642	ENSG00000119777	True	eligible	hepg2
+TMEM242	202	4976	6642	ENSG00000215712	True	eligible	hepg2
+TMSB10	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+TMX2	68	4976	6642	ENSG00000213593	True	eligible	hepg2
+TNPO3	54	4976	6642		False	no_exact_CD4_mapping	hepg2
+TNRC6A	81	4976	6642	ENSG00000090905	True	eligible	hepg2
+TOE1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+TOMM22	71	4976	6642		False	no_exact_CD4_mapping	hepg2
+TOMM40	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+TOP3A	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+TOPBP1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+TP53I13	46	4976	6642	ENSG00000167543	False	fewer_than_50_cells	hepg2
+TP53RK	32	4976	6642	ENSG00000172315	False	fewer_than_50_cells	hepg2
+TPR	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+TPRKB	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+TPT1	218	4976	6642		False	no_exact_CD4_mapping	hepg2
+TPX2	114	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRA2B	40	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRAPPC1	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRAPPC11	231	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRAPPC3	64	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRAPPC4	37	4976	6642	ENSG00000196655	False	fewer_than_50_cells	hepg2
+TRAPPC5	100	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRAPPC8	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRIAP1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRMT112	60	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRMT5	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRMT6	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+TRNT1	220	4976	6642		False	no_exact_CD4_mapping	hepg2
+TSEN2	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+TSEN54	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+TSFM	33	4976	6642	ENSG00000123297	False	fewer_than_50_cells	hepg2
+TSR1	150	4976	6642		False	no_exact_CD4_mapping	hepg2
+TSR2	77	4976	6642		False	no_exact_CD4_mapping	hepg2
+TTC1	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+TTC27	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+TTC4	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+TTI1	37	4976	6642		False	no_exact_CD4_mapping	hepg2
+TTK	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBA1B	78	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBB	88	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBB2A	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBE1	52	4976	6642	ENSG00000074935	True	eligible	hepg2
+TUBG1	121	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBGCP2	57	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBGCP4	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUBGCP5	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+TUFM	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+TXNL4B	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+U2SURP	56	4976	6642	ENSG00000163714	True	eligible	hepg2
+UBA2	112	4976	6642		False	no_exact_CD4_mapping	hepg2
+UBAP1	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+UBE2H	43	4976	6642	ENSG00000186591	False	fewer_than_50_cells	hepg2
+UBE2I	65	4976	6642		False	no_exact_CD4_mapping	hepg2
+UBE2L3	47	4976	6642	ENSG00000185651	False	fewer_than_50_cells	hepg2
+UBE3C	30	4976	6642	ENSG00000009335	False	fewer_than_50_cells	hepg2
+UBL5	81	4976	6642		False	no_exact_CD4_mapping	hepg2
+UBQLN4	69	4976	6642	ENSG00000160803	True	eligible	hepg2
+UBR5	42	4976	6642	ENSG00000104517	False	fewer_than_50_cells	hepg2
+UCHL5	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+UFL1	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+UFM1	32	4976	6642	ENSG00000120686	False	fewer_than_50_cells	hepg2
+UHRF1	59	4976	6642		False	no_exact_CD4_mapping	hepg2
+UMPS	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+UPF2	34	4976	6642		False	no_exact_CD4_mapping	hepg2
+UQCC2	30	4976	6642	ENSG00000137288	False	fewer_than_50_cells	hepg2
+URB1	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+URI1	128	4976	6642		False	no_exact_CD4_mapping	hepg2
+URM1	38	4976	6642	ENSG00000167118	False	fewer_than_50_cells	hepg2
+UROD	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+USP10	40	4976	6642	ENSG00000103194	False	fewer_than_50_cells	hepg2
+USP14	91	4976	6642	ENSG00000101557	True	eligible	hepg2
+USP5	85	4976	6642		False	no_exact_CD4_mapping	hepg2
+USP8	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+USP9X	35	4976	6642	ENSG00000124486	False	fewer_than_50_cells	hepg2
+UTP11	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+UTP15	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+UTP18	84	4976	6642		False	no_exact_CD4_mapping	hepg2
+UTP20	83	4976	6642		False	no_exact_CD4_mapping	hepg2
+UTP23	88	4976	6642		False	no_exact_CD4_mapping	hepg2
+UTP6	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+UXS1	45	4976	6642	ENSG00000115652	False	fewer_than_50_cells	hepg2
+UXT	42	4976	6642		False	no_exact_CD4_mapping	hepg2
+VARS	80	4976	6642		False	no_exact_CD4_mapping	hepg2
+VPS13D	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+VPS29	33	4976	6642	ENSG00000111237	False	fewer_than_50_cells	hepg2
+VPS35	99	4976	6642		False	no_exact_CD4_mapping	hepg2
+VPS41	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+VPS54	94	4976	6642		False	no_exact_CD4_mapping	hepg2
+WARS	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+WBP1	34	4976	6642	ENSG00000239779	False	fewer_than_50_cells	hepg2
+WBP1L	31	4976	6642	ENSG00000166272	False	fewer_than_50_cells	hepg2
+WDHD1	55	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR1	105	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR12	108	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR18	143	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR26	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR3	73	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR33	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR36	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR4	105	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR43	74	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR46	82	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR5	46	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR70	149	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR75	44	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR77	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+WDR83OS	46	4976	6642	ENSG00000105583	False	fewer_than_50_cells	hepg2
+WTAP	135	4976	6642	ENSG00000146457	True	eligible	hepg2
+XPO1	45	4976	6642		False	no_exact_CD4_mapping	hepg2
+XPO5	54	4976	6642	ENSG00000124571	True	eligible	hepg2
+XRCC1	38	4976	6642	ENSG00000073050	False	fewer_than_50_cells	hepg2
+XRCC2	36	4976	6642		False	no_exact_CD4_mapping	hepg2
+XRCC5	38	4976	6642		False	no_exact_CD4_mapping	hepg2
+XRCC6	41	4976	6642		False	no_exact_CD4_mapping	hepg2
+XRN2	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+YARS	56	4976	6642		False	no_exact_CD4_mapping	hepg2
+YARS2	34	4976	6642	ENSG00000139131	False	fewer_than_50_cells	hepg2
+YEATS2	41	4976	6642	ENSG00000163872	False	fewer_than_50_cells	hepg2
+YTHDC1	49	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZBTB17	126	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZC3H13	68	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZC3H4	60	4976	6642	ENSG00000130749	True	eligible	hepg2
+ZCCHC9	72	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZCRB1	33	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZDHHC7	424	4976	6642	ENSG00000153786	True	eligible	hepg2
+ZFC3H1	35	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZMAT2	146	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF143	43	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF207	70	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF292	74	4976	6642	ENSG00000188994	True	eligible	hepg2
+ZNF574	62	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF720	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF787	52	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNF84	86	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNHIT1	30	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNHIT2	67	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNHIT3	134	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNHIT6	48	4976	6642		False	no_exact_CD4_mapping	hepg2
+ZNRD1	61	4976	6642		False	no_exact_CD4_mapping	hepg2
