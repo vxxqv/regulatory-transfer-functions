@@ -15,7 +15,7 @@ METRICS = ['selection_error', 'rank_rho', 'mse', 'coverage', 'interval_width',
            'supported_fraction', 'confounder_rho']
 DIAGNOSTICS = ['true_mean_module_js', 'observed_mean_module_js', 'zero_observed_programmes']
 ARCHIVED = ROOT / 'analyses/score_benchmark/results/paired_bootstrap.npz'
-ARCHIVED_SHA256 = '9f1f8e8eedbc7a89dfa6f63ae48e0376d3d9cd3c672e9ea9b646c968aff9dea5'
+ARCHIVED_SHA256 = 'dc3625172e7411ba9cd8f133a9b90708e40f7bdc5d5cda2c07621df6df8dac45'
 
 
 def summary(values, indices):

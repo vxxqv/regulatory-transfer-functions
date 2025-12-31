@@ -1,0 +1,38 @@
+{
+  "reason": "Binary floating rounding of exact ties at a weighted two-condition rank cutoff.",
+  "frozen_scores_sha256": "e14439b1678fd4bb112b18e1425ad4492654f4ae79a6fdf030ee7d59e9d5f27c",
+  "original_draws_sha256": "9f1f8e8eedbc7a89dfa6f63ae48e0376d3d9cd3c672e9ea9b646c968aff9dea5",
+  "original_hashes": {
+    "held_state_performance.csv": "7864097d1879eb8ed0856680dfa8a5f3bea217fdf36111ec242f191b30393012",
+    "paired_method_differences.csv": "e83fa7cbe6671e4389f8ecd1a426ad9d88dfa6701ba53cb9acdbfa0127280179",
+    "paired_bootstrap.npz": "9f1f8e8eedbc7a89dfa6f63ae48e0376d3d9cd3c672e9ea9b646c968aff9dea5",
+    "summary.json": "d7d7a1f57d3c8fc702b2c40be12e7a9accedbdbcaf20f61e8acc226e9459f1ef"
+  },
+  "corrected_hashes": {
+    "held_state_performance.csv": "5dabae3fd036b3396e88101728b97d785ac8f11dd19ade539ff200005b94dd62",
+    "paired_method_differences.csv": "4b33e31374bb548e95a230491da46cca8674ae7945716c4e538a7c7b5f52f3f5",
+    "paired_bootstrap.npz": "dc3625172e7411ba9cd8f133a9b90708e40f7bdc5d5cda2c07621df6df8dac45",
+    "summary.json": "c7b81855fb991848ef65930c88e87e4f9f49b89401d6ea56cb986b9ac0daca7f"
+  },
+  "unchanged_hashes": {
+    "all_target_selections.parquet": "41b738eac45567eb937baadea00aca4863921d210276dbb1daf64fe5f0b007f2",
+    "matched_permutations.parquet": "9a46eb44ce323450d0c4b9bf5ab4414535b8a8f051e751f8ae351c5e9af23081",
+    "state_permutation_tests.csv": "5671919791c60a747bcdcaee19024733027241968297c773ac0e827921f06f4a",
+    "matching_diagnostics.csv": "630514f611ed7245a4307a4200469e9ad60466deb4b528044961c11dfff53dc1",
+    "permutation_diagnostics.csv": "9e60903223ed8a8357b1d974f4178e9c191ce490a5e1a775d5814dd3443ec893"
+  },
+  "hash_convention": "SHA-256, LF for text, bytes for binary",
+  "historical_coprimary_table_sha256": "b5ad01d9516d09dcd246ad2b32170d34844b7f2cbf3fa13bb002daced85053e0",
+  "targets": 4399,
+  "methods": 6,
+  "states": 3,
+  "observed_method_state_membership_changes": 0,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261205,
+  "model_refits": 0,
+  "permutation_recomputations": 0,
+  "permutation_reason": "Every observed selection is identical.",
+  "prior_simulation_result_sha256": "e0f0dae2e2d7b72f58fa42bef2feaf701dafd9e3d615de06061201b70b52cebb",
+  "corrected_coprimary_table_sha256": "e51d0823943769b5178940d119742ee9943e0901b8157b55f4ab7352b507410f",
+  "coprimary_reconstruction": "Reused the historical simulation endpoint and corrected fixed-score CD4 draws."
+}

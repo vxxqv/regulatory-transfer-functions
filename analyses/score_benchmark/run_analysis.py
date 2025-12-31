@@ -19,16 +19,31 @@ def weighted_percentile(values, weights):
     return ((np.cumsum(mass) - .5 * mass) / weights.sum())[inverse]
 
 
+def doubled_midranks(values, counts):
+    _, inverse = np.unique(values, return_inverse=True)
+    mass = np.zeros(int(inverse.max()) + 1, dtype=np.int64)
+    np.add.at(mass, inverse, counts)
+    return (2 * np.cumsum(mass) - mass)[inverse]
+
+
 def evaluate(scores, outcomes, weights):
+    """Select held-state outcomes. The target axis must be in identifier order."""
     n = scores.shape[1]
+    w = np.asarray(weights)
+    if w.shape != (n,) or not np.isfinite(w).all() or (w < 0).any() or np.any(w != np.floor(w)):
+        raise ValueError('Bootstrap counts must be nonnegative integers, one per target')
+    weights = w.astype(np.int64)
+    total = int(weights.sum())
+    if total < 1:
+        raise ValueError('At least one target must be sampled')
     means = np.empty((len(METHODS), 3, 2))
     selected = np.zeros((len(METHODS), n, 3))
-    budget = int(np.ceil(weights.sum() * .1))
+    budget = (total + 9) // 10
     for m in range(len(METHODS)):
-        ranks = np.column_stack([weighted_percentile(scores[m, :, h], weights) for h in range(3)])
+        ranks = np.column_stack([doubled_midranks(scores[m, :, h], weights) for h in range(3)])
         for h in range(3):
-            training_rank = ranks[:, np.arange(3) != h].mean(axis=1)
-            order = np.lexsort((np.arange(n), training_rank))
+            training_rank = ranks[:, np.arange(3) != h].sum(axis=1)
+            order = np.argsort(training_rank, kind='stable')
             allocated = np.minimum(weights[order], np.maximum(0, budget - np.r_[0, np.cumsum(weights[order])[:-1]]))
             selected[m, order, h] = allocated
             means[m, h] = allocated @ outcomes[order, h] / budget
@@ -115,7 +130,9 @@ def main():
     primary = [d for d in effects if d['method']=='calibrated_hgb' and d['metric']=='ridge_adjusted_burden'][0]
     summary = {'complete_targets': len(targets), 'selected_per_state': 440, 'bootstrap_replicates': len(boot),
                'selection_recomputed_in_bootstrap': True, 'primary_comparison': primary,
-               'status': 'exploratory_only_simulation_gate_failed', 'confirmatory_family_status': 'not_tested',
+               'rank_ties': 'Integer doubled midranks summed over training states; ties use ascending target identifier.',
+               'status': 'previously_evaluated_CD4_fixed_score_comparison',
+               'confirmatory_family_status': 'joint_results_in_analyses/response_simulation/results/primary_comparisons.csv',
                'inference': 'fixed-score target bootstrap, not model-fit or measurement uncertainty',
                'held_state_scope': 'selection withheld; nuisance models contain other targets in every state',
                'permutation_assumption': 'held-state outcomes exchangeable within quintile intersections of training-state covariates; residual confounding remains possible',

@@ -7,15 +7,15 @@
     "method": "calibrated_hgb",
     "comparator": "ridge",
     "metric": "ridge_adjusted_burden",
-    "improvement": -0.03933276213199951,
-    "ci_low": -0.06343272162179545,
-    "ci_high": -0.015188800719093561,
-    "fraction_selected_different_from_ridge": 0.27121212121212124
+    "improvement": -0.0393327621319995,
+    "ci_low": -0.0634327216217954,
+    "ci_high": -0.015154141657298984,
+    "fraction_selected_different_from_ridge": 0.2712121212121212
   },
-  "status": "exploratory_only_simulation_gate_failed",
-  "confirmatory_family_status": "not_tested",
+  "status": "previously_evaluated_CD4_fixed_score_comparison",
+  "confirmatory_family_status": "joint_results_in_analyses/response_simulation/results/primary_comparisons.csv",
   "inference": "fixed-score target bootstrap, not model-fit or measurement uncertainty",
   "held_state_scope": "selection withheld; nuisance models contain other targets in every state",
   "permutation_assumption": "held-state outcomes exchangeable within quintile intersections of training-state covariates; residual confounding remains possible",
-  "seconds": 30.18136210006196
+  "rank_ties": "Integer doubled midranks summed over training states; ties use ascending target identifier."
 }
