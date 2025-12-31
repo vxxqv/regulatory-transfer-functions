@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "6dcc22c0b305438a3992e7433eb46d1ba5523767",
+  "status": "Post hoc sensitivity analysis planned after the published CD4 and melanoma comparisons were known; frozen before calculating these additional endpoints.",
+  "cohorts": {
+    "CD4": {
+      "states": [
+        "Rest",
+        "Stim8hr",
+        "Stim48hr"
+      ],
+      "targets": 4399
+    },
+    "melanoma": {
+      "states": [
+        "Control",
+        "IFNg",
+        "Co-culture"
+      ],
+      "targets": 201,
+      "panel": "native"
+    }
+  },
+  "methods": [
+    "raw",
+    "state",
+    "efficacy",
+    "ridge",
+    "historical_hgb",
+    "calibrated_hgb"
+  ],
+  "primary_candidate": "calibrated_hgb",
+  "comparator": "ridge",
+  "comparison": "Ridge minus candidate selected mean for burden, candidate minus ridge for hit fraction. Positive values favour the candidate.",
+  "budgets": "Archive low 10% per held state, ceiling, selected on integer midranks in the other two states; remaining ties by target ID only for selection. Require identical archived target sets and selected flags. Average states equally; never pool cohorts.",
+  "folds": "Use archived outer target folds. Within the complete target panel only, require every target to belong to exactly one fold. Fit reference values for the held state using other folds' targets in that state. These evaluation-only covariates are unavailable to selection.",
+  "comparisons": [
+    "Raw observed log1p distal count in its own log units; archived cross-fitted ridge residual in units of its within-state complete-panel sample SD (ddof=1).",
+    "Primary new endpoint: subtract the within-state out-of-fold training mean of raw log1p distal count conditional on the joint training tertiles of absolute cis effect and baseline expression. Use the empirical 1/3 and 2/3 quantiles (linear interpolation), merge duplicate boundaries, equality in the upper bin. Use only finite training covariate values for cutpoints. Reference must have at least 10 other training targets. If the joint cell lacks sufficient training members or a covariate is missing, use the cis tertile, then the expression tertile, then the overall training state mean in that fixed order. Save levels, cutpoints, counts and denominator. Standardise the residual by the sample SD of the cross-fitted residuals across all complete targets in that state; do not subtract its overall mean. Declare a state unavailable if its SD is zero or its overall training reference is underpowered. This endpoint uses neither compared prediction model; coarse adjustment can leave confounding.",
+    "Secondary held-state observed low-burden yield: allocate exactly k=ceil(N/10) target-equivalents to the lowest raw held-state distal counts. Every target tied at the boundary gets the same fractional membership so all k units are allocated without target-ID-based truth. Observed ties and all-zero scenarios are reported, never broken arbitrarily. Hit fraction is credited hits divided by k, with random expectation k/N. Report k*hit fraction as credited hits; these are observed response labels, not latent biological truth.",
+    "Report observed shortlist intersection and one-sided replacement per held state versus ridge. Ties, thresholds, denominators and missingness remain explicit. No new significance threshold or newly declared minimum important difference."
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261205,
+    "unit": "One shared target-ID sample across states and methods, independent stream restarted per cohort to reproduce archive. Recompute integer weighted two-state midranks and select k target copies. Recompute fractional yield cutoff on each bootstrap empirical distribution; fixed cross-fitted references, scales and fitted scores. Report equal-state means, candidate-minus-reference benefit and per-state percentile intervals (2.5%, 97.5%) conditional on saved fits, covariates and endpoint references; not donor or nuisance-estimation uncertainty."
+  },
+  "inference": "Prespecified focal sensitivity is calibrated boosting versus ridge on the stratified endpoint in each cohort. Report estimates and pointwise descriptive bootstrap intervals for all methods, endpoints and states. No hypothesis tests or newly declared discoveries; neither simultaneous coverage nor multiplicity adjustment is claimed. Preserve every null, adverse and indeterminate contrast.",
+  "stop": "One computation per cohort. Compare every observed selection, archived reference estimates and bootstraps to frozen sources. If correspondence, sample, zero-variance or finite-outcome checks fail, do not interpret that branch. No new fits, aggregation-level substitutions, endpoint or cutoff tuning.",
+  "hash_convention": "SHA-256 of raw bytes for binary inputs and LF-normalised bytes for CSV.",
+  "source_sha256": {
+    "analyses/response_calibration/results/all_method_scores.parquet": "e14439b1678fd4bb112b18e1425ad4492654f4ae79a6fdf030ee7d59e9d5f27c",
+    "analyses/response_calibration/results/fold_manifest.parquet": "c736f4b3de2a5dde49a80e0460c857142cd1f15084bba78b6d323202d4048cd8",
+    "analyses/primary/results/transfer_phenotypes.parquet": "4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f",
+    "analyses/score_benchmark/results/all_target_selections.parquet": "41b738eac45567eb937baadea00aca4863921d210276dbb1daf64fe5f0b007f2",
+    "analyses/score_benchmark/results/paired_bootstrap.npz": "dc3625172e7411ba9cd8f133a9b90708e40f7bdc5d5cda2c07621df6df8dac45",
+    "analyses/score_benchmark/results/paired_method_differences.csv": "4b33e31374bb548e95a230491da46cca8674ae7945716c4e538a7c7b5f52f3f5",
+    "analyses/independent_prioritisation/results/all_scores.parquet": "379bebdf0cd1653d0cbad855bd7ea794123c05721ebf35ccc214c2d340fd6f6b",
+    "analyses/independent_prioritisation/results/folds.csv": "c9269635cdc1f50a56011a59aaa7e5f68a293b9951228df775423c220736933b",
+    "analyses/independent_prioritisation/results/target_condition_response.csv": "fe1e032c81016105f87f5de5ddbd48bd08f621f4580f0fc48138f4bf196c06f2",
+    "analyses/independent_prioritisation/results/all_selections.parquet": "672c4e6b5368582d1b8c854931d8329107452077b4cd774a3c366d0bbade65ec",
+    "analyses/independent_prioritisation/results/paired_draws.npz": "b89be9b8ca219ce2b4971aafe9cf512be39c78af94498056ee43bd75f9f12297",
+    "analyses/independent_prioritisation/results/paired_contrasts.csv": "f80ed4803288fd2b5398a7298b95e4191d1b8a1aaf2fb62800130694a4a87463"
+  }
+}
