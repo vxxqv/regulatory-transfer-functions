@@ -1,0 +1,5 @@
+group,targets,covered,coverage,ci_low,ci_high,interval
+All targets,6105,5809,0.9515151515151516,0.945837580597793,0.9566248645585886,Wilson_target_binomial_descriptive
+1 measured states,802,785,0.9788029925187032,0.966316893939266,0.98672416841055,Wilson_target_binomial_descriptive
+2 measured states,904,865,0.956858407079646,0.941568158571836,0.9682823356686364,Wilson_target_binomial_descriptive
+3 measured states,4399,4159,0.9454421459422596,0.9383337164736094,0.9517732829843516,Wilson_target_binomial_descriptive
