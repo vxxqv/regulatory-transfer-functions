@@ -1,0 +1,61 @@
+{
+  "frozen_on": "2026-12-06",
+  "base_commit": "d4e1a3a",
+  "design": "Post hoc task-specific evaluation of an endpoint defined here after previous cohort and score comparisons were known. Freeze before new predictive performance. All three measurements of each target are paired cross-sectional condition summaries.",
+  "cohorts": {
+    "CD4": {
+      "states": [
+        "Rest",
+        "Stim8hr",
+        "Stim48hr"
+      ],
+      "targets": 4399
+    },
+    "melanoma": {
+      "states": [
+        "Control",
+        "IFNg",
+        "Co-culture"
+      ],
+      "targets": 201,
+      "panel": "native"
+    }
+  },
+  "inputs": [
+    "analyses/response_calibration/results/all_method_scores.parquet",
+    "analyses/response_calibration/results/fold_manifest.parquet",
+    "analyses/score_benchmark/results/all_target_selections.parquet",
+    "analyses/primary/results/transfer_phenotypes.parquet",
+    "analyses/independent_prioritisation/results/all_scores.parquet",
+    "analyses/independent_prioritisation/results/all_selections.parquet",
+    "analyses/independent_prioritisation/results/folds.csv",
+    "analyses/independent_prioritisation/results/target_condition_response.csv",
+    "analyses/endpoint_sensitivity/run.py",
+    "analyses/endpoint_sensitivity/protocol.json"
+  ],
+  "input_hash_algorithm": "SHA256; normalize CRLF to LF for text files. SHA256SUMS.txt also freezes this protocol and its prespecified contract tests.",
+  "estimand": "Pr(no observed distal gene calls in one named measured condition | two other observed conditions of same target). A zero counts detected genes under the archive's calling rule. Assay sensitivity, exposure, depth and statistical power affect the endpoint. No inference on absence of biological response, future time, new conditions, new systems without training, or completely unmeasured targets.",
+  "folds": "Within each cohort fit separately using the archived ten outer target folds. For a test target hold all three of its rows out of outcome supervision and preprocessing. To predict its condition h, pass the two other measured conditions' log1p counts, absolute cis magnitude and supplied baseline-expression summaries only. The name of h is known. No test-target h counts, expression, efficacy, depth, residuals or test-case ranks are model features. Compare saved source ranks only as historical list policies. Stop on target-map discrepancies, nonfinite input coordinates, absent prespecified states or invalid counts.",
+  "features": [
+    "mean_other_log1p_count",
+    "abs_difference_other_log1p_count",
+    "other_zero_fraction",
+    "mean_other_absolute_cis",
+    "mean_other_expression"
+  ],
+  "predictors": {
+    "prevalence": "Jeffreys smoothed event prevalence among training targets in the named held state, (events+0.5)/(n+1).",
+    "zero_history": "Same estimate stratified by the count (0, 1, 2) of zero calls in the other two conditions, separately in each named held state. If fewer than 10 training targets in that cell use the training state prevalence. A cell with one or zero events still uses the declared smoothing.",
+    "direct_logistic": "One pooled fit across the three output conditions of the training targets in this cohort. Five symmetric numerical source features, each standardized using training means and population standard deviations, then all three training state indicators. Raw supplied baseline-expression summary; no transformation or tuning across cohorts. Intercept unpenalized. LogisticRegression(C=1, solver=lbfgs, max_iter=1000, tol=1e-8, L2, no class weights). If the whole training fold has only one class fall back to the same Jeffreys prevalence for all predictions in that fold and flag. Treat failure to converge as an error. No model selection."
+  },
+  "primary": "Equal-state mean of held-out Brier loss improvement, zero_history loss minus direct_logistic loss. Report separately in each cohort and state. Secondary Brier gains against prevalence for both models. Define no incremental benefit when paired interval includes zero. No claims of superiority from secondary comparisons.",
+  "budget": "k=ceil(0.10*N) for each cohort and held condition (440 CD4, 21 melanoma). Primary new predictions rank descending within each held-out fold and receive a fractional quota of k times the observed fold's share; exact cutoff ties share the remaining quota proportionally to represented target copies, giving exactly k target-equivalents. This prevents fold-specific prevalence differences from inducing artificial prioritisation. Uniform random expected yield is observed event prevalence. For each new policy also evaluate a secondary common global rank on all out-of-fold predictions using fractional ties. Original six lists use identical targets and k, their frozen global two-source midranks and original target-ID tie-break; require exact agreement of all original selected flags before comparing. Report primary and common-global contrasts. Lists are policies, not probability estimates, and receive no Brier values. Store target-level allocation credits.",
+  "eligible": "For ranking claims require >=20 unique event and >=20 unique nonevent targets in each held state. Report all observed point estimates even if gate fails but suppress per-state CIs and calibration coefficients where insufficient; the equal-state pooled result is descriptive unless all three states pass. A state with a constant outcome has no discriminatory ranking information. No substitution. Report all counts and random expectations.",
+  "calibration": "For each probability model report mean prediction, observed event fraction, calibration intercept at fixed unit slope, and a joint logistic calibration intercept and slope on the cross-fitted logit. Report joint fit only if outcome gate passes, there is predictor spread exceeding 1e-10, and maximum likelihood is finite with both outcomes overlapping on the predictor range. Pooled calibration pools balanced target-state rows and is descriptive; clustered intervals concern Brier and yield only.",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261206,
+    "unit": "Sample N targets with replacement once per replicate, with the same weights for every state and method; restart seed for each cohort. Keep fitted probabilities fixed, rerank the weighted empirical target population and reallocate the identical k budget for each state and procedure, recomputing two-source midranks of historical policies. Equal-state means; paired percentile 95% CIs conditional on fitted predictions. No donor, measurement, fold-generation or refitting uncertainty."
+  },
+  "audit": "Verify no train/test target intersection and existing fold manifest, exact denominator, archived flags, source-feature invariance to held target/condition mutations, zero-history fallback formula, hand-calculated fractional tied shortlist, Brier and yield with independent target-level arithmetic. Record fit time and score costs on the executed runtime. No model refits of any archived transfer scores."
+}
