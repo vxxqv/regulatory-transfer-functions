@@ -78,3 +78,5 @@ doi	citekey	year	title	decision	reason
 10.5281/zenodo.22899894	Patni2026Regulatory	2026	Regulatory Transfer Functions	include	version 1.1.0 software release collection cited for reproducibility
 10.1080/01621459.2017.1307116	Lei2018Distribution	2018	Distribution-Free Predictive Inference for Regression	include	verified publisher metadata; split conformal foundation
 10.1002/sim.8086	Morris2019Simulation	2019	Using simulation studies to evaluate statistical methods	include	verified publisher metadata; simulation design and precision
+10.1038/s41588-021-00779-1	Frangieh2021Perturb	2021	Multimodal pooled Perturb-CITE-seq screens in patient models define mechanisms of cancer immune evasion	include	source study for independent three-condition evaluation
+10.1038/s41592-023-02144-y	Peidli2024scPerturb	2024	scPerturb: harmonized single-cell perturbation data	include	archived harmonisation and provenance of independent RNA counts
