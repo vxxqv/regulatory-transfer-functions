@@ -1,0 +1,23 @@
+{
+  "source_hashes_verified": 9,
+  "cohorts": {
+    "CD4": {
+      "targets": 4399,
+      "states": 3,
+      "raw_count_and_membership_rows_checked": 13197,
+      "reconstructed_membership_flags": 79182,
+      "fractional_list_yields_reproduced": 18,
+      "archived_uniform_paired_estimates_reproduced": 24
+    },
+    "melanoma": {
+      "targets": 201,
+      "states": 3,
+      "raw_count_and_membership_rows_checked": 603,
+      "reconstructed_membership_flags": 3618,
+      "fractional_list_yields_reproduced": 18,
+      "archived_uniform_paired_estimates_reproduced": 24
+    }
+  },
+  "paired_target_bootstrap_draws_per_cohort": 2000,
+  "bootstrap_seed": 20261205
+}
