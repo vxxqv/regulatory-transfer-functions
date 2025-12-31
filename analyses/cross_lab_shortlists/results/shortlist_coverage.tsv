@@ -1,0 +1,7 @@
+method	source_targets	source_selected	source_selected_with_unique_symbol	external_eligible	selected_eligible	selected_missing	mean_log1p_distal_genes	endpoint_status
+raw	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids
+state	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids
+efficacy	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids
+ridge	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids
+historical_hgb	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids
+calibrated_hgb	4399	440	440	NA	NA	NA	NA	untestable_missing_hits_and_tested_target_ids

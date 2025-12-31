@@ -1,0 +1,12 @@
+measure	value	unit	source
+donors	3	donors	https://doi.org/10.64898/2026.03.09.710372
+restimulation_to_measurement	72	hours	https://doi.org/10.64898/2026.03.09.710372
+designed_promoter_targets	7664	targets	https://doi.org/10.5281/zenodo.23470845
+qc_passing_tested_perturbations	7300	perturbations	https://pmc-oa-opendata.s3.amazonaws.com/PMC13060838.1/media-1.pdf
+eligible_response_genes	8001	genes	https://doi.org/10.64898/2026.03.09.710372
+study_wide_significant_pairs_including_cis	96762	perturbation-gene pairs	https://doi.org/10.64898/2026.03.09.710372
+published_adjusted_p_threshold	0.10	adjusted P	https://pmc-oa-opendata.s3.amazonaws.com/PMC13060838.1/media-1.pdf
+present_workbooks	14	workbooks	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13060838/supplementaryFiles
+s14_selected_pairs	51	eQTL-supported pairs	https://pmc-oa-opendata.s3.amazonaws.com/PMC13060838.1/media-13.xlsx
+s14_distinct_perturbations	20	perturbations	https://pmc-oa-opendata.s3.amazonaws.com/PMC13060838.1/media-13.xlsx
+verified_common_targets	NA	targets	Unavailable without the complete tested-target inventory

@@ -1,0 +1,7 @@
+method	raw	state	efficacy	ridge	historical_hgb	calibrated_hgb
+raw	440	257	246	237	203	201
+state	257	440	253	254	218	213
+efficacy	246	253	440	297	286	278
+ridge	237	254	297	440	321	321
+historical_hgb	203	218	286	321	440	385
+calibrated_hgb	201	213	278	321	385	440

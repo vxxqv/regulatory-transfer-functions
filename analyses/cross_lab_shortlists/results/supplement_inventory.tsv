@@ -1,0 +1,16 @@
+file	table	title	bytes	sha256
+media-1.pdf	NA	Supplementary materials	4066487	692c6452d4247c928b78e224166f4c25f33e947b0b927753209f8602c0a6db64
+media-2.xlsx	S1	Table S1: CD4+ T cell donor IDs and metadata	9368	df9fd2727ff5bd418174f884ea5e28ed9bc963a052a7803e9acdb8ce657c974b
+media-3.xlsx	S2	Table S2: GWAS summary statistics	113114	02ccbd7b42027cf95dce129e725225958a064ad9c36a0b0ffc13315a51ee5dc3
+media-4.xlsx	S3	Table S3: Prioritized CRE-gene list	3086323	f44b4a8850c8d169c3d83240b4ba8ff376bde839565436ef4867911b33b5afe2
+media-5.xlsx	S4	Table S4: ENCODE-rE2G predictions	11845	52ae39f031ef27738bf222e83f91d301d0d7254cd97f6d298c2340b83dae6d87
+media-6.xlsx	S5	Table S5: CRE screen TAP-seq primer panel sequences	219356	4e02180a7ed2725d1f0dca41db780eda1748b1e8df32460ccde67e3d2ba524cf
+media-7.xlsx	S6	Table S6: CRE screen gRNA sequences	358715	15044a1e5319f19104c3a59b817fe9fa847d7b5048bf7558669ff766a27015d9
+media-8.xlsx	S7	Table S7: CRE screen TAP-seq primer sequences	12374	8a6cf3012eb036d4f8746df77003bb5536227f875ee1d826bca20a584e8fd9ab
+media-9.xlsx	S8	Table S8: Pilot library gRNA sequences	22542	79e80ab321a38c1d360b8b706494514bcb8432feb5409b924b4e82384cb5a4ab
+media-10.xlsx	S10	Table S10: eQTL catalogue studies	69617	f786ff9fd4c3a89b516d04224f516938443f2f50f8751b64adf7dacf489429b3
+media-11.xlsx	S11	Table S11: Promoter screen gRNA sequences	1548839	7dcd9270aa4f1bb95707ccf7d24f2a54e2ce22728e0fb018ee23bdf20ea906e8
+media-12.xlsx	S12	Table S12: Promoter screen sequencing summary statistics	81077	3043b2ee529bfc8936f91fb642c80182984fa9bdc86f509f5328a858987b54cf
+media-13.xlsx	S14	Table S14: 51 gene-pairs supported by promoter screen & cis-trans links	58909	35b68ea632091f2a541ab3b7fcc6bfe3d1ec3e22465b6f5d001b0160ddb8d317
+media-14.xlsx	S15	Table S15: MOFA clusters	1053798	2536bb5107888b8c9e91d59287e27217be4eb41235b4fcc6226a10ca7517b0a7
+media-15.xlsx	S16	Table S16: Enrichment analysis diseases	1053995	0a18ef8643c95cd1c5b616a703d47573085e74618bb6d0103c8bbbc56ffa90c2
