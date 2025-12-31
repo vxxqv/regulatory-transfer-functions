@@ -42,3 +42,9 @@ jobs:
           tests/test_tcell_replication_screen.py
           tests/test_shortlist_report.py
           tests/test_decision_figure.py
+          tests/test_shortlist_identification.py
+          tests/test_direct_decision.py
+          tests/test_cross_lab_shortlists.py
+          tests/test_guide_challenge.py
+          tests/test_guide_challenge_figure.py
+          tests/test_shortlist_art.py
