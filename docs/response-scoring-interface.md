@@ -48,6 +48,20 @@ Only load a model created locally or received from a trusted source. A checksum 
 
 ## Interpretation
 
+### Choosing a shortlist for follow-up
+
+Choose the outcome before opening the held condition. Use observed distal counts if the question is how many genes pass the assay's detection rule. Use a prespecified adjustment if the question concerns a smaller response than expected at comparable efficacy and expression. Keep the same target panel, assay definition and follow-up budget when comparing scores.
+
+For three measured conditions, evaluate the saved cross-fitted scores directly. The state names below match the synthetic example.
+
+```text
+python -m src.shortlist_report --scores outputs/example-scores/scores.csv --states rest early late --output outputs/example-shortlist
+```
+
+The command uses two states to select the lowest-ranked tenth of complete targets and evaluates the third. The output contains target eligibility, every selection and a per-condition summary. Read `hit_fraction` as the fraction of the shortlist recovered in the lowest observed decile. If 20 targets share the last five places, each receives 0.25 credit. Under random selection, the expected fraction is the rounded-up budget divided by the eligible target count. The summary gives descriptive yields; the [paired cohort analysis](../analyses/endpoint_sensitivity/README.md) documents target-bootstrap uncertainty, stratified references and sparse-bin fallbacks.
+
+A score suitable for predicting counts can change a shortlist substantially while recovering few additional low-count targets. For a new screen, include raw, efficacy-adjusted and ridge scores as comparators. Evaluate the prespecified decision in held conditions. The [simulation mixture analysis](../analyses/regime_sensitivity/README.md) describes sensitivity to the assumed ranking truth and observation process. It supplies no estimate of those assumptions in a new experiment.
+
 `score` fits six fixed comparators using identical target-held-out folds. All observations belonging to a target remain in one fold. Hyperparameter selection for ridge uses only its outer training data. Here the `historical_hgb` label denotes the original architecture fitted on the supplied dataset, not cached predictions from the CD4 study. This is descriptive within-dataset evaluation, not independent biological validation. Fold membership and calibration targets are saved in `folds.csv`.
 
 `fit` defaults to regularized regression. `--method calibrated_hgb` requests the experimental split-calibrated model. `apply` checks the exact units, control definition, target namespace, significance rule, gene universe, software versions and scoring implementation against the saved model. It does not change parameters, calibration or preprocessing. New dataset identifiers are permitted; incompatible measurements are rejected. Repeated training targets are retained and explicitly marked as descriptive training overlap, never independent validation.
