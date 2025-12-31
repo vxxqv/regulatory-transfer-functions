@@ -1,0 +1,6 @@
+panel,comparison,condition,estimate,ci_low,ci_high,targets,selected_per_condition,bootstrap_n
+native,delta_r2,All,-0.1713803823185591,-0.2993863435457493,-0.0538572481772149,201,21.0,2000.0
+native,delta_r2,Co-culture,-0.018758357820031393,,,201,21.0,
+native,delta_r2,Control,-0.195542818420339,,,201,21.0,
+native,delta_r2,IFNg,-0.34203614801585275,,,201,21.0,
+cd4,delta_r2,CD4,0.06186903896122779,,,6105,,
