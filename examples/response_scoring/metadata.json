@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic_interface_example_v1",
+  "target_namespace": "synthetic_target_id",
+  "cis_effect_unit": "log2_fold_change",
+  "expression_unit": "mean_normalized_count",
+  "cis_orientation": "perturbation_minus_control",
+  "control_definition": "Synthetic non-targeting reference; no biological samples",
+  "gene_universe_id": "synthetic_1000_genes_v1",
+  "gene_universe_sha256": "cbd0aeabb9ca989f2c7bd27939b9cef6eb9830fbc5310f6f6754d436ae9f44f9",
+  "significance_threshold": 0.1,
+  "significance_correction": "Benjamini-Hochberg",
+  "distal_definition": "significant_genes_excluding_perturbed_target",
+  "synthetic": true,
+  "note": "Counts are generated directly for interface testing, not from significance testing."
+}

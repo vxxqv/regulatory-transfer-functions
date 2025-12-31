@@ -1,0 +1,49 @@
+{
+  "purpose": "synthetic installation reference; not biological evidence",
+  "seed": 20261205,
+  "training_rows": 360,
+  "training_targets": 120,
+  "application_rows": 72,
+  "application_targets": 24,
+  "score_methods": 6,
+  "score_rows": 2160,
+  "numeric_tolerance": 1e-10,
+  "first_ridge_predictions": [
+    {
+      "target": "APPLY_000",
+      "state": "rest",
+      "prediction": 1.941897210413528,
+      "score": -0.1501377411854731
+    },
+    {
+      "target": "APPLY_000",
+      "state": "early",
+      "prediction": 1.8570134994797367,
+      "score": -0.0652540302516822
+    },
+    {
+      "target": "APPLY_000",
+      "state": "late",
+      "prediction": 2.757816835144633,
+      "score": 0.2379154384093573
+    },
+    {
+      "target": "APPLY_001",
+      "state": "rest",
+      "prediction": 2.306509165248457,
+      "score": 0.4660795569913243
+    },
+    {
+      "target": "APPLY_001",
+      "state": "early",
+      "prediction": 2.4896853351172297,
+      "score": -0.4102437934373939
+    },
+    {
+      "target": "APPLY_001",
+      "state": "late",
+      "prediction": 2.2256087756515046,
+      "score": 0.6647629822446599
+    }
+  ]
+}
