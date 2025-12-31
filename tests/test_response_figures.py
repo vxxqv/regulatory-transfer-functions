@@ -85,3 +85,27 @@ def test_displayed_counts_and_influence():
     improvement = paired.sum() / np.sum((observed - observed.mean())**2)
     np.testing.assert_allclose(improvement, graphics.table("4_D_reference").r2_improvement.iloc[0])
     assert (np.count_nonzero(paired < 0), np.count_nonzero(paired > 0)) == (238, 252)
+
+
+def test_prioritisation_panels_match_target_selections():
+    import numpy as np
+
+    selected = read("analyses/score_benchmark/results/all_target_selections.parquet")
+    chosen = selected.loc[selected.selected].copy()
+    actual = chosen.groupby(["method", "held_state"])[["held_log_burden", "held_adjusted_burden"]].mean()
+    for panel, outcome in (("A", "held_log_burden"), ("B", "held_adjusted_burden")):
+        points = read(f"analyses/response_figures/results/figure3_{panel}.csv").set_index(["method", "held_state"])
+        np.testing.assert_allclose(actual.loc[points.index, outcome], points.estimate, atol=1e-12)
+
+    pooled = read("analyses/response_figures/results/figure3_C.csv").set_index("method")
+    overlaps = read("analyses/response_figures/results/figure3_D.csv").set_index("method")
+    target_sets = chosen.groupby(["method", "held_state"]).target.agg(frozenset)
+    for method in METHODS:
+        difference = (actual.loc["ridge", "held_adjusted_burden"] - actual.loc[method, "held_adjusted_burden"]).mean()
+        shared = np.mean([len(target_sets[method, s] & target_sets["ridge", s]) / len(target_sets["ridge", s])
+                          for s in STATES])
+        np.testing.assert_allclose(pooled.loc[method, "improvement"], difference, atol=1e-12)
+        np.testing.assert_allclose(1 - overlaps.loc[method, "fraction_selected_different_from_ridge"], shared)
+    tests = read("analyses/score_benchmark/results/state_permutation_tests.csv")
+    caption = read("analyses/response_figures/results/figure3_permutations.csv")
+    pd.testing.assert_frame_equal(tests, caption, check_exact=False, rtol=1e-14)

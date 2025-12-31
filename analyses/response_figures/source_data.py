@@ -12,6 +12,18 @@ STATES = ["Rest", "Stim8hr", "Stim48hr"]
 METHODS = ["raw", "state", "efficacy", "ridge", "historical_hgb", "calibrated_hgb"]
 
 
+def prioritisation_tables(read):
+    performance = read("analyses/score_benchmark/results/held_state_performance.csv")
+    effects = read("analyses/score_benchmark/results/paired_method_differences.csv")
+    permutations = read("analyses/score_benchmark/results/state_permutation_tests.csv")
+    delta = effects.loc[effects.metric.eq("ridge_adjusted_burden")].set_index("method").loc[METHODS].reset_index()
+    return {
+        "3_A": performance.loc[performance.metric.eq("log_burden")],
+        "3_B": performance.loc[performance.metric.eq("ridge_adjusted_burden")],
+        "3_C": delta, "3_D": delta, "3_permutations": permutations,
+    }
+
+
 def main():
     manifest = []
 
@@ -35,8 +47,7 @@ def main():
     tails = read("analyses/primary/results/transfer_stability_summary.csv")
     bins = read("analyses/response_calibration/results/calibration_bins.csv")
     coverage = read("analyses/response_calibration/results/coverage_diagnostics.csv")
-    performance = read("analyses/score_benchmark/results/held_state_performance.csv")
-    effects = read("analyses/score_benchmark/results/paired_method_differences.csv")
+    prioritisation = prioritisation_tables(read)
     external = read("analyses/negative_transfer/results/all_target_diagnostics.parquet")
     strata = read("analyses/negative_transfer/results/stratum_effects.csv")
     influence = read("analyses/negative_transfer/results/target_influence.csv")
@@ -44,7 +55,6 @@ def main():
     pairs = read("analyses/vectors/results/context_rerouting_pairs.parquet")
     distances = read("analyses/vectors/results/composition_sensitivity_summary.csv")
     candidate = scores.loc[scores.method.eq("calibrated_hgb")]
-    delta = effects.loc[effects.metric.eq("ridge_adjusted_burden")].set_index("method").loc[METHODS].reset_index()
     evaluable = pairs.loc[pairs.pair_evaluable & pairs.module_js_divergence.notna() &
                           pairs.absolute_log2_gain_ratio.notna()]
     order = [("Rest", "Stim8hr"), ("Rest", "Stim48hr"), ("Stim8hr", "Stim48hr")]
@@ -58,9 +68,7 @@ def main():
         "2_B": candidate[["target", "state", "lower_log_burden", "upper_log_burden"]],
         "2_C": coverage,
         "2_D": candidate.groupby("state", sort=False).outside_support.agg(["sum", "size"]).loc[STATES].reset_index(),
-        "3_A": performance.loc[performance.metric.eq("log_burden")],
-        "3_B": performance.loc[performance.metric.eq("ridge_adjusted_burden")],
-        "3_C": delta, "3_D": delta,
+        **prioritisation,
         "4_A": external, "4_B": external[["target_gene", "squared_error_improvement"]],
         "4_C": strata.loc[strata.stratum_variable.eq("cis_quartile")].sort_values("quartile"),
         "4_D": influence,

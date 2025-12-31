@@ -204,9 +204,12 @@ def prioritisation():
     g.state_key(fig, x=.257, y=.047)
     g.key(fig, [g.line_key(g.ZERO, "-", "Equal burden"), g.line_key(g.TEAL, ":", "+0.10 SD margin")],
           "Paired comparison (c)", x=.744, y=.047)
+    tests = g.ranked(g.table("3_permutations"), "held_state", g.STATES)
+    q = tests.q_bh_three_state_tests.to_numpy()
     g.save(fig, 3, "Figure 3. Selecting low-response targets across the three measured CD4 states. "
            "Each comparison ranks the same 4,399 complete-state targets using their mean score percentile "
-           "in two states and evaluates the selected 440 in the third. Other targets in that state can enter "
+           "in two states and evaluates the selected 440 in the third. Tied ranks are ordered by target identifier. "
+           "Other targets in that state can enter "
            "nuisance-model training. Rows have the same order in all four panels. (a) Raw log burden and "
            "(b) the cross-fitted ridge residual divided by its held-state standard deviation. Lower values "
            "meet the stated selection objective. (c) Ridge-selected minus method-selected adjusted "
@@ -214,7 +217,7 @@ def prioritisation():
            "begins at the prespecified practical margin of +0.10 SD. The ridge comparison is identically zero. "
            "(d) Fraction of targets shared with ridge, averaged across held states. Intervals in a-c use "
            "2,000 paired target bootstraps with reranking and reselection, conditional on frozen scores. "
-           "Corrected P values from the matched-covariate permutations were 0.5784, 0.5874 and 0.5784 "
+           f"Corrected P values from the matched-covariate permutations were {q[0]:.4f}, {q[1]:.4f} and {q[2]:.4f} "
            "in state order. The CD4 comparison was examined before the extended simulation benchmark.")
 
 

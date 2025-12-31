@@ -31,12 +31,17 @@
   },
   {
     "path": "analyses/score_benchmark/results/held_state_performance.csv",
-    "sha256": "7864097d1879eb8ed0856680dfa8a5f3bea217fdf36111ec242f191b30393012",
+    "sha256": "5dabae3fd036b3396e88101728b97d785ac8f11dd19ade539ff200005b94dd62",
     "hash_normalization": "lf_utf8"
   },
   {
     "path": "analyses/score_benchmark/results/paired_method_differences.csv",
-    "sha256": "e83fa7cbe6671e4389f8ecd1a426ad9d88dfa6701ba53cb9acdbfa0127280179",
+    "sha256": "4b33e31374bb548e95a230491da46cca8674ae7945716c4e538a7c7b5f52f3f5",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/score_benchmark/results/state_permutation_tests.csv",
+    "sha256": "5671919791c60a747bcdcaee19024733027241968297c773ac0e827921f06f4a",
     "hash_normalization": "lf_utf8"
   },
   {
