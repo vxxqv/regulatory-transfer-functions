@@ -37,3 +37,8 @@ jobs:
           tests/test_simulation_production.py
           tests/test_independent_prioritisation.py
           tests/test_validation_figures.py
+          tests/test_endpoint_sensitivity.py
+          tests/test_regime_sensitivity.py
+          tests/test_tcell_replication_screen.py
+          tests/test_shortlist_report.py
+          tests/test_decision_figure.py
