@@ -41,7 +41,7 @@ def test_all_twenty_panels_match_saved_results():
         '1_D':stability.loc[stability.metric.isin(['buffered_rank_retention','amplified_rank_retention','buffered_fixed_retention','amplified_fixed_retention'])],
         '2_A':read('analyses/response_calibration/results/calibration_bins.csv'),
         '2_B':candidate[['target','state','lower_log_burden','upper_log_burden']],
-        '2_C':read('analyses/response_calibration/results/coverage_diagnostics.csv').iloc[:4],
+        '2_C':read('analyses/response_calibration/results/coverage_diagnostics.csv'),
         '2_D':candidate.groupby('state',sort=False).outside_support.agg(['sum','size']).reindex(STATES).reset_index(),
         '3_A':performance.loc[performance.metric.eq('log_burden')],
         '3_B':performance.loc[performance.metric.eq('ridge_adjusted_burden')],
@@ -51,7 +51,7 @@ def test_all_twenty_panels_match_saved_results():
         '4_D':read('analyses/negative_transfer/results/target_influence.csv'),
         '5_A':valid,
         '5_B':pairs.groupby(['left_state','right_state']).pair_evaluable.agg(['sum','size']).reindex([('Rest','Stim8hr'),('Rest','Stim48hr'),('Stim8hr','Stim48hr')]).reset_index(),
-        '5_C':read('analyses/vectors/results/composition_sensitivity_summary.csv').iloc[1:],
+        '5_C':read('analyses/vectors/results/composition_sensitivity_summary.csv'),
         '5_D':valid[['target_contrast','left_state','right_state','response_cosine']],
     }
     assert len(expected)==20
@@ -60,3 +60,28 @@ def test_all_twenty_panels_match_saved_results():
         for column in frame:
             if str(frame[column].dtype)=='float32':plotted[column]=plotted[column].astype('float32')
         pd.testing.assert_frame_equal(plotted,frame.reset_index(drop=True),check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12,obj=panel)
+
+
+def test_displayed_counts_and_influence():
+    import numpy as np
+    from analyses.response_figures import graphics, make_figures
+
+    a = graphics.table("1_A")
+    for _, group in a.groupby("culture_condition"):
+        counts = graphics.tile_counts(group.cis_magnitude, group.log1p_n_downstream,
+                                      np.linspace(0, 60, 25), np.linspace(0, 9, 28))
+        np.testing.assert_equal(counts.n.sum(), len(group))
+    pairs = graphics.table("5_A")
+    counts = graphics.tile_counts(pairs.absolute_log2_gain_ratio, pairs.module_js_divergence,
+                                  np.linspace(0, 8, 33), np.linspace(0, 1, 41))
+    assert counts.n.sum() == len(pairs) == 8168
+    _, negative, _, positive, exact_zero = make_figures.signed_bins(graphics.table("5_D").response_cosine)
+    assert (negative.sum(), exact_zero, positive.sum()) == (26, 2388, 5754)
+    f = graphics.table("4_A")
+    observed = f.log1p_differentially_expressed_genes.to_numpy()
+    full = f.frozen_cd4_transfer.to_numpy()
+    reduced = f.without_vector.to_numpy()
+    paired = (observed-full)**2 - (observed-reduced)**2
+    improvement = paired.sum() / np.sum((observed - observed.mean())**2)
+    np.testing.assert_allclose(improvement, graphics.table("4_D_reference").r2_improvement.iloc[0])
+    assert (np.count_nonzero(paired < 0), np.count_nonzero(paired > 0)) == (238, 252)

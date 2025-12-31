@@ -55,8 +55,8 @@
     "hash_normalization": "lf_utf8"
   },
   {
-    "path": "analyses/negative_transfer/results/calibration.csv",
-    "sha256": "4220d157df79f90bbaf69b759fb69bc08f70cfbe26da2e39acd709cd278da6c9",
+    "path": "analyses/negative_transfer/results/summary.json",
+    "sha256": "2fa0feed85642d7c2b36755dceb6a7836558f5833d0059d4f581852bca64222a",
     "hash_normalization": "lf_utf8"
   },
   {
