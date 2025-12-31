@@ -1,0 +1,16 @@
+[
+  {
+    "cohort": "CD4",
+    "independent_probability_values": 39591,
+    "source_feature_values": 65985,
+    "replayed_archived_flags": 79182,
+    "primary_intervals_replayed": 4
+  },
+  {
+    "cohort": "melanoma",
+    "independent_probability_values": 1809,
+    "source_feature_values": 3015,
+    "replayed_archived_flags": 3618,
+    "primary_intervals_replayed": 0
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "input_freeze_sha256": "3341cdb44964142c32aa18422a855e878f3b2cd08358a0ccad8508df2e62bd79",
+  "bootstrap_unit": "target",
+  "cohorts": [
+    {
+      "cohort": "CD4",
+      "target_count": 4399,
+      "states": [
+        "Rest",
+        "Stim8hr",
+        "Stim48hr"
+      ],
+      "state_event_gate": {
+        "Rest": true,
+        "Stim8hr": true,
+        "Stim48hr": true
+      },
+      "archived_flags_exact": 79182,
+      "bootstrap_n": 2000,
+      "bootstrap_seconds": 15.597131999995327,
+      "crossfit_fits": 10,
+      "frozen_score_refits": 0,
+      "verified_prediction_rows": 13197,
+      "verified_brier_levels": 9,
+      "verified_primary_yields": 27
+    },
+    {
+      "cohort": "melanoma",
+      "target_count": 201,
+      "states": [
+        "Control",
+        "IFNg",
+        "Co-culture"
+      ],
+      "state_event_gate": {
+        "Control": false,
+        "IFNg": false,
+        "Co-culture": false
+      },
+      "archived_flags_exact": 3618,
+      "bootstrap_n": 2000,
+      "bootstrap_seconds": 4.221751100005349,
+      "crossfit_fits": 10,
+      "frozen_score_refits": 0,
+      "verified_prediction_rows": 603,
+      "verified_brier_levels": 9,
+      "verified_primary_yields": 27
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "output_sha256": {
+    "predictions.parquet": "5212f79b63488354c2b81aec0e9e41e0db066ee348f3944445b3b8d387b5e0fd",
+    "performance.csv": "40c721e512ce74511e386650585126ffe66776250299a66a213bdb784b963cc6",
+    "contrasts.csv": "c685453bbe8aa5fb633a7a9f93ad1d58ae3274fc5edece638f2a26510adbdc4f",
+    "fold_fits.csv": "ee8616c442cc5b0a1d6f891354d7db935523aba5555bc8da8626f44cf209b639"
+  }
+}
