@@ -1,0 +1,13 @@
+family	group	feature_available_in_a_real_screen	generator_assumption_requiring_independent_evidence
+null_observability	constant_truth	Differences in cell yield across perturbations can be measured.	Every target has the same latent response. The simulation has no true bottom decile.
+latent_response	burden	Cis effect, baseline expression and cell yield can be tabulated.	The continuous latent response is normally distributed and shared across states.
+signal_confounding	burden	Association between baseline expression and observed burden can be estimated.	Association of expression with the unobserved biological response is known in the generator only.
+nonlinear_nuisance	burden	Response burden can be plotted against cis effect, expression and cell count.	The specified quadratic and sinusoidal contributions are measurement effects.
+sparse_heteroscedastic	burden	The proportion of zero counts and the dispersion of nonzero counts can be reported.	The simulation generates extra zeros and efficacy-dependent noise separately from the biological response.
+state_change	burden	The same perturbations must be measured in several biological states.	The size of the target-specific latent state shift is known only in the generator.
+guide_error	burden	Replicate guides or an independent efficacy assay can quantify disagreement.	The true strength of knockdown and its error distribution are externally known.
+covariate_shift	burden	Training and intended follow-up populations can be compared on expression and cell yield.	The held fold follows the same response law apart from the specified covariate shifts.
+influential_targets	burden	Target-level influence and extreme burdens can be inspected.	A small group receives a nonbiological count shift in the generator; influence alone cannot identify its cause in an assay.
+composition_change	detection	Matched gene identities or module effects allow comparison across conditions.	The baseline changes signed effect magnitude by state; the stress setting rotates active-gene identities while retaining their number.
+missing_universe	detection	Tested-gene masks can show how coverage changes with target expression.	The simulation determines both activity of unmeasured genes and how genes become unavailable.
+adverse_detection	detection	Gene-level estimates and standard errors allow inspection of the detection limit.	The generator knows the number and distribution of active effects below that limit.

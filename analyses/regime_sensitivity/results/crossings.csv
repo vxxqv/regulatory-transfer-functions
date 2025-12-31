@@ -1,0 +1,3 @@
+margin_pp,crossing_weight,conditional_ci_low,conditional_ci_high,draws_with_crossing,draws,fraction_without_unique_crossing
+0.0,0.3545275158956369,0.33230742629500015,0.377224087094397,10000,10000,0.0
+5.0,0.607103705327779,0.5812439942625178,0.6345448287321317,10000,10000,0.0

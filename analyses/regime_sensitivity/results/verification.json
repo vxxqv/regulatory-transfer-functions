@@ -1,0 +1,19 @@
+{
+  "datasets": 960,
+  "method_rows": 5760,
+  "failed_method_rows": 0,
+  "paired_nonconstant": 880,
+  "constant_truth_datasets": 80,
+  "families": 11,
+  "count_families": 8,
+  "detection_families": 3,
+  "bootstrap_draws": 10000,
+  "intercept_pp": -7.018229166666666,
+  "slope_pp": 19.796006944444443,
+  "slope_ci_low_pp": 18.840033637152775,
+  "slope_ci_high_pp": 20.762803819444443,
+  "original_detection_weight": 0.2727272727272727,
+  "original_pp": -1.61931818181818,
+  "reconstructed_original_pp": -1.6193181818181812,
+  "source_checksum_verified": true
+}
