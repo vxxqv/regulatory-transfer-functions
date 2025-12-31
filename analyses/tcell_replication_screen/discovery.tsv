@@ -11,7 +11,7 @@ Q1	9	MED:42845358	10.64898/2026.08.08.743670	A genome-wide CRISPR activation map
 Q1	10	MED:41931526	10.1371/journal.pcbi.1014081	Using cell-specific late-phase asthma mRNA biomarkers to repurpose drugs that concurrently reverse disease signatures across multiple immune cell-types.	https://pubmed.ncbi.nlm.nih.gov/41931526/
 Q2	1	PPR:PPR1296330	10.64898/2026.08.08.743670	A genome-wide CRISPR activation map of surface protein expression in human CD4 T cells	https://europepmc.org/article/PPR/PPR1296330
 Q2	2	MED:40968290	10.1038/s41588-025-02301-3	Genetic and epigenetic screens in primary human T cells link candidate causal autoimmune variants to T cell networks.	https://europepmc.org/article/MED/40968290
-Q2	3	PPR:PPR1262910	10.64898/2026.06.23.734054	Droplet single-cell CRISPR screens identify regulators of T cell–mediated target-cell killing	https://europepmc.org/article/PPR/PPR1262910
+Q2	3	PPR:PPR1262910	10.64898/2026.06.23.734054	Droplet single-cell CRISPR screens identify regulators of T cell-mediated target-cell killing	https://europepmc.org/article/PPR/PPR1262910
 Q2	4	PPR:PPR1372075	10.64898/2026.11.18.767605	Causal regulators of human T-cell and macrophage activation from perturbation screens, and a replicated coupling of T-cell exhaustion markers with macrophage M1 activation in patients under checkpoint blockade	https://europepmc.org/article/PPR/PPR1372075
 Q2	5	PPR:PPR923686	10.1101/2024.10.07.617092	Linking candidate causal autoimmune variants to T cell networks using genetic and epigenetic screens in primary human T cells	https://europepmc.org/article/PPR/PPR923686
 Q2	6	MED:41639465	10.1038/s41586-025-09989-7	Atlas-guided discovery of transcription factors for T cell programming.	https://europepmc.org/article/MED/41639465

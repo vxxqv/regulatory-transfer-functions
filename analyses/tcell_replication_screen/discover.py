@@ -75,7 +75,9 @@ def main():
     for qid, provider, term in QUERIES:
         count, rows = query(provider, term)
         queries.append((qid, provider, term, count, len(rows)))
-        hits.extend((qid, rank, *entry) for rank, entry in enumerate(rows, 1))
+        for rank, (record, doi, title, url) in enumerate(rows, 1):
+            display_title = title.replace("\u2013", "-").replace("\u2014", "-")
+            hits.append((qid, rank, record, doi, display_title, url))
         time.sleep(0.5)
     save(output_dir, "queries.tsv", ("query", "provider", "search", "total_hits", "retrieved"), queries)
     save(output_dir, "discovery.tsv", ("query", "rank", "record", "doi", "title", "url"), hits)
