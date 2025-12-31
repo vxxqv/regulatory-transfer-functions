@@ -1,0 +1,7 @@
+held_state,source_guide,targets,zero_history_0,zero_history_2,held_zero,held_nonzero,eligible
+Rest,A,2878,2564,104,247,2631,True
+Rest,B,2878,2552,97,272,2606,True
+Stim8hr,A,2878,2519,112,223,2655,True
+Stim8hr,B,2878,2529,98,219,2659,True
+Stim48hr,A,2878,2501,114,200,2678,True
+Stim48hr,B,2878,2517,109,199,2679,True
