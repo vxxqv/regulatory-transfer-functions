@@ -14,7 +14,7 @@ def generate(destination):
     genes = ''.join(f'SYNTHETIC_GENE_{i:04d}\n' for i in range(1000))
     (destination / 'gene_universe.txt').write_bytes(genes.encode('utf-8'))
     rng = np.random.default_rng(137)
-    for name, targets, prefix in [('training', 120, 'TRAIN'), ('application', 24, 'APPLY')]:
+    for name, targets, offset in [('training', 120, 0), ('application', 24, 120)]:
         n = targets * 3
         efficacy = rng.uniform(.2, 1.8, n)
         expression = rng.uniform(5, 100, n)
@@ -22,7 +22,7 @@ def generate(destination):
         state = np.tile(['rest', 'early', 'late'], targets)
         state_offset = np.tile([0, .2, .4], targets)
         log_rate = .4 + .7*efficacy + .2*np.log1p(expression) + state_offset
-        frame = pd.DataFrame({'target': np.repeat([f'{prefix}_{i:03d}' for i in range(targets)], 3),
+        frame = pd.DataFrame({'target': np.repeat([f'SYNTHETIC_GENE_{i+offset:04d}' for i in range(targets)], 3),
             'state': state, 'cis_effect': -efficacy, 'expression': expression,
             'cell_count': cells, 'guide_count': 3, 'distal_count': rng.poisson(np.exp(log_rate)),
             'tested_gene_count': 999})

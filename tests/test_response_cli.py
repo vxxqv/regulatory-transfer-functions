@@ -77,7 +77,7 @@ def test_source_mapping_preserves_identifier_strings(tmp_path, inputs):
 
 def test_optional_effects_preserve_missingness_and_selection(tmp_path, inputs):
     _, application, meta = inputs
-    effects = pd.DataFrame({'target': ['APPLY_000']*3, 'state': ['rest']*3,
+    effects = pd.DataFrame({'target': ['SYNTHETIC_GENE_0120']*3, 'state': ['rest']*3,
         'gene': ['a', 'b', 'c'], 'effect': [-.5, np.nan, 0.]})
     file = tmp_path / 'effects.csv'
     effects.to_csv(file, index=False)
@@ -91,6 +91,15 @@ def test_optional_effects_preserve_missingness_and_selection(tmp_path, inputs):
     pd.concat([effects, effects.iloc[:1]]).to_csv(file, index=False)
     with pytest.raises(ValueError, match='Duplicate'):
         cli.read_effects(file, application, declaration)
+
+
+def test_example_universe_contains_all_perturbed_genes(inputs):
+    training, application, meta = inputs
+    genes = set((EXAMPLE / 'gene_universe.txt').read_text().splitlines())
+    assert set(training.target) | set(application.target) <= genes
+    assert not set(training.target) & set(application.target)
+    assert cli.digest(EXAMPLE / 'gene_universe.txt') == meta['gene_universe_sha256']
+    assert training.tested_gene_count.eq(len(genes) - 1).all()
 
 
 def test_frozen_application_does_not_fit_or_use_test_outcomes(inputs, fitted, monkeypatch):
