@@ -75,4 +75,6 @@ doi	citekey	year	title	decision	reason
 10.1093/nar/gkj143	Matys2006TRANSFAC	2006	TRANSFAC and its module TRANSCompel: transcriptional gene regulation in eukaryotes	include	primary motif resource
 10.1111/j.2517-6161.1982.tb01195.x	Aitchison1982Statistical	1982	The Statistical Analysis of Compositional Data	include	primary compositional data method
 10.1016/0197-2456(86)90046-2	DerSimonian1986MetaAnalysis	1986	Meta-analysis in clinical trials	include	primary random-effects estimator
-10.5281/zenodo.22804222	Patni2026Regulatory	2026	Regulatory Transfer Functions	include	version 1.1.0 software release collection cited for reproducibility
+10.5281/zenodo.22899894	Patni2026Regulatory	2026	Regulatory Transfer Functions	include	version 1.1.0 software release collection cited for reproducibility
+10.1080/01621459.2017.1307116	Lei2018Distribution	2018	Distribution-Free Predictive Inference for Regression	include	verified publisher metadata; split conformal foundation
+10.1002/sim.8086	Morris2019Simulation	2019	Using simulation studies to evaluate statistical methods	include	verified publisher metadata; simulation design and precision
