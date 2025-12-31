@@ -1,0 +1,16 @@
+state,assignment,cells
+Co-culture,intergenic,2414
+Co-culture,multiple_guides,19101
+Co-culture,non_targeting,3293
+Co-culture,target,40720
+Co-culture,unassigned,7586
+Control,intergenic,1581
+Control,multiple_guides,22102
+Control,non_targeting,2189
+Control,target,26716
+Control,unassigned,5039
+IFNg,intergenic,2671
+IFNg,multiple_guides,27134
+IFNg,non_targeting,3473
+IFNg,target,43909
+IFNg,unassigned,10403
