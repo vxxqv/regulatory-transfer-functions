@@ -20,6 +20,8 @@ See the [score definitions](docs/response-score-definition.md), [comparison prot
 
 The [shortlist report](docs/response-scoring-interface.md#choosing-a-shortlist-for-follow-up) evaluates the same 10% follow-up budget using saved scores. All three CD4 states had more zero-count targets than bottom-decile places. The [endpoint comparison](analyses/endpoint_sensitivity/README.md) retains those ties and compares the same lists under raw, ridge-adjusted and stratified outcomes. The [simulation weights](analyses/regime_sensitivity/README.md) show where the preferred method changes. Eight additional [primary T-cell study designs](analyses/tcell_replication_screen/README.md) were reviewed for three-state replication.
 
+The [attainable recovery limits](analyses/shortlist_identification/README.md) report every bottom-decile contrast compatible with the count ties. A [zero-count prediction model](analyses/direct_decision/README.md) improved probability accuracy in CD4 cells. At 440 places per state, its yield was 62.43%, compared with 62.02% for a rule based on zero counts in the other two states. In the [paired-guide comparison](analyses/paired_guide_validation/README.md), those two source zeros were associated with a 57.83 percentage point higher held-state zero rate using the same guide and a 7.73 point difference using its partner. The [independent CD4 test](analyses/cross_lab_shortlists/README.md) records its locked target lists and the source data still required for evaluation.
+
 ## Contents
 
 - `config` contains frozen model, validation, and sensitivity settings.
