@@ -1,0 +1,7 @@
+cohort,held_state,targets,joint,cis_fallback,expression_fallback,state_fallback,joint_fraction,smallest_reference_n,largest_reference_n,missing_cis,missing_expression
+CD4,Rest,4399,4399,0,0,0,1.0,19,958,0,0
+CD4,Stim8hr,4399,4395,4,0,0,0.999090702432371,11,1320,0,0
+CD4,Stim48hr,4399,4399,0,0,0,1.0,14,950,0,0
+melanoma,Control,201,167,34,0,0,0.8308457711442786,45,61,0,0
+melanoma,IFNg,201,174,27,0,0,0.8656716417910447,46,61,0,0
+melanoma,Co-culture,201,180,21,0,0,0.8955223880597015,10,61,0,0

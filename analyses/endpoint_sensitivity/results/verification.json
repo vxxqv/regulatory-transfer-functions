@@ -1,0 +1,42 @@
+{
+  "cohorts": {
+    "CD4": {
+      "targets": 4399,
+      "target_state_rows": 13197,
+      "states": 3,
+      "methods": 6,
+      "selected_per_state": 440,
+      "archived_selection_flags_checked": 79182,
+      "outer_folds": 10,
+      "missing_cis": 0,
+      "missing_expression": 0,
+      "missing_outcome": 0,
+      "archived_bootstrap_max_abs_error": 1.9984014443252818e-15,
+      "archived_summary_max_abs_error": 7.355227538141662e-16
+    },
+    "melanoma": {
+      "targets": 201,
+      "target_state_rows": 603,
+      "states": 3,
+      "methods": 6,
+      "selected_per_state": 21,
+      "archived_selection_flags_checked": 3618,
+      "outer_folds": 10,
+      "missing_cis": 0,
+      "missing_expression": 0,
+      "missing_outcome": 0,
+      "archived_bootstrap_max_abs_error": 1.7763568394002505e-15,
+      "archived_summary_max_abs_error": 2.220446049250313e-16
+    }
+  },
+  "protocol_sha256": "7ff7f7e41ae617df9347a425b4c7c9a3fe25fc9deb100d585db86e3053a63951",
+  "bootstrap_n": 2000,
+  "model_refits": 0,
+  "output_sha256": {
+    "target_endpoints.parquet": "53b91cfc79661fa54cde79f588944e506f98f11e4795700b636e69864110e9f7",
+    "fold_cutpoints.csv": "391222935b85c8b4c2cd92dfd4de0aa9e0e4bc48bcb2f8c9f36c2e2e5cadfa34",
+    "decision_yields.csv": "d4a0c07291d56838231cbacd77057ea599422256c7903f1e2571110bd5074a59",
+    "contrasts.csv": "f2bdacea93e2bacee28e033fa9fe8688c85e6ad89e65e2f98788ea573d4c9225",
+    "reference_coverage.csv": "a2634336f8ec09e2826df626592e7438c1a9f2d5bf837ec81adfeb3f3fb7d0c1"
+  }
+}
