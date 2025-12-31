@@ -74,5 +74,7 @@
     "reason": "Released summaries cannot reconstruct the required response definition and covariates exactly.",
     "new_harmonized_protocol_required": true
   },
-  "scope": "Technical portability only. Cell-line contexts are not independent primary T-cell state replication."
+  "scope": "Technical portability only. Cell-line contexts are not independent primary T-cell state replication.",
+  "metadata_rules_sha256_lf": "d241b9816dbca9db26ec15d571fe2c74c430d73f30da4574054e0e35a930e6e7",
+  "metadata_rules_hash_scope": "raw hash at execution; LF text hash is portable across Git checkouts"
 }

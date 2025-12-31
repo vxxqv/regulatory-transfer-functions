@@ -126,6 +126,8 @@ def main():
         row['selected'] = False
     (out / 'metadata_verification.json').write_text(json.dumps({
         'date': '2026-12-05', 'metadata_rules_sha256': sha(freeze_path),
+        'metadata_rules_sha256_lf': hashlib.sha256(freeze_path.read_text().encode('utf-8')).hexdigest(),
+        'metadata_rules_hash_scope': 'raw hash at execution; LF text hash is portable across Git checkouts',
         'old_manifest_unchanged': sha(old) == frozen['prior_manifest_sha256'],
         'independent_studies': 1, 'contexts': len(FILES),
         'outcome_arrays_opened': False, 'models_fitted': 0, 'candidates': summaries,
