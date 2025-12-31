@@ -1,0 +1,36 @@
+record	study	disposition	basis
+MED:38875317	Enk	detailed	Human patient transcriptomics and a pooled genetic screen are described in the same report. Check the organism used for the perturbation.
+MED:42664972	Zhu	source	Original CD4 cohort.
+MED:40341143	scMINER	secondary	Computational inference study. No new matched CD4 perturbation cohort was identified at triage.
+MED:41959477	Moonen	detailed	Independent genome-scale primary CD4 transcriptome design.
+MED:38308274	Alda-Catalinas	detailed	Single-cell perturbation screen in primary human CD4 cells, including coding-gene controls.
+MED:43059945	PertVI	secondary	Computational perturbation-response modelling.
+MED:39416200	Ho	detailed	Preprint of the primary T cell screens reported under PMID 40968290.
+MED:42779863	Han	source_reuse	The data availability statement cites the original CZI genome-scale T cell Perturb-seq dataset for its CD4 measurements.
+MED:42845358	Wang	detailed	Primary CD4 genome-wide perturbation study. Verify RNA versus protein readout.
+MED:41931526	Asthma biomarkers	secondary	Computational biomarker and drug-repurposing study.
+PPR:PPR1296330	Wang	detailed	Preprint record of the same surface-profiling study as PMID 42845358.
+MED:40968290	Ho	detailed	Primary human T cell single-cell CRISPRi study.
+PPR:PPR1262910	Droplet killing	triage_excluded	The author abstract specifies primary CD8 cells and a target-cell killing readout.
+PPR:PPR1372075	ImmunoTwin	secondary	The author abstract describes an analysis framework built from public datasets.
+PPR:PPR923686	Ho	detailed	European preprint record for the same study as PMID 39416200 and PMID 40968290.
+MED:41639465	Chung	detailed	Combined human atlas and in vivo Perturb-seq. Check the species and T cell subset of the screen.
+PPR:PPR591243	Chung	detailed	Preprint of the study reported under PMID 41639465.
+GSE330295	Wang	detailed	Primary GEO accession for PMID 42845358.
+GSE314938	Scaffold T cells	triage_excluded	GEO describes expansion of engineered receptor-specific T cells across culture conditions. The expansion groups are not a panel of isolated gene perturbations.
+GSE333876	Tr1	triage_excluded	ATAC-seq component of the same Tr1 study as GSE333496 and GSE261033.
+GSE333496	Tr1	triage_excluded	Bulk RNA-seq of sorted Tr1, non-Tr1 and effector cells at culture day 10 rather than a three-time-point panel of gene perturbations.
+GSE261033	Tr1	triage_excluded	GEO identifies peripheral-blood CD4 multiome profiles from two healthy donors and one treated patient in this component.
+GSE314342	Zhu	source	GEO record of the original CD4 cohort.
+GSE266618	CAR time course	detailed	Primary sorted CD4 RNA samples collected at multiple times after stimulation.
+GSE246293	Astrocyte study	triage_excluded	GEO identifies the RNA sequencing arm as TRAIL knockdown and control mice.
+GSE297471	Ho	detailed	Reporter-assay subseries of GSE297472.
+GSE296620	Ho	detailed	Guide-count subseries of GSE297472; a separate assay from the single-cell expression arm.
+PPR:PPR1264648	Tabular predictor	secondary	Computational perturbation-prediction benchmark.
+PPR:PPR1358663	Foundation benchmark	secondary	Public-data model benchmark.
+PPR:PPR659919	Alda-Catalinas	detailed	Preprint of the study reported under PMID 38308274.
+MED:42296381	Causal circuit tracing	secondary	Computational analysis of trained models.
+PPR:PPR507740	T cell migration	triage_excluded	The author abstract describes an in vivo experimental autoimmune encephalomyelitis migration screen.
+MED:40140585	FOXP3	previously_screened	Previously reviewed in the 75-entry perturbation inventory (PRJDB16517).
+MED:34059827	Datlinger	previously_screened	DatlingerBock2021 is in the previously reviewed scPerturb v1.4 catalogue.
+PPR:PPR83130	Gate	detailed	Pooled primary human CD4 knockouts with transcriptome readout across nine donors.

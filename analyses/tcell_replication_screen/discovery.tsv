@@ -1,0 +1,38 @@
+query	rank	record	doi	title	url
+Q1	1	MED:38875317	10.1126/sciimmunol.add6774	Targeting T cell plasticity in kidney and gut inflammation by pooled single-cell CRISPR screening.	https://pubmed.ncbi.nlm.nih.gov/38875317/
+Q1	2	MED:42664972	10.1016/j.cell.2026.08.002	Genome-scale perturb-seq in primary human CD4(+) T cells maps context-specific regulators of T cell programs and human immune traits.	https://pubmed.ncbi.nlm.nih.gov/42664972/
+Q1	3	MED:40341143	10.1038/s41467-025-59620-6	scMINER: a mutual information-based framework for clustering and hidden driver inference from single-cell transcriptomics data.	https://pubmed.ncbi.nlm.nih.gov/40341143/
+Q1	4	MED:41959477	10.64898/2026.03.09.710372	Genome-scale mapping of variant, enhancer and gene function in primary human CD4+ T cells.	https://pubmed.ncbi.nlm.nih.gov/41959477/
+Q1	5	MED:38308274	10.1186/s13059-024-03176-z	Mapping the functional impact of non-coding regulatory elements in primary T cells through single-cell CRISPR screens.	https://pubmed.ncbi.nlm.nih.gov/38308274/
+Q1	6	MED:43059945	10.64898/2026.11.07.765083	Disentangled generative modeling of single-cell perturbation responses across dynamic cellular states.	https://pubmed.ncbi.nlm.nih.gov/43059945/
+Q1	7	MED:39416200	10.1101/2024.10.07.617092	Linking candidate causal autoimmune variants to T cell networks using genetic and epigenetic screens in primary human T cells.	https://pubmed.ncbi.nlm.nih.gov/39416200/
+Q1	8	MED:42779863	10.64898/2026.09.12.748195	Genome-scale perturbation signatures from primary human CD4(+) T cells improve genetics-based prioritization of immune drug targets.	https://pubmed.ncbi.nlm.nih.gov/42779863/
+Q1	9	MED:42845358	10.64898/2026.08.08.743670	A genome-wide CRISPR activation map of surface protein expression in human CD4 T cells.	https://pubmed.ncbi.nlm.nih.gov/42845358/
+Q1	10	MED:41931526	10.1371/journal.pcbi.1014081	Using cell-specific late-phase asthma mRNA biomarkers to repurpose drugs that concurrently reverse disease signatures across multiple immune cell-types.	https://pubmed.ncbi.nlm.nih.gov/41931526/
+Q2	1	PPR:PPR1296330	10.64898/2026.08.08.743670	A genome-wide CRISPR activation map of surface protein expression in human CD4 T cells	https://europepmc.org/article/PPR/PPR1296330
+Q2	2	MED:40968290	10.1038/s41588-025-02301-3	Genetic and epigenetic screens in primary human T cells link candidate causal autoimmune variants to T cell networks.	https://europepmc.org/article/MED/40968290
+Q2	3	PPR:PPR1262910	10.64898/2026.06.23.734054	Droplet single-cell CRISPR screens identify regulators of T cell–mediated target-cell killing	https://europepmc.org/article/PPR/PPR1262910
+Q2	4	PPR:PPR1372075	10.64898/2026.11.18.767605	Causal regulators of human T-cell and macrophage activation from perturbation screens, and a replicated coupling of T-cell exhaustion markers with macrophage M1 activation in patients under checkpoint blockade	https://europepmc.org/article/PPR/PPR1372075
+Q2	5	PPR:PPR923686	10.1101/2024.10.07.617092	Linking candidate causal autoimmune variants to T cell networks using genetic and epigenetic screens in primary human T cells	https://europepmc.org/article/PPR/PPR923686
+Q2	6	MED:41639465	10.1038/s41586-025-09989-7	Atlas-guided discovery of transcription factors for T cell programming.	https://europepmc.org/article/MED/41639465
+Q2	7	PPR:PPR591243	10.1101/2023.01.03.522354	Atlas-Guided Discovery of Transcription Factors for T Cell Programming	https://europepmc.org/article/PPR/PPR591243
+Q3	1	GSE330295		Genome-wide SCITO-Perturb-seq profiling of surface protein regulation in primary human CD4 T cells	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE330295
+Q3	2	GSE314938		Antigen-scaffolds drive preferential expansion of functional genetically engineered CAR and TCR T cells	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE314938
+Q3	3	GSE333876		Epigenetic landscape, key transcriptional regulators, and in vivo identification of human Tr1 cells [ATAC-seq]	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333876
+Q3	4	GSE333496		Epigenetic landscape, key transcriptional regulators, and in vivo identification of human Tr1 cells [RNA-Seq]	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE333496
+Q3	5	GSE261033		Epigenetic landscape, key transcriptional regulators, and in vivo identification of human Tr1 cells [scMultiome]	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261033
+Q3	6	GSE314342		Genome-scale perturb-seq in primary human CD4+ T cells reveals genes regulating T cell programs and human immune traits.	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE314342
+Q3	7	GSE266618		Systematic discovery of CRISPR-boosted CAR T cell immunotherapies  	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266618
+Q3	8	GSE246293		Astrocyte-driven suppression of tumor-specific T-cell immunity in glioblastoma	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246293
+Q3	9	GSE297471		Genetic and epigenetic screens in primary human T cells link candidate causal autoimmune variants to T cell networks [MPRA]	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297471
+Q3	10	GSE296620		Genetic and epigenetic screens in primary human T cells link candidate causal autoimmune variants to T cell networks [gRNA]	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296620
+Q4	1	PPR:PPR1296330	10.64898/2026.08.08.743670	A genome-wide CRISPR activation map of surface protein expression in human CD4 T cells	https://europepmc.org/article/PPR/PPR1296330
+Q4	2	PPR:PPR1264648	10.64898/2026.06.28.735106	Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales	https://europepmc.org/article/PPR/PPR1264648
+Q4	3	PPR:PPR1358663	10.64898/2026.11.03.763968	Where single-cell foundation models help: a public-data benchmark of annotation, in silico perturbation and gene regulatory inference	https://europepmc.org/article/PPR/PPR1358663
+Q4	4	PPR:PPR659919	10.1101/2023.05.14.540711	Mapping the functional impact of non-coding regulatory elements in primary T cells through single-cell CRISPR screens	https://europepmc.org/article/PPR/PPR659919
+Q4	5	MED:42296381	10.1093/bioinformatics/btag379	Causal circuit tracing reveals distinct computational architectures in single-cell foundation models: inhibitory dominance, biological coherence, and cross-model convergence.	https://europepmc.org/article/MED/42296381
+Q4	6	MED:38308274	10.1186/s13059-024-03176-z	Mapping the functional impact of non-coding regulatory elements in primary T cells through single-cell CRISPR screens.	https://europepmc.org/article/MED/38308274
+Q4	7	PPR:PPR507740	10.1101/2022.06.17.496548	Identification of essential modules regulating T cell migration to the central nervous system in multiple sclerosis	https://europepmc.org/article/PPR/PPR507740
+Q4	8	MED:40140585	10.1038/s41586-025-08795-5	Genome-wide CRISPR screen in human T cells reveals regulators of FOXP3.	https://europepmc.org/article/MED/40140585
+Q4	9	MED:34059827	10.1038/s41592-021-01153-z	Ultra-high-throughput single-cell RNA sequencing and perturbation screening with combinatorial fluidic indexing.	https://europepmc.org/article/MED/34059827
+Q4	10	PPR:PPR83130	10.1101/678060	Mapping gene regulatory networks of primary CD4  <sup>+</sup>  T cells using single-cell genomics and genome engineering	https://europepmc.org/article/PPR/PPR83130

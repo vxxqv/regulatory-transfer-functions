@@ -1,5 +1,6 @@
 """Retrieve the first ten study metadata records for each archived query."""
 
+import argparse
 import csv
 import json
 import time
@@ -7,7 +8,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parent
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 EUROPE_PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 QUERIES = [
@@ -58,14 +58,18 @@ def query(provider, term):
     return int(search["count"]), rows
 
 
-def save(name, fields, rows):
-    with (ROOT / name).open("w", newline="", encoding="utf-8") as handle:
+def save(directory, name, fields, rows):
+    with (directory / name).open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
         writer.writerow(fields)
         writer.writerows(rows)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    output_dir = parser.parse_args().output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     queries = []
     hits = []
     for qid, provider, term in QUERIES:
@@ -73,8 +77,8 @@ def main():
         queries.append((qid, provider, term, count, len(rows)))
         hits.extend((qid, rank, *entry) for rank, entry in enumerate(rows, 1))
         time.sleep(0.5)
-    save("queries.tsv", ("query", "provider", "search", "total_hits", "retrieved"), queries)
-    save("discovery.tsv", ("query", "rank", "record", "doi", "title", "url"), hits)
+    save(output_dir, "queries.tsv", ("query", "provider", "search", "total_hits", "retrieved"), queries)
+    save(output_dir, "discovery.tsv", ("query", "rank", "record", "doi", "title", "url"), hits)
 
 
 if __name__ == "__main__":

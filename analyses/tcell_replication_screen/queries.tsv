@@ -1,0 +1,5 @@
+query	provider	search	total_hits	retrieved
+Q1	pubmed	"(CD4[tiab] OR ""CD4-Positive T-Lymphocytes""[mh]) AND (Perturb-seq[tiab] OR ""single-cell CRISPR""[tiab] OR CROP-seq[tiab] OR ""single-cell perturbation""[tiab] OR ""perturbation atlas""[tiab]) AND (human[tiab] OR Humans[mh])"	11	10
+Q2	epmc	"(TITLE_ABS:""primary T cells"" OR TITLE_ABS:""primary human T cells"" OR TITLE_ABS:""human T cells"" OR TITLE_ABS:""primary CD4"") AND (TITLE_ABS:""Perturb-seq"" OR TITLE_ABS:""CROP-seq"" OR TITLE_ABS:""single-cell CRISPR"" OR TITLE_ABS:""single-cell perturbation"") AND (TITLE_ABS:activation OR TITLE_ABS:stimulation OR TITLE_ABS:""time course"" OR TITLE_ABS:differentiation)"	7	7
+Q3	gds	"(""Homo sapiens""[Organism] AND (CD4 OR ""primary T cells"") AND (""Perturb-seq"" OR ""CROP-seq"" OR (CRISPR AND ""single-cell""))) AND gse[Entry Type]"	47	10
+Q4	epmc	"(TITLE_ABS:""CD4 T cells"" OR TITLE_ABS:""CD4+ T cells"" OR TITLE_ABS:""primary human T cells"") AND (TITLE_ABS:""CRISPR screen"" OR TITLE_ABS:""CRISPR screens"" OR TITLE_ABS:""pooled CRISPR"") AND (TITLE_ABS:""RNA sequencing"" OR TITLE_ABS:transcriptomics OR TITLE_ABS:""single-cell"" OR TITLE_ABS:""single cell"")"	12	10
