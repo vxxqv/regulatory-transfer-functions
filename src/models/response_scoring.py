@@ -70,11 +70,12 @@ def estimator(kind: str, seed: int, alpha: float = 1.0) -> Pipeline:
     numeric = ['cis_magnitude'] if kind == 'efficacy' else NUMERIC
     transform = ColumnTransformer([
         ('numeric', StandardScaler(), numeric),
-        ('state', OneHotEncoder(handle_unknown='ignore', sparse_output=False), ['state']),
+        ('state', OneHotEncoder(handle_unknown='ignore', sparse_output=False,
+                               drop='first' if kind == 'efficacy' else None), ['state']),
     ])
     model = (HistGradientBoostingRegressor(learning_rate=0.05, max_iter=250,
              max_leaf_nodes=15, l2_regularization=1.0, random_state=seed)
-             if kind == 'hgb' else Ridge(alpha=alpha))
+             if kind == 'hgb' else Ridge(alpha=alpha, solver='svd' if alpha == 0 else 'auto'))
     return Pipeline([('prepare', transform), ('model', model)])
 
 

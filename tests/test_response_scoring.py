@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.models.response_scoring import conformal_radius, fit_calibrated, prepare, validate
+from src.models.response_scoring import conformal_radius, fit_calibrated, prepare, validate, estimator
 
 
 def example(n=100):
@@ -20,9 +20,21 @@ def test_invalid_inputs_fail():
         validate(pd.concat([f, f.iloc[:1]]))
     for col, value in [('distal_count', -.1), ('guide_count', 1.5), ('expression', np.inf), ('target', None)]:
         broken = f.copy()
+        if col in ['distal_count', 'guide_count']:
+            broken[col] = broken[col].astype(float)
         broken.loc[0, col] = value
         with pytest.raises(ValueError):
             validate(broken)
+
+
+def test_efficacy_design_is_full_rank_and_matches_independent_solution():
+    frame = prepare(example(70))
+    model = estimator('efficacy', 17, 0.).fit(frame, frame.outcome)
+    transformed = model.named_steps['prepare'].transform(frame)
+    design = np.column_stack([np.ones(len(frame)), transformed])
+    assert np.linalg.matrix_rank(design) == design.shape[1]
+    reference = design @ np.linalg.lstsq(design, frame.outcome, rcond=None)[0]
+    np.testing.assert_allclose(model.predict(frame), reference, atol=1e-12, rtol=1e-12)
 
 
 def test_conformal_order_statistic_includes_finite_sample_correction():
