@@ -1,0 +1,25 @@
+{
+  "source_sha256": "4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f",
+  "rows": 15807,
+  "targets": 6105,
+  "complete_state_targets": 4399,
+  "primary_features": [
+    "cis_magnitude",
+    "log1p_target_baseMean",
+    "log1p_n_cells_target",
+    "n_guides",
+    "culture_condition"
+  ],
+  "primary_network_degree_adjustment": false,
+  "recomputed_r2": 0.08770141003465093,
+  "maximum_residual_error": 0.0,
+  "maximum_standardisation_error": 8.881784197001252e-15,
+  "gene_symbol_aliases": 0,
+  "historical_result_files": 71,
+  "historical_model_refits": 0,
+  "state_deletion_scope": "state withheld from selection; original nuisance model is target-held-out",
+  "vector_zero_semantics": "non-significant, missing adjusted P, removed cis, or non-finite effect; indistinguishable in sparse matrix",
+  "vector_scale": "max(abs(cis_effect),0.1)",
+  "vector_fdr_cutoff": 0.1,
+  "new_scientific_outcomes_examined": false
+}

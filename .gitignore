@@ -6,6 +6,9 @@ data/independent_confirmation/genetics/
 work/
 outputs/
 submission/
+.qa/
+/Patni_Manuscript_with_Figures.pdf
+/Patni_Supplementary_Material.pdf
 manuscript/
 figures/
 analyses/figure_qc/
