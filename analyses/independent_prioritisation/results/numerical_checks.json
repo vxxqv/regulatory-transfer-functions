@@ -1,0 +1,88 @@
+{
+  "cell_total_comparison": {
+    "min": 500,
+    "median": 10988.0,
+    "max": 59486,
+    "UMI_count": {
+      "n": 218331,
+      "exact": 218331,
+      "median_abs_difference": 0.0,
+      "maximum_abs_difference": 0.0
+    },
+    "ncounts": {
+      "n": 218331,
+      "exact": 218331,
+      "median_abs_difference": 0.0,
+      "maximum_abs_difference": 0.0
+    }
+  },
+  "matrix_shape": [
+    218331,
+    23712
+  ],
+  "all_entries_nonnegative_integers": true,
+  "independent_cell_vector_checks": [
+    {
+      "test_target": "A2M",
+      "condition": "Co-culture",
+      "gene_index": 3,
+      "constant_in_both_groups": true,
+      "cell_vector_p": 1.0,
+      "moment_p": 1.0,
+      "cell_vector_delta": 0.0,
+      "moment_delta": 0.0
+    },
+    {
+      "test_target": "A2M",
+      "condition": "Co-culture",
+      "gene_index": 127,
+      "constant_in_both_groups": true,
+      "cell_vector_p": 1.0,
+      "moment_p": 1.0,
+      "cell_vector_delta": 0.0,
+      "moment_delta": 0.0
+    },
+    {
+      "test_target": "LAMP2",
+      "condition": "Control",
+      "gene_index": 127,
+      "constant_in_both_groups": false,
+      "cell_vector_p": 0.15757936080347237,
+      "moment_p": 0.15757936080347237,
+      "cell_vector_delta": -0.000426893035387893,
+      "moment_delta": -0.000426893035387893
+    },
+    {
+      "test_target": "LAMP2",
+      "condition": "Control",
+      "gene_index": 12973,
+      "constant_in_both_groups": false,
+      "cell_vector_p": 3.1223773560137394e-11,
+      "moment_p": 3.122377356013952e-11,
+      "cell_vector_delta": -0.22363506645753417,
+      "moment_delta": -0.22363506645753378
+    },
+    {
+      "test_target": "XAGE1A",
+      "condition": "IFNg",
+      "gene_index": 127,
+      "constant_in_both_groups": true,
+      "cell_vector_p": 1.0,
+      "moment_p": 1.0,
+      "cell_vector_delta": 0.0,
+      "moment_delta": 0.0
+    },
+    {
+      "test_target": "XAGE1A",
+      "condition": "IFNg",
+      "gene_index": 22755,
+      "constant_in_both_groups": false,
+      "cell_vector_p": 0.07022015682103973,
+      "moment_p": 0.0702201568210399,
+      "cell_vector_delta": -0.0007134614993158544,
+      "moment_delta": -0.0007134614993158543
+    }
+  ],
+  "target_conditions": 603,
+  "table_sha256": "fe1e032c81016105f87f5de5ddbd48bd08f621f4580f0fc48138f4bf196c06f2"
+}

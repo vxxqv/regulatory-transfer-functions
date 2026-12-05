@@ -12,7 +12,7 @@ Supply a target-state summary and metadata describing units, controls, significa
 python -m src.response_cli validate --input examples/response_scoring/training.csv --metadata examples/response_scoring/metadata.json --output work/example-validation
 ```
 
-The interface separates descriptive scoring from fitting and applying a frozen model. Application never refits. Ridge is the default. Calibrated boosting remains experimental because its known-truth production simulation did not pass the resource gate. In the CD4 held-state prioritisation comparison, neither boosted score improved on ridge. Removing vector features improved average prediction in the previously inspected RPE1 benchmark but worsened 238 of 490 targets.
+Ridge is the default scoring model. Calibrated boosting predicted distal burden better in primary CD4 cells, but its selected targets had higher burden in the held state. Across 880 rankable simulated datasets, boosting selected 1.62 percentage points more targets outside the true bottom decile than ridge. It improved recovery in five of six gene-detection settings. In an independent melanoma screen of 201 targets, ridge predicted burden better and the selection contrast remained inconclusive. [Simulation results](analyses/response_simulation/README.md) and [independent screen](analyses/independent_prioritisation/README.md).
 
 See the [score definitions](docs/response-score-definition.md), [comparison protocol](docs/response-scoring-protocol.md), [interpretation limits](docs/response-scoring-interpretation.md), and [retained evidence](analyses/response_evidence/README.md). Historical results are preserved, including negative and unavailable analyses.
 

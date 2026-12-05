@@ -1,6 +1,6 @@
 # Response scoring for a new dataset
 
-This interface accepts observed target-state summaries. It compares adjusted distal-response burdens and applies a saved model without refitting. It does not infer regulatory causation, reconstruct missing gene effects or validate transfer to a new biological system. The split-calibrated candidate remains experimental because its production simulation did not pass the resource gate.
+This interface accepts observed target-state summaries. It compares adjusted distal-response burdens and applies a saved model without refitting. Ridge is the default. Split-calibrated boosting remains experimental. Its mean selection error exceeded that of ridge in the known-truth benchmark, with gains under some gene-detection settings. Individual scores describe relative burden under the declared measurement rules.
 
 ## Input
 

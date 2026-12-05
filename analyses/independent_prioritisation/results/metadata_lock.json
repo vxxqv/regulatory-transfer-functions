@@ -1,0 +1,27 @@
+{
+  "md5": "dc438f53c476a3dd562898654d48ed15",
+  "sha256": "cc42ef38bcf703a00e0c77c7945dd53159b12d814c438ae8afeaed9bc71f48d1",
+  "bytes": 1458928348,
+  "protocol_sha256": "dee2c0014494417e72aafa0b2d342af3033a06eed4ce241c7133643b5d61257b",
+  "design_sha256": "8fc46c3910d49d398f59490ab595c590231e7f210979f9ec378ae38ee98b2eb6",
+  "cd4_inventory_sha256": "13406abd9a86c277b8532ab61a7e5678b239b046a87897907821abcdb7df6541",
+  "mapping_sha256": "1ed4f6285814ae99ad20a97e92ecda575711e606e07b2758407ac4aa376942bb",
+  "study": "SCP1064",
+  "matrix_shape": [
+    218331,
+    23712
+  ],
+  "matrix_format": "csc_matrix",
+  "control_cells": {
+    "Co-culture": 3293,
+    "Control": 2189,
+    "IFNg": 3473
+  },
+  "designed_targets": 248,
+  "mapped_native_targets": 104,
+  "complete_native_targets": 201,
+  "complete_mapped_targets": 99,
+  "native_gate": true,
+  "mapped_gate": false,
+  "expression_accessed": false
+}

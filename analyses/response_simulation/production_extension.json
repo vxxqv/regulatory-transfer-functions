@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "pilot_lock_sha256": "2bb759f9e24c89cdf947b771cc78ca6dc730fce6e34d9b523c0f9fb47c7670b3",
+  "origin": "The initial time allocation supported 23 repetitions and stopped before production. The extension supplies compute for the original minimum of 40 repetitions per scenario.",
+  "prior_outcomes": "No comparative simulation outcomes inspected. CD4 prioritisation results were already known when this extension was specified.",
+  "replicates": 40,
+  "datasets": 960,
+  "methods_per_dataset": 6,
+  "source_sha256_lf": {
+    "analyses/response_simulation/run_simulation.py": "7f9238e702510a3e1ac32e68771d8628ed83a25de994bcd79ef5d326b485560e",
+    "config/response_scoring.yaml": "0d0899577334b586d8f4c40ca51593cf667fbb7fbf21d650f36efc1845aff9b8",
+    "src/models/response_scoring.py": "fce4568ac250cd9bcfb61c627f82d40c5eed0a09af9bf0f9b4267a1f9962032e"
+  },
+  "solver": "Commit b4514fc corrected the rank-deficient efficacy-only fit before production. The generator, scientific protocol and other models match the initial evaluation.",
+  "seed_formula": "production_seed + 100 * replicate + 2 * family_index + severity_index; all indices zero-based in protocol order",
+  "practical_margins": {
+    "simulation": 0.05,
+    "CD4": 0.1
+  },
+  "selection": "Rank truth within state, lower is better; ties resolved by target identifier. Positive ridge error minus candidate error favours candidate. Two constant-truth nulls have undefined rank and selection error.",
+  "primary": "Equal-weight mean of the 11 nonconstant scenario families, each equally weighted across its two severities; calibrated_hgb vs ridge, using complete paired realisations within each scenario. Any failed pair keeps the complete-design primary claim unresolved.",
+  "interval": "Percentile 95% from paired resampling of generated datasets, separately within each scenario. The aggregate averages each stratified draw over the fixed scenarios. Monte Carlo SE is the within-scenario sample SD divided by sqrt(n), propagated across independent scenarios for the aggregate.",
+  "resample_seed": 202612052,
+  "resamples": 10000,
+  "probability": "Two-sided centred-bootstrap p for zero mean difference with plus-one adjustment. Holm across the simulation and archived pooled CD4 endpoint. For the CD4 bootstrap retain all 2,000 existing paired target resamples without refitting. A favourable practical claim requires each lower 95% limit to exceed the corresponding positive margin and Holm-adjusted p below 0.05.",
+  "secondary": "Scenario-level selection error contrasts compare each other method to ridge. Benjamini-Hochberg covers the 22 candidate contrasts; remaining comparator contrasts form a separate family. Other metrics and intervals are descriptive. Covariate-shift evaluation uses only the held fold.",
+  "completion": "All scenarios and six methods retained, including constant truth, technical failures, negative and inconclusive results. No replacement seeds and no increase in repetitions based on results. Completed checkpoints may be resumed after interruption.",
+  "null_endpoints": "Report correlation of the measured score with cell counts and target-simultaneous interval coverage. An undefined correlation remains missing. A size-constrained ranking in constant truth does not define a biological discovery or a false-positive rate.",
+  "units": "Coverage concerns observed log burden for every evaluated state of a target. Mean interval width is in log-burden units. Supported fraction denotes covariate support, not a scoring exclusion.",
+  "monte_carlo_precision": "40 independent realisations per scenario have worst-case binary Monte Carlo SE 0.0791. Do not infer a precise simulation failure rate from zero observed failures."
+}

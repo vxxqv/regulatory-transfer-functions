@@ -1,0 +1,3 @@
+panel,method,condition,target,selected_corrected,selected_previous
+native,calibrated_hgb,Co-culture,FMN1,True,False
+native,calibrated_hgb,Co-culture,S100A6,False,True

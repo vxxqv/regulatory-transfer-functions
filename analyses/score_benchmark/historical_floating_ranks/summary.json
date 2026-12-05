@@ -1,0 +1,21 @@
+{
+  "complete_targets": 4399,
+  "selected_per_state": 440,
+  "bootstrap_replicates": 2000,
+  "selection_recomputed_in_bootstrap": true,
+  "primary_comparison": {
+    "method": "calibrated_hgb",
+    "comparator": "ridge",
+    "metric": "ridge_adjusted_burden",
+    "improvement": -0.03933276213199951,
+    "ci_low": -0.06343272162179545,
+    "ci_high": -0.015188800719093561,
+    "fraction_selected_different_from_ridge": 0.27121212121212124
+  },
+  "status": "exploratory_only_simulation_gate_failed",
+  "confirmatory_family_status": "not_tested",
+  "inference": "fixed-score target bootstrap, not model-fit or measurement uncertainty",
+  "held_state_scope": "selection withheld; nuisance models contain other targets in every state",
+  "permutation_assumption": "held-state outcomes exchangeable within quintile intersections of training-state covariates; residual confounding remains possible",
+  "seconds": 30.18136210006196
+}

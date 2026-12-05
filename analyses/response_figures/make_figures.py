@@ -1,188 +1,405 @@
-"""Source-linked diagnostic figures from frozen comparison outputs."""
-from pathlib import Path
-import json
-import hashlib
-import sys
+"""Render the manuscript figures from their published panel tables."""
+from __future__ import annotations
+
+import argparse
+
 import numpy as np
-import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-from matplotlib.colors import LogNorm
+from matplotlib.patches import Patch
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT/'figures/methodology'
-DATA = ROOT/'analyses/response_figures/results'
-COLORS = ['#0072B2', '#D55E00', '#009E73']
-STATES = ['Rest', 'Stim8hr', 'Stim48hr']
-STATE_LABELS = ['Rest', '8 hours', '48 hours']
-METHODS = ['raw','state','efficacy','ridge','historical_hgb','calibrated_hgb']
-LABELS = ['Raw burden','State adjustment','Efficacy adjustment','Ridge','Historical boosting','Calibrated boosting']
-SOURCES = []
-FORCE = {int(x) for x in sys.argv[1:]}
-plt.rcParams.update({'font.family':'Arial','font.size':12,'axes.titlesize':14,'axes.titleweight':'bold',
-                     'axes.labelsize':12,'xtick.labelsize':12,'ytick.labelsize':12,'axes.spines.top':False,
-                     'axes.spines.right':False,'axes.linewidth':.7,'lines.linewidth':1.2,
-                     'legend.frameon':False,'pdf.fonttype':42,'svg.fonttype':'none','figure.facecolor':'white'})
+if __package__:
+    from . import graphics as g
+else:
+    import graphics as g
 
 
-def load(path):
-    p = ROOT/path
-    payload=p.read_bytes()
-    normalization='binary' if p.suffix=='.parquet' else 'lf_utf8'
-    if normalization=='lf_utf8':payload=payload.replace(b'\r\n',b'\n')
-    SOURCES.append({'path':path,'sha256':hashlib.sha256(payload).hexdigest(),'hash_normalization':normalization})
-    return pd.read_parquet(p) if p.suffix=='.parquet' else pd.read_csv(p)
+def response():
+    fig = g.figure(8.25)
+    g.heading(fig, "a", "Cis effect and distal response", .028, .956)
+    g.heading(fig, "b", "Adjusted response", .607, .956)
+    g.heading(fig, "c", "Prediction of burden", .028, .505)
+    g.heading(fig, "d", "Stability of the response tails", .562, .505)
+
+    data = g.table("1_A")
+    xedges, yedges = np.linspace(0, 60, 25), np.linspace(0, 9, 28)
+    for j, (state, name, color) in enumerate(zip(g.STATES, g.STATE_NAMES, g.STATE_COLORS)):
+        frame = data.loc[data.culture_condition.eq(state)]
+        left = .080 + j * .165
+        ax = g.axes(fig, left, .602, left + .15, .862)
+        g.tiles(ax, g.tile_counts(frame.cis_magnitude, frame.log1p_n_downstream, xedges, yedges))
+        ax.set(xlim=(0, 60), ylim=(0, 9), xticks=[0, 30, 60], yticks=[0, 3, 6, 9])
+        ax.get_xticklabels()[0].set_ha("left")
+        ax.get_xticklabels()[-1].set_ha("right")
+        ax.set_title(f"{name}  ·  {len(frame):,}", fontsize=12.6, color=color, pad=5)
+        if j == 0:
+            ax.set_ylabel("Log distal burden")
+        else:
+            ax.tick_params(labelleft=False, left=False)
+            ax.spines["left"].set_visible(False)
+        if j == 1:
+            ax.set_xlabel("Absolute reported cis effect")
+
+    ax = g.axes(fig, .677, .602, .971, .883, grid="y")
+    residuals = g.table("1_B")
+    for state, color, line in zip(g.STATES, g.STATE_COLORS, g.STATE_LINES):
+        values = np.sort(residuals.loc[residuals.culture_condition.eq(state), "transfer_residual"])
+        ax.step(values, np.arange(1, len(values) + 1) / len(values), where="post",
+                color=color, ls=line, lw=1.8)
+    g.zero(ax)
+    ax.set(xlim=(-4, 8), ylim=(0, 1.025), xticks=[-4, 0, 4, 8], yticks=[0, .25, .5, .75, 1],
+           xlabel="Cross-fitted residual", ylabel="Cumulative observations")
+    ax.yaxis.set_major_formatter(g.PERCENT)
+    ax.tick_params(axis="x", pad=5.5)
+
+    ax = g.axes(fig, .189, .169, .494, .435, grid="x")
+    performance = g.ranked(g.table("1_C"), order=g.METHODS[1:])
+    ys = np.arange(len(performance))
+    for y, value, color, symbol in zip(ys, performance.r2, g.METHOD_COLORS[1:], g.METHOD_MARKERS[1:]):
+        ax.hlines(y, 0, value, color=color, lw=2)
+        ax.scatter(value, y, s=39, marker=symbol, facecolor=color, edgecolor="white", lw=.55, zorder=3)
+    g.zero(ax, zorder=1)
+    g.rows(ax, ys, g.NAMES[1:])
+    ax.set(xlim=(-.005, .10), xticks=[0, .025, .05, .075, .10], xlabel="Target-held-out prediction R²")
+
+    ax = g.axes(fig, .727, .169, .968, .435, grid="x")
+    stability = g.table("1_D").set_index("metric")
+    ordered = ["buffered_rank_retention", "amplified_rank_retention",
+               "buffered_fixed_retention", "amplified_fixed_retention"]
+    for j, metric in enumerate(ordered):
+        row = stability.loc[metric]
+        y = [0, 1, 2.6, 3.6][j]
+        g.intervals(ax, [row.estimate], [row.ci_low], [row.ci_high], y,
+                    color=g.NAVY, symbol="o" if j % 2 == 0 else "s", open_symbol=j >= 2)
+    g.rows(ax, [0, 1, 2.6, 3.6], ["Buffered rank", "Amplified rank", "Buffered cutoff", "Amplified cutoff"])
+    ax.axhline(1.8, color=g.GUIDE, lw=.7, zorder=0)
+    ax.set(xlim=(0, 1), xticks=[0, .25, .5, .75, 1], xlabel="Targets retained")
+    ax.xaxis.set_major_formatter(g.PERCENT)
+    g.tile_key(fig, .281, .047, "Target-state observations per tile (a)")
+    g.key(fig, [g.line_key(c, s, l) for c, s, l in zip(g.STATE_COLORS, g.STATE_LINES, g.STATE_NAMES)],
+          "Measured state (b)", x=.773, y=.047)
+    g.save(fig, 1, "Figure 1. Distal response magnitude and score stability. "
+           "(a) All 15,807 observations for 6,105 perturbed genes in primary human CD4 T cells. Each state uses "
+           "the same axes, 2.5-unit cis bins, one-third-unit log-burden bins and count scale. Strip labels give "
+           "the number of target-state observations. Log burden is ln(1 + number of significant distal genes). "
+           "(b) Empirical distributions of observed minus predicted log burden from historical boosting. "
+           "(c) All five adjusted predictors use the same ten target folds. Raw burden has no fitted prediction. "
+           "(d) The separate degree-adjusted sensitivity starts with 611 targets in each unshrunken tail. "
+           "Filled symbols apply a newly ranked decile after shrinkage. Open symbols retain the original cutoff. "
+           "Under fixed cutoffs, 187 buffered and 202 amplified targets remain in their original tail. "
+           "Intervals are 95% target-bootstrap intervals conditional on the frozen scores.")
 
 
-def panel_data(number, panel, frame):
-    frame.to_csv(DATA/f'figure{number}_{panel}.csv', index=False)
+def calibration():
+    fig = g.figure(8.4)
+    for s in [("a", "Prediction calibration", .030, .955), ("b", "Prediction interval width", .557, .955),
+              ("c", "Simultaneous target coverage", .030, .505), ("d", "Observations outside support", .557, .505)]:
+        g.heading(fig, *s)
+
+    ax = g.axes(fig, .105, .602, .474, .893, grid="both")
+    binned = g.table("2_A")
+    selected = [3, 4, 5]
+    for j in selected:
+        frame = binned.loc[binned.method.eq(g.METHODS[j])].sort_values("predicted_mean")
+        ax.plot(frame.predicted_mean, frame.observed_mean, marker=g.METHOD_MARKERS[j],
+                color=g.METHOD_COLORS[j], lw=1.45, ms=5.2, mfc="white", mew=1.15,
+                ls=["-", "--", "-."][j - 3])
+    ax.plot([.85, 2.82], [.85, 2.82], color=g.ZERO, lw=1.0, ls=":", zorder=1)
+    ax.set(xlim=(.85, 2.82), ylim=(.85, 2.82), xticks=[1, 1.5, 2, 2.5],
+           yticks=[1, 1.5, 2, 2.5], xlabel="Mean predicted log burden", ylabel="Mean observed log burden")
+
+    ax = g.axes(fig, .628, .602, .967, .893, grid="y")
+    intervals = g.table("2_B")
+    widths = intervals.upper_log_burden - intervals.lower_log_burden
+    limits = np.linspace(5.25, 9.5, 35)
+    if not widths.between(limits.min(), limits.max()).all():
+        raise ValueError("Width histogram excludes observations")
+    ax.hist(widths, bins=limits, color="#7DAAB1", edgecolor="white", lw=.46)
+    g.zero(ax, widths.mean(), color=g.NAVY, ls="--", lw=1.6, zorder=3)
+    ax.set(xlim=(5.25, 9.55), xticks=[5.5, 6.5, 7.5, 8.5, 9.5], xlabel="95% interval width (log burden)",
+           ylabel="Target-state observations")
+    ax.yaxis.set_major_formatter(g.COUNT)
+
+    ax = g.axes(fig, .230, .164, .487, .444, grid="x")
+    covered = g.table("2_C")
+    positions = [0, 1.35, 2.35, 3.35, 4.75, 5.75]
+    labels = ["All", "1 measured state", "2 measured states", "3 measured states", "Within support", "Outside support"]
+    for (_, row), y in zip(covered.iterrows(), positions):
+        g.intervals(ax, [row.coverage], [row.ci_low], [row.ci_high], y, color=g.NAVY,
+                    symbol="D" if y == 0 else "o", open_symbol=y == positions[-1])
+    for h in [.68, 4.05]:
+        ax.axhline(h, color=g.GUIDE, lw=.7, zorder=0)
+    g.rows(ax, positions, [f"{s}  ({n:,})" for s, n in zip(labels, covered.targets)])
+    g.zero(ax, .95, ls=":", lw=1.5)
+    ax.set(xlim=(.905, .993), xticks=[.91, .93, .95, .97, .99], xlabel="Covered targets")
+    ax.xaxis.set_major_formatter(g.PERCENT)
+
+    ax = g.axes(fig, .675, .164, .966, .444, grid="x")
+    flagged = g.ranked(g.table("2_D"), "state", g.STATES)
+    for y, (n, total, color, symbol) in enumerate(zip(flagged["sum"], flagged["size"], g.STATE_COLORS, g.STATE_MARKERS)):
+        proportion = n / total
+        ax.hlines(y, 0, proportion, color=color, lw=2)
+        ax.scatter(proportion, y, marker=symbol, s=45, c=color, edgecolor="white", lw=.6, zorder=3)
+    g.rows(ax, range(3), [f"{s}  ({n:,})" for s, n in zip(g.STATE_NAMES, flagged["size"])])
+    ax.set(xlim=(0, .065), xticks=[0, .02, .04, .06], xlabel="Outside training support")
+    ax.xaxis.set_major_formatter(g.PERCENT)
+    g.key(fig, [g.marker(g.METHOD_COLORS[j], g.METHOD_MARKERS[j], ["-", "--", "-."][j - 3],
+                         g.NAMES[j], open_symbol=True) for j in selected],
+          "Prediction deciles (a)", x=.275, y=.045, spacing=.8)
+    g.key(fig, [g.line_key(g.NAVY, "--", "Mean width"), g.line_key(g.ZERO, ":", "95% coverage")],
+          "References (b, c)", x=.774, y=.045)
+    g.save(fig, 2, "Figure 2. Calibration and support for the burden predictions. "
+           "(a) Each point is a within-method decile of predicted burden across 15,807 observations. "
+           "The dotted diagonal indicates equality. (b) Widths of target-calibrated 95% prediction intervals "
+           "for log significant-gene burden. The mean width is 6.12. (c) Coverage requires every available state "
+           "for a target to fall in its interval. The six groups show the full target population, strata defined "
+           "by state count, and strata defined by whether at least one observation falls outside training support. "
+           "Parentheses give target denominators. Bars show descriptive 95% Wilson intervals. Coverage was "
+           "5,809/6,105 overall and 560/600 for targets outside support. The dotted line marks the nominal 95%. "
+           "(d) State denominators count target-state observations. The frozen 1st and 99th percentiles flagged "
+           "247/5,092, 277/5,291 and 311/5,424 observations, respectively. All flagged observations are included.")
 
 
-def setup():
-    fig, axes = plt.subplots(2,2,figsize=(11.4,10.4))
-    fig.subplots_adjust(left=.18,right=.98,top=.94,bottom=.15,hspace=.65,wspace=.90)
-    return fig, axes.ravel()
+def prioritisation():
+    fig = g.figure(8.85)
+    for s in [("a", "Held-state burden", .027, .958), ("b", "Held-state adjusted burden", .552, .958),
+              ("c", "Paired difference from ridge", .027, .495), ("d", "Agreement with ridge selection", .552, .495)]:
+        g.heading(fig, *s)
+    xlimits = [(.30, .775), (-.795, -.525)]
+    xs = [[.3, .4, .5, .6, .7], [-.75, -.70, -.65, -.60, -.55]]
+    for j, letter in enumerate(("A", "B")):
+        left, right = (.191, .506) if j == 0 else (.584, .970)
+        ax = g.axes(fig, left, .590, right, .90, grid="x")
+        comparisons = g.table("3_" + letter)
+        for y in range(0, 6, 2):
+            ax.axhspan(y - .455, y + .455, color="#F0F4F5", zorder=0, lw=0)
+        for k, state in enumerate(g.STATES):
+            frame = g.ranked(comparisons.loc[comparisons.held_state.eq(state)])
+            y = np.arange(6) + (k - 1) * .26
+            g.intervals(ax, frame.estimate, frame.ci_low, frame.ci_high, y,
+                        g.STATE_COLORS[k], g.STATE_MARKERS[k], ms=4.5)
+        g.rows(ax, range(6), g.NAMES if j == 0 else None)
+        ax.set(xlim=xlimits[j], xticks=xs[j], xlabel=("Log distal burden", "Ridge-adjusted burden (SD)")[j])
+
+    ax = g.axes(fig, .191, .160, .506, .445, grid="x")
+    differences = g.ranked(g.table("3_C"))
+    ax.axvspan(.1, .123, color="#DCECE8", zorder=0, lw=0)
+    g.zero(ax)
+    g.zero(ax, .1, color=g.TEAL, ls=":", lw=1.5)
+    for j, row in differences.iterrows():
+        g.intervals(ax, [row.improvement], [row.ci_low], [row.ci_high], j,
+                    g.METHOD_COLORS[j], g.METHOD_MARKERS[j], open_symbol=j == 3)
+    g.rows(ax, range(6), g.NAMES)
+    ax.set(xlim=(-.122, .123), xticks=[-.1, -.05, 0, .05, .1],
+           xlabel="Ridge minus method (SD)")
+
+    ax = g.axes(fig, .584, .160, .970, .445, grid="x")
+    agreements = g.ranked(g.table("3_D"))
+    for j, row in agreements.iterrows():
+        overlap = 1 - row.fraction_selected_different_from_ridge
+        ax.hlines(j, 0, overlap, color=g.METHOD_COLORS[j], lw=1.9)
+        ax.plot(overlap, j, marker=g.METHOD_MARKERS[j], color=g.METHOD_COLORS[j],
+                mfc="white" if j == 3 else g.METHOD_COLORS[j], ms=6, lw=0, zorder=3)
+    g.rows(ax, range(6))
+    ax.set(xlim=(0, 1.035), xticks=[0, .25, .50, .75, 1], xlabel="Selected targets also chosen by ridge")
+    ax.xaxis.set_major_formatter(g.PERCENT)
+    g.state_key(fig, x=.257, y=.047)
+    g.key(fig, [g.line_key(g.ZERO, "-", "Equal burden"), g.line_key(g.TEAL, ":", "+0.10 SD margin")],
+          "Paired comparison (c)", x=.744, y=.047)
+    tests = g.ranked(g.table("3_permutations"), "held_state", g.STATES)
+    q = tests.q_bh_three_state_tests.to_numpy()
+    g.save(fig, 3, "Figure 3. Selecting low-response targets across the three measured CD4 states. "
+           "Each comparison ranks the same 4,399 complete-state targets using their mean score percentile "
+           "in two states and evaluates the selected 440 in the third. Tied ranks are ordered by target identifier. "
+           "Other targets in that state can enter "
+           "nuisance-model training. Rows have the same order in all four panels. (a) Raw log burden and "
+           "(b) the cross-fitted ridge residual divided by its held-state standard deviation. Lower values "
+           "meet the stated selection objective. (c) Ridge-selected minus method-selected adjusted "
+           "burden averaged over held states. Positive differences favour the named method. The shaded area "
+           "begins at the prespecified practical margin of +0.10 SD. The ridge comparison is identically zero. "
+           "(d) Fraction of targets shared with ridge, averaged across held states. Intervals in a-c use "
+           "2,000 paired target bootstraps with reranking and reselection, conditional on frozen scores. "
+           f"Corrected P values from the matched-covariate permutations were {q[0]:.4f}, {q[1]:.4f} and {q[2]:.4f} "
+           "in state order. The CD4 comparison was examined before the extended simulation benchmark.")
 
 
-def title(ax, letter, text):
-    ax.set_title(letter.lower()+'   '+text, loc='left',pad=13)
-    ax.tick_params(length=3)
+def negative_transfer():
+    fig = g.figure(8.25)
+    for s in [("a", "Observed and predicted burden", .03, .956), ("b", "Paired target errors", .556, .956),
+              ("c", "Error by cis strength", .03, .506), ("d", "Influence of each target", .556, .506)]:
+        g.heading(fig, *s)
+    predictions = g.table("4_A")
+    y = predictions.log1p_differentially_expressed_genes
+    for j, (name, label, color, marker) in enumerate((("frozen_cd4_transfer", "Full", g.NAVY, "o"),
+                                                      ("without_vector", "Without vectors", g.RED, "^"))):
+        left = .092 + .205 * j
+        ax = g.axes(fig, left, .605, left + .187, .868)
+        ax.scatter(y, predictions[name], marker=marker, s=11, color=color, alpha=.48, linewidths=0)
+        ax.plot([-.15, 8.4], [-.15, 8.4], color=g.ZERO, lw=1, ls=":", zorder=0)
+        ax.set(xlim=(-.4, 8.55), ylim=(-1.15, 20.25), xticks=[0, 4, 8], yticks=[0, 5, 10, 15, 20])
+        ax.set_title(label, fontsize=12.7, color=color, pad=5)
+        if j == 0:
+            ax.set_ylabel("Predicted log burden")
+        else:
+            ax.tick_params(labelleft=False, left=False)
+            ax.spines["left"].set_visible(False)
+    fig.text(.290, .546, "Observed RPE1 log burden", ha="center", va="center", fontsize=13)
+
+    ax = g.axes(fig, .640, .605, .968, .89, grid="y")
+    paired = g.table("4_B").sort_values(["squared_error_improvement", "target_gene"])
+    rank = np.arange(1, len(paired) + 1)
+    differences = paired.squared_error_improvement.to_numpy()
+    for positive, color, symbol in ((False, g.RED, "v"), (True, g.TEAL, "^")):
+        mask = differences > 0 if positive else differences < 0
+        ax.scatter(rank[mask], differences[mask], s=14, marker=symbol, color=color, linewidths=0, zorder=3)
+    tied = differences == 0
+    if tied.any():
+        ax.scatter(rank[tied], differences[tied], s=14, marker="o", color=g.INK, linewidths=0)
+    ax.set_yscale("symlog", linthresh=.2)
+    ax.set(xlim=(-8, 500), ylim=(-18, 180), xticks=[1, 125, 250, 375, 490],
+           yticks=[-10, -1, 0, 1, 10, 100], xlabel="Targets ordered by error difference",
+           ylabel="Full minus reduced squared error")
+    ax.set_yticklabels(["−10", "−1", "0", "1", "10", "100"])
+    ax.minorticks_off()
+    g.zero(ax, orientation="y")
+
+    ax = g.axes(fig, .194, .160, .484, .441, grid="x")
+    strata = g.table("4_C").sort_values("quartile")
+    for j, row in strata.iterrows():
+        g.intervals(ax, [row.mse_improvement], [row.ci_low], [row.ci_high], j, color=g.NAVY,
+                    symbol="D" if row.quartile == 0 else "o", open_symbol=row.quartile == 0)
+    strata_labels = ["Missing" if value == 0 else f"Quartile {int(value)}" for value in strata.quartile]
+    g.rows(ax, range(5), [f"{name}  ({n:,})" for name, n in zip(strata_labels, strata.targets)])
+    g.zero(ax)
+    ax.set(xlim=(-1.08, 4.45), xticks=[-1, 0, 1, 2, 3, 4], xlabel="Mean paired error difference")
+
+    ax = g.axes(fig, .644, .160, .969, .441, grid="y")
+    influence = g.table("4_D").sort_values(["leave_one_target_r2_improvement", "target_gene"])
+    reference = g.table("4_D_reference").iloc[0].r2_improvement
+    change = influence.leave_one_target_r2_improvement.to_numpy() - reference
+    ax.scatter(rank, change, c=g.NAVY, s=12, linewidths=0, zorder=2)
+    ax.set_yscale("symlog", linthresh=.0005)
+    ax.set(xlim=(-8, 500), ylim=(-.09, .011), xticks=[1, 125, 250, 375, 490],
+           yticks=[-.05, -.005, -.0005, 0, .0005, .005],
+           xlabel="Omissions ordered by influence", ylabel="Change in R² improvement")
+    ax.set_yticklabels(["−.05", "−.005", "−.0005", "0", ".0005", ".005"])
+    ax.minorticks_off()
+    g.zero(ax, orientation="y", color=g.ZERO, ls=":")
+    g.key(fig, [g.marker(g.RED, "v", label=f"Worsened  ({(differences < 0).sum():,})"),
+                g.marker(g.TEAL, "^", label=f"Improved  ({(differences > 0).sum():,})")],
+          "Effect of removing vectors (b)", x=.270, y=.045)
+    g.key(fig, [g.line_key(g.ZERO, ":", f"All 490 targets  (ΔR² = {reference:.3f})")],
+          "Influence reference (d)", x=.766, y=.045)
+    g.save(fig, 4, "Figure 4. Removing the CD4 vector features from the previously inspected RPE1 "
+           "prediction benchmark. All 490 targets contribute frozen predictions. (a) Each point is a target. "
+           "Full and reduced models use identical axes. The dotted line indicates equality. (b) Paired squared "
+           "errors from full minus reduced predictions, ordered by difference. Removing vectors increased error "
+           "for 238 targets and decreased it for 252. The vertical scale is linear within ±0.2 and logarithmic "
+           "beyond that interval. (c) Mean paired differences with 95% target-bootstrap intervals by cis-strength "
+           "quartile. Parentheses give denominators. The open diamond retains 42 targets with missing cis strength. "
+           "(d) The change in the full-sample R² improvement when each target is omitted. The vertical scale is "
+           "linear within ±0.0005 and logarithmic beyond it. R² increased from 0.0714 to 0.1909 in the full "
+           "sample, a difference of 0.1196 (95% target-bootstrap interval 0.0150 to 0.2936). Leave-one-target "
+           "improvements ranged from 0.0462 to 0.1267. The RPE1 readout was fitted in target-held-out folds "
+           "and the CD4 feature representation used the full source atlas. This comparison provides development evidence.")
 
 
-def save(fig, number, caption, legend=None):
-    folder = OUT/f'fig{number:02}'
-    if number not in FORCE and all((folder/f'fig{number:02}.{ext}').exists() for ext in ['png','pdf','svg']):
-        plt.close(fig)
-        return
-    if legend:
-        handles = [Line2D([0],[0],color=c,marker='o',lw=1,ms=4,label=l) for c,l in legend]
-        fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.53,.018),ncol=min(3,len(handles)),fontsize=12)
-    fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
-    errors = []
-    for ax in fig.axes:
-        ticks = [t.label1 for t in ax.xaxis.get_major_ticks() if min(ax.get_xlim()) <= t.get_loc() <= max(ax.get_xlim())]
-        ticks += [t.label1 for t in ax.yaxis.get_major_ticks() if min(ax.get_ylim()) <= t.get_loc() <= max(ax.get_ylim())]
-        for item in [ax.title, ax._left_title, ax.xaxis.label, ax.yaxis.label,*ticks]:
-            if not item.get_visible() or not item.get_text(): continue
-            box = item.get_window_extent(renderer)
-            if box.x0 < 0 or box.y0 < 0 or box.x1 > fig.bbox.width or box.y1 > fig.bbox.height:
-                errors.append(item.get_text())
-    assert not errors, errors
-    folder.mkdir(parents=True,exist_ok=True)
-    for ext in ['png','pdf','svg']:
-        fig.savefig(folder/f'fig{number:02}.{ext}',dpi=600,metadata={'Creator':'Vivaan Patni'} if ext!='png' else {'Author':'Vivaan Patni'})
-    svg=(folder/f'fig{number:02}.svg').read_text()
-    assert '<image' not in svg, 'Unexpected raster layer'
-    (folder/'caption.txt').write_text(caption+'\n',encoding='utf-8')
-    plt.close(fig)
+def signed_bins(values):
+    values = np.asarray(values)
+    if not np.isfinite(values).all() or (np.abs(values) > 1 + 1e-12).any():
+        raise ValueError("Invalid response cosine")
+    negative_edges = np.linspace(-1, 0, 21)
+    positive_edges = np.linspace(0, 1, 21)
+    values = np.clip(values, -1, 1)
+    negative = np.histogram(values[values < 0], bins=negative_edges)[0]
+    positive = np.histogram(values[values > 0], bins=positive_edges)[0]
+    exact_zero = np.count_nonzero(values == 0)
+    return negative_edges, negative, positive_edges, positive, exact_zero
+
+
+def composition():
+    fig = g.figure(8.6)
+    for s in [("a", "Response magnitude and composition", .026, .958), ("b", "Evaluable state pairs", .566, .958),
+              ("c", "Matched programme distances", .026, .508), ("d", "Signed response similarity", .554, .508)]:
+        g.heading(fig, *s)
+    ax = g.axes(fig, .098, .609, .485, .893, grid=None)
+    pairs = g.table("5_A")
+    xedges, yedges = np.linspace(0, 8., 33), np.linspace(0, 1., 41)
+    cells = g.tile_counts(pairs.absolute_log2_gain_ratio, pairs.module_js_divergence, xedges, yedges)
+    g.tiles(ax, cells)
+    ax.set(xlim=(0, 8), ylim=(0, 1), xticks=[0, 2, 4, 6, 8], yticks=[0, .25, .5, .75, 1],
+           xlabel=r"Absolute $\log_{2}$ gain ratio", ylabel="Module Jensen-Shannon divergence")
+
+    ax = g.axes(fig, .690, .609, .962, .893, grid="x")
+    counts = g.table("5_B")
+    state_pairs = ("Rest to 8 h", "Rest to 48 h", "8 h to 48 h")
+    pos = np.arange(3)
+    ax.barh(pos, counts["sum"], height=.50, color=g.NAVY, zorder=2)
+    ax.barh(pos, counts["size"] - counts["sum"], left=counts["sum"], height=.50,
+            color="#F2F4F4", edgecolor="#89999E", linewidth=.65, hatch="///", zorder=2)
+    g.rows(ax, pos, state_pairs)
+    ax.set(xlim=(0, 5000), xticks=[0, 2000, 4000], xlabel="Matched target-state pairs")
+    ax.xaxis.set_major_formatter(g.COUNT)
+
+    ax = g.axes(fig, .180, .175, .485, .445, grid="x")
+    distances = g.table("5_C")
+    for j, row in distances.iterrows():
+        g.intervals(ax, [row.observed_minus_null_median], [row.cluster_bootstrap_ci_low],
+                    [row.cluster_bootstrap_ci_high], [0, 1.45, 2.45, 3.45][j],
+                    color=g.NAVY, symbol="D" if j == 0 else "o")
+    g.rows(ax, [0, 1.45, 2.45, 3.45], ["All state pairs", *state_pairs])
+    ax.axhline(.75, color=g.GUIDE, lw=.7, zorder=0)
+    g.zero(ax)
+    ax.set(xlim=(-.4275, .025), xticks=[-.4, -.3, -.2, -.1, 0], xlabel="Aitchison distance minus matched null")
+
+    ax = g.axes(fig, .645, .175, .965, .445, grid="y")
+    cosines = g.table("5_D").response_cosine.dropna()
+    ne, neg, pe, pos, exact_zero = signed_bins(cosines)
+    for edges, n, color in ((ne, neg, g.RED), (pe, pos, g.TEAL)):
+        present = n > 0
+        ax.bar(edges[:-1][present] + np.diff(edges)[present] / 2, n[present] - .78,
+               bottom=.78, width=.044, color=color, edgecolor="none", zorder=2)
+    if exact_zero:
+        ax.vlines(0, .78, exact_zero, color=g.NAVY, lw=1.6)
+        ax.plot(0, exact_zero, marker="D", color=g.NAVY, ms=5.1)
+    ax.set_yscale("log")
+    ax.set(xlim=(-1.015, 1.025), ylim=(.78, 4200), xticks=[-1, -.5, 0, .5, 1],
+           yticks=[1, 10, 100, 1000], xlabel="Signed response-vector cosine", ylabel="Matched pairs (log scale)")
+    ax.yaxis.set_major_formatter(g.COUNT)
+    ax.minorticks_off()
+    g.tile_key(fig, x=.26, y=.068, title="Evaluable pairs per tile (a)")
+    g.key(fig, [Patch(facecolor=g.NAVY, label="Evaluable"), Patch(facecolor="#F2F4F4",
+          edgecolor="#89999E", hatch="///", label="Unavailable")], "Pair status (b)", x=.755, y=.068)
+    g.key(fig, [Patch(facecolor=g.RED, label=f"Negative  ({neg.sum():,})"),
+                g.marker(g.NAVY, "D", label=f"Exactly zero  ({exact_zero:,})"),
+                Patch(facecolor=g.TEAL, label=f"Positive  ({pos.sum():,})")],
+          "", x=.5, y=.019, spacing=1.8)
+    g.save(fig, 5, "Figure 5. Programme composition across matched CD4 perturbations. "
+           "(a) All 8,168 evaluable pairs. Tiles count observations in bins of 0.25 on the absolute log₂ gain "
+           "axis and 0.025 on the module Jensen-Shannon divergence axis. (b) Evaluable pairs numbered "
+           "2,671/4,635, 2,647/4,633 and 2,850/4,833 in the displayed state-pair order. Hatched segments "
+           "retain the other 5,933 eligible comparisons. (c) Mean normalised Aitchison distance for each "
+           "matched pair set minus the median permuted mean distance among magnitude-matched targets. "
+           "Negative values indicate greater compositional similarity within perturbations. Bars show 95% "
+           "target-cluster bootstrap intervals. All upper-tail tests have corrected P = 1. "
+           "(d) The signed cosine distribution separates 26 negative, 2,388 exactly zero and 5,754 positive "
+           "values. Bars use 0.05-wide bins and the diamond shows the exact-zero mass. Counts are logarithmic "
+           "and the full theoretical cosine range is displayed. Response vectors contain significance-filtered "
+           "distal coefficients scaled by cis magnitude. Squared module energy discards sign. The cross-target "
+           "null assesses target identity. Replicate-level noise in state differences remains unresolved.")
 
 
 def main():
-    OUT.mkdir(parents=True,exist_ok=True); DATA.mkdir(parents=True,exist_ok=True)
-    primary=load('analyses/primary/results/transfer_phenotypes.parquet')
-    scores=load('analyses/response_calibration/results/all_method_scores.parquet')
-    metrics=load('analyses/response_calibration/results/prediction_metrics.csv')
-    stability=load('analyses/primary/results/transfer_stability_summary.csv')
-    fig,axes=setup()
-    a=primary[['cis_magnitude','log1p_n_downstream','culture_condition','target_contrast']]
-    for state,color in zip(STATES,COLORS):
-        x=a.loc[a.culture_condition.eq(state)]
-        axes[0].scatter(x.cis_magnitude,x.log1p_n_downstream,s=2,alpha=.18,color=color,lw=0)
-    axes[0].set(xlabel='Absolute reported cis effect',ylabel='log(1 + distal gene count)')
-    title(axes[0],'A','Perturbation and response');panel_data(1,'A',a)
-    for state,color in zip(STATES,COLORS):
-        values=np.sort(primary.loc[primary.culture_condition.eq(state),'transfer_residual'])
-        axes[1].plot(values,np.arange(1,len(values)+1)/len(values),color=color)
-    axes[1].axvline(0,c='.65',lw=.7,ls=':');axes[1].set(xlabel='Cross-fitted response residual',ylabel='Cumulative fraction')
-    title(axes[1],'B','Adjusted response');panel_data(1,'B',primary[['target_contrast','culture_condition','transfer_residual']])
-    m=metrics.set_index('method').reindex(METHODS[1:]); ypos=np.arange(len(m))
-    axes[2].barh(ypos,m.r2,color='#75808A',height=.55)
-    axes[2].set(yticks=ypos,yticklabels=LABELS[1:],xlabel='Target-held-out prediction R²');axes[2].invert_yaxis();axes[2].axvline(0,c='.7',lw=.7)
-    title(axes[2],'C','Burden prediction');panel_data(1,'C',m.reset_index())
-    s=stability.loc[stability.metric.isin(['buffered_rank_retention','amplified_rank_retention','buffered_fixed_retention','amplified_fixed_retention'])].copy()
-    positions=np.arange(4)
-    axes[3].errorbar(s.estimate,positions,xerr=[s.estimate-s.ci_low,s.ci_high-s.estimate],fmt='o',c='#404040',capsize=2)
-    axes[3].set(yticks=positions,yticklabels=['Buffered rank','Amplified rank','Buffered cutoff','Amplified cutoff'],xlabel='Fraction retained after shrinkage',xlim=(0,1));axes[3].invert_yaxis()
-    title(axes[3],'D','Rank and cutoff stability');panel_data(1,'D',s)
-    save(fig,1,'Figure 1. Distal response scoring and its interpretation. (A) All 15,807 target-state observations across 6,105 targets; translucent points retain every observation. (B) Historical residuals are log significant-gene burden minus the target-held-out expectation; they are not causal transfer coefficients. (C) Prediction R² uses the same ten target folds. Historical predictions are reused without refitting. Calibrated boosting is experimental because known-truth validation did not pass the resource gate. (D) The separate degree-adjusted target-level stability sensitivity has 611 targets in each unshrunken tail. Shrinkage retains 187 buffered and 202 amplified targets beyond those fixed cutoffs; rank-defined tails use re-estimated cutoffs. These are not the primary target-state classes. Bars are target-bootstrap 95% intervals conditional on those outputs. Colors identify measured states, not individual-cell trajectories.',list(zip(COLORS,STATE_LABELS)))
-
-    fig,axes=setup();bins=load('analyses/response_calibration/results/calibration_bins.csv')
-    selected=['ridge','historical_hgb','calibrated_hgb']
-    for method,color in zip(selected,COLORS):
-        b=bins.loc[bins.method.eq(method)].sort_values('predicted_mean')
-        axes[0].plot(b.predicted_mean,b.observed_mean,'o-',ms=3,color=color)
-    axes[0].plot([0,4],[0,4],c='.7',ls=':',lw=.8);axes[0].set(xlabel='Mean predicted log burden',ylabel='Mean observed log burden')
-    title(axes[0],'A','Prediction calibration');panel_data(2,'A',bins)
-    c=scores.loc[scores.method.eq('calibrated_hgb')].copy()
-    width=c.upper_log_burden-c.lower_log_burden
-    axes[1].hist(width,bins=30,color='#009E73',alpha=.75);axes[1].set(xlabel='95% interval width (log burden)',ylabel='Target-state observations')
-    title(axes[1],'B','Interval width');panel_data(2,'B',c[['target','state','lower_log_burden','upper_log_burden']])
-    summary=json.loads((ROOT/'analyses/response_calibration/results/calibration_summary.json').read_text())
-    est=summary['target_simultaneous_coverage'];lo=summary['coverage_target_bootstrap_low'];hi=summary['coverage_target_bootstrap_high']
-    coverage=load('analyses/response_calibration/results/coverage_diagnostics.csv').iloc[:4]
-    axes[2].errorbar(coverage.coverage,np.arange(4),xerr=[coverage.coverage-coverage.ci_low,coverage.ci_high-coverage.coverage],fmt='o',color='#009E73',capsize=3)
-    axes[2].axvline(.95,c='.55',ls=':',lw=1);axes[2].set(yticks=np.arange(4),yticklabels=['All targets','1 measured state','2 measured states','3 measured states'],xlim=(.92,1),ylim=(3.5,-.5),xlabel='Target-level simultaneous coverage')
-    title(axes[2],'C','Target coverage');panel_data(2,'C',coverage)
-    flags=c.groupby('state',sort=False).outside_support.agg(['sum','size']).reindex(STATES)
-    axes[3].bar(np.arange(3),flags['sum']/flags['size'],color='#75808A',width=.55)
-    axes[3].set(xticks=np.arange(3),xticklabels=STATE_LABELS,ylabel='Fraction outside training support',ylim=(0,max(.1,(flags['sum']/flags['size']).max()*1.2)))
-    title(axes[3],'D','Support limits');panel_data(2,'D',flags.reset_index())
-    save(fig,2,'Figure 2. Calibration of the experimental score. (A) Predictions are grouped into within-method deciles; these descriptive bins contain all 15,807 observations. (B) Split-conformal interval widths are reported in log significant-gene burden units. (C) An interval covers a target only when every available state is covered. Coverage is 95.15% across 6,105 targets and 97.88%, 95.69% and 94.54% across the 802, 904 and 4,399 targets with one, two and three measured states. Displayed intervals are descriptive 95% Wilson target-binomial intervals. The dotted line is 95% nominal coverage. Calibration uses targets separate from fitting and test targets, assuming exchangeability; conditional coverage is not guaranteed. These intervals quantify predictive residual spread, not cis measurement error or causal uncertainty. (D) Outside-support flags use the frozen training 1st and 99th percentiles of model covariates; all flagged observations are retained. A timing-only simulation pilot permitted 23 repetitions below the required 40, so no known-truth production comparisons were run. Apparent real-data coverage does not resolve that validation gap.',list(zip(COLORS,['Ridge','Historical boosting','Calibrated boosting'])))
-
-    fig,axes=setup();performance=load('analyses/score_benchmark/results/held_state_performance.csv');diff=load('analyses/score_benchmark/results/paired_method_differences.csv')
-    for panel,metric,label in [(0,'log_burden','Held-state log burden'),(1,'ridge_adjusted_burden','Held-state adjusted burden (SD)')]:
-        p=performance.loc[performance.metric.eq(metric)]
-        for h,(state,color) in enumerate(zip(STATES,COLORS)):
-            d=p.loc[p.held_state.eq(state)].set_index('method').reindex(METHODS)
-            y=np.arange(6)+(h-1)*.18
-            axes[panel].errorbar(d.estimate,y,xerr=[d.estimate-d.ci_low,d.ci_high-d.estimate],fmt='o',ms=3,color=color,capsize=1.5)
-        axes[panel].set(yticks=np.arange(6),yticklabels=LABELS,xlabel=label,ylim=(5.5,-.5));panel_data(3,'AB'[panel],p)
-    title(axes[0],'A','Held-state burden');title(axes[1],'B','Held-state adjusted burden')
-    d=diff.loc[diff.metric.eq('ridge_adjusted_burden')].set_index('method').reindex(METHODS)
-    axes[2].errorbar(d.improvement,np.arange(6),xerr=[d.improvement-d.ci_low,d.ci_high-d.improvement],fmt='o',ms=4,color='#404040',capsize=2)
-    axes[2].axvline(0,c='.6',lw=.8);axes[2].axvline(.1,c='.65',ls=':',lw=.8)
-    axes[2].set(yticks=np.arange(6),yticklabels=LABELS,xlabel='Improvement over ridge (SD)',xlim=(-.14,.12),ylim=(5.5,-.5));title(axes[2],'C','Paired method differences');panel_data(3,'C',d.reset_index())
-    axes[3].barh(np.arange(6),1-d.fraction_selected_different_from_ridge,color='#75808A',height=.55)
-    axes[3].set(yticks=np.arange(6),yticklabels=LABELS,xlabel='Selected-target overlap with ridge',xlim=(0,1),ylim=(5.5,-.5));title(axes[3],'D','Selection agreement');panel_data(3,'D',d.reset_index())
-    save(fig,3,'Figure 3. Comparative prioritisation in 4,399 complete-state targets. For each held state, 440 targets are selected by their mean within-state score percentile in the other two states. (A) Held-state raw log burden. (B) Separately cross-fitted ridge residual divided by its held-state standard deviation. This reference defines an adjusted diagnostic outcome rather than latent biological truth. (C) Ridge-selected minus method-selected adjusted burden averaged over the three states. Positive values favor the labelled method; the dotted line marks the frozen 0.10-SD practical margin. (D) Mean selected-target overlap with ridge. All intervals use 2,000 paired target bootstraps, recomputing ranks and selections within each sample while retaining frozen predictions. Neither boosted score improved this task. The state is withheld from target selection, not from nuisance-model training on other targets. Candidate comparisons remain exploratory because the simulation gate was unmet. Matched-covariate permutation tests did not establish additional information (corrected P = 0.5784, 0.5874 and 0.5784).',list(zip(COLORS,STATE_LABELS)))
-
-    fig,axes=setup();f=load('analyses/negative_transfer/results/all_target_diagnostics.parquet');strata=load('analyses/negative_transfer/results/stratum_effects.csv');influence=load('analyses/negative_transfer/results/target_influence.csv');cal=load('analyses/negative_transfer/results/calibration.csv')
-    y=f.log1p_differentially_expressed_genes
-    for column,color in [('frozen_cd4_transfer',COLORS[0]),('without_vector',COLORS[1])]:
-        axes[0].scatter(y,f[column],s=8,alpha=.3,c=color,lw=0)
-    limits=[min(y.min(),f.frozen_cd4_transfer.min(),f.without_vector.min()),max(y.max(),f.frozen_cd4_transfer.max(),f.without_vector.max())]
-    axes[0].plot([y.min(),y.max()],[y.min(),y.max()],c='.6',ls=':',lw=.7);axes[0].set(xlabel='Observed RPE1 log burden',ylabel='Target-held-out prediction',xlim=(y.min()-.3,y.max()+.3),ylim=(limits[0]-.5,limits[1]+.5));title(axes[0],'A','Full and reduced predictions');panel_data(4,'A',f)
-    values=np.sort(f.squared_error_improvement)
-    axes[1].plot(values,np.arange(1,len(values)+1)/len(values),color='#0072B2');axes[1].axvline(0,c='.6',lw=.8);axes[1].set_xscale('symlog',linthresh=.2)
-    axes[1].set_xticks([-10,-1,0,1,10,100],labels=['-10','-1','0','1','10','100']);axes[1].minorticks_off()
-    axes[1].set(xlabel='Squared-error improvement',ylabel='Cumulative target fraction');title(axes[1],'B','Benefit across every target');panel_data(4,'B',f[['target_gene','squared_error_improvement']])
-    d=strata.loc[strata.stratum_variable.eq('cis_quartile')].sort_values('quartile')
-    labels=['Unavailable' if q==0 else f'Quartile {int(q)}' for q in d.quartile]
-    axes[2].errorbar(d.mse_improvement,np.arange(len(d)),xerr=[d.mse_improvement-d.ci_low,d.ci_high-d.mse_improvement],fmt='o',c='#D55E00',capsize=2)
-    axes[2].axvline(0,c='.6',lw=.8);axes[2].set(yticks=np.arange(len(d)),yticklabels=labels,xlabel='Mean squared-error improvement',ylim=(len(d)-.5,-.5));title(axes[2],'C','Cis-strength strata');panel_data(4,'C',d)
-    axes[3].hist(influence.leave_one_target_r2_improvement,bins=30,color='#009E73',alpha=.8)
-    axes[3].axvline(0,c='.6',lw=.8);axes[3].set(xlabel='Leave-one-target R² improvement',ylabel='Omitted targets');title(axes[3],'D','Target influence');panel_data(4,'D',influence)
-    save(fig,4,'Figure 4. Negative transfer from the CD4 vector feature block in the inspected RPE1 benchmark. All panels reuse frozen predictions for 490 targets without refitting. (A) Predictions from the full model and its vector ablation. (B) Positive paired squared-error differences favor removing vectors; 252 targets improve and 238 worsen. (C) Fixed cis-strength quartiles and the 42 targets with unavailable cis covariates. Bars are paired target-bootstrap 95% intervals within each stratum. (D) Leave-one-target R² improvements remain positive (0.0462-0.1267), although effect size is sensitive to individual targets. Overall R² increases from 0.0714 to 0.1909, difference 0.1196 (95% interval 0.0150-0.2936). This is development evidence with target-held-out external readout fitting, not zero-shot prediction or untouched confirmation. The analysis identifies predictive negative transfer and does not establish its biological cause.',[(COLORS[0],'Full model'),(COLORS[1],'Without vectors')])
-
-    fig,axes=setup();pairs=load('analyses/vectors/results/context_rerouting_pairs.parquet');comp=load('analyses/vectors/results/composition_sensitivity_summary.csv')
-    valid=pairs.loc[pairs.pair_evaluable & pairs.module_js_divergence.notna() & pairs.absolute_log2_gain_ratio.notna()]
-    axes[0].scatter(valid.absolute_log2_gain_ratio,valid.module_js_divergence,s=3,color='#0072B2',alpha=.15,lw=0)
-    axes[0].set(xlabel=r'Absolute $\log_{2}$ response-gain ratio',ylabel='Module Jensen-Shannon divergence');title(axes[0],'A','Magnitude and composition');panel_data(5,'A',valid)
-    counts=pairs.groupby(['left_state','right_state']).pair_evaluable.agg(['sum','size']).reindex([('Rest','Stim8hr'),('Rest','Stim48hr'),('Stim8hr','Stim48hr')]).reset_index()
-    x=np.arange(len(counts));axes[1].bar(x,counts['sum'],color='#0072B2',width=.55);axes[1].bar(x,counts['size']-counts['sum'],bottom=counts['sum'],color='#D0D0D0',width=.55)
-    axes[1].set(xticks=x,xticklabels=['Rest to\n8 h','Rest to\n48 h','8 to\n48 h'],ylabel='Matched target-state pairs');title(axes[1],'B','Composition denominator');panel_data(5,'B',counts)
-    d=comp.iloc[1:]
-    axes[2].errorbar(d.observed_minus_null_median,np.arange(3),xerr=[d.observed_minus_null_median-d.cluster_bootstrap_ci_low,d.cluster_bootstrap_ci_high-d.observed_minus_null_median],fmt='o',color='#009E73',capsize=2)
-    axes[2].axvline(0,c='.6',lw=.8);axes[2].set(yticks=np.arange(3),yticklabels=['Rest to 8 h','Rest to 48 h','8 to 48 h'],xlabel='Aitchison distance minus cross-target null',xlim=(-.45,.03),ylim=(2.5,-.5));title(axes[2],'C','Matched-target identity');panel_data(5,'C',d)
-    v=valid.response_cosine.dropna().to_numpy()
-    axes[3].hist(v,bins=40,color='#0072B2',alpha=.75);axes[3].axvline(0,c='.6',ls=':',lw=.8);axes[3].set(xlabel='Signed response-vector cosine',ylabel='Evaluable matched pairs');title(axes[3],'D','Signed programme similarity');panel_data(5,'D',valid[['target_contrast','left_state','right_state','response_cosine']])
-    save(fig,5,'Figure 5. Programme composition and evidential limits. (A) All evaluable matched pairs show magnitude change and module divergence as distinct descriptive measurements. (B) Of 14,101 candidate state pairs, 8,168 have evaluable nonzero response programmes; gray segments retain the unavailable denominator. (C) Frozen Aitchison sensitivity contrasts compare matched targets with magnitude-matched cross-target permutations. Negative values mean that the same target retains more similar programme composition than the cross-target null. Bars are existing clustered-bootstrap 95% intervals; every upper-tail enrichment test has q = 1. (D) Signed cosine uses the same eligible pairs and preserves negative similarities. The matrix contains significance-filtered coefficients scaled by cis magnitude, rather than unfiltered transcriptomes. Module energy discards sign. None of these panels tests state changes against replicate-level measurement noise, and they do not establish causal rerouting.',[('#0072B2','Evaluable response'),('#D0D0D0','Unavailable composition')])
-    (DATA/'source_manifest.json').write_text(json.dumps(SOURCES,indent=2)+'\n')
-    print('Exported five source-linked figures in PNG, PDF and SVG.')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figures", nargs="*", type=int, metavar="N", help="Figure numbers 1-5")
+    args = parser.parse_args()
+    plots = {1: response, 2: calibration, 3: prioritisation, 4: negative_transfer, 5: composition}
+    selected = args.figures or sorted(plots)
+    if not set(selected) <= set(plots):
+        parser.error("Select figures 1-5")
+    g.style()
+    for n in dict.fromkeys(selected):
+        plots[n]()
+        print(f"Exported Figure {n}.", flush=True)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     main()

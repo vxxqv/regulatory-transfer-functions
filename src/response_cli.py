@@ -157,7 +157,7 @@ def report_base(frame, meta, csv, metadata):
             'states': sorted(frame.state.unique()), 'excluded_rows': 0,
             'unknown_tested_gene_count_rows': int(frame.tested_gene_count.isna().sum()),
             'dependencies': versions(), 'python': platform.python_version(),
-            'calibrated_candidate_status': 'experimental; known-truth production gate not passed',
+            'calibrated_candidate_status': 'experimental; no overall selection advantage over ridge',
             'measurement_uncertainty': 'unavailable from summary input',
             'zero_is_observed_zero': True}
 

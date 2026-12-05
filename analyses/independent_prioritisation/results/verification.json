@@ -1,0 +1,10 @@
+{
+  "independently_verified_selection_flags": 3618,
+  "conditions": 3,
+  "targets": 201,
+  "methods": 6,
+  "fold_isolation": true,
+  "bootstrap_quantiles_verified": true,
+  "matched_permutation_statistics_verified": true,
+  "all_libraries_match_source_umi_count": true
+}
