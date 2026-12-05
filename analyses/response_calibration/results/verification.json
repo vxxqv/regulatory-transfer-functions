@@ -1,0 +1,24 @@
+{
+  "historical_hash_columns": [
+    "path",
+    "sha256",
+    "bytes"
+  ],
+  "historical_result_files_unchanged": 71,
+  "all_six_method_rows_verified": 94842,
+  "coverage_numerator": 5809,
+  "coverage_denominator": 6105,
+  "independent_rpe1_r2_improvement": 0.11958056938921723,
+  "missing_covariate_targets_retained": 42,
+  "efficacy_solver_independently_verified": true,
+  "expanded_resample_review": {
+    "replicates": [
+      0,
+      17,
+      1999
+    ],
+    "maximum_difference": 2e-15,
+    "scope": "independent expanded target samples versus weighted selection before the isolated efficacy correction; unchanged comparator arrays verified"
+  },
+  "simulation_production": "not_run_resource_gate_failed"
+}

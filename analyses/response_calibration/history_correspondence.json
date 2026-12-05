@@ -1,0 +1,6 @@
+{
+  "original_local_freeze_head": "bd85523",
+  "published_baseline": "52324183f6a228b6e168f288b2e3946761ec07ef",
+  "baseline_tree": "8f5b58937cc7891aa58ffb4a14145daaba6b78f0",
+  "scope": "The local freeze and published baseline have identical tracked content. Their commit identities differ because the published history had already undergone timestamp redaction. New revision commits are based on the existing published history; published commits are not rewritten. The original freeze record is retained."
+}

@@ -30,3 +30,7 @@ jobs:
           tests/test_disease_model_uncertainty.py
           tests/test_strengthening_synthesis.py
           tests/test_bibliography.py
+          tests/test_response_scoring.py
+          tests/test_response_cli.py
+          tests/test_response_revision.py
+          tests/test_response_figures.py

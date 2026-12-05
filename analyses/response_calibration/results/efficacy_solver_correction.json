@@ -1,0 +1,12 @@
+{
+  "reason": "Independent review detected rank-deficient alpha-zero solver; dropping one reference-state column and using SVD gives the intended full-rank least-squares estimand. SVD alone failed verification and was not accepted. No model or threshold selection changed.",
+  "date": "2026-12-05",
+  "maximum_prediction_correction": 0.01873820218267075,
+  "independent_least_squares_maximum_error": 1.1546319456101628e-14,
+  "other_prediction_and_bootstrap_arrays_unchanged": true,
+  "unsuccessful_svd_only_verification_error": 0.01873820218267408,
+  "historical_models_refit": false,
+  "corrected_model_fits": 10,
+  "simulation_production_still_unrun": true,
+  "updated_code_sha256": "fce4568ac250cd9bcfb61c627f82d40c5eed0a09af9bf0f9b4267a1f9962032e"
+}

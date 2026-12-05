@@ -1,0 +1,18 @@
+{
+  "code_hashes": {
+    "analyses/response_simulation/run_simulation.py": "7f9238e702510a3e1ac32e68771d8628ed83a25de994bcd79ef5d326b485560e",
+    "src/models/response_scoring.py": "0a651b2202900846963d49d3f853808c3fc46aacbe33dd201f26d71534345f46",
+    "config/response_scoring.yaml": "0d0899577334b586d8f4c40ca51593cf667fbb7fbf21d650f36efc1845aff9b8"
+  },
+  "pilot_seconds": [
+    2.6135870999423787,
+    2.4903022999642417
+  ],
+  "replicates": 23,
+  "scenarios": 24,
+  "status": "resource_gate_failed",
+  "model_comparisons_inspected": false,
+  "seed": 202612051,
+  "maximum_binomial_mcse": 0.10425720702853739,
+  "mcse_at_probability_005": 0.04544466295731928
+}

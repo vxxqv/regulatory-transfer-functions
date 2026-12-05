@@ -1,0 +1,8 @@
+{
+  "protocol_date": "2026-12-05",
+  "config_sha256": "0d0899577334b586d8f4c40ca51593cf667fbb7fbf21d650f36efc1845aff9b8",
+  "historical_head": "bd85523",
+  "status": "frozen_before_new_comparative_outcomes",
+  "source_sha256": "4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f",
+  "external_outcomes_opened": false
+}

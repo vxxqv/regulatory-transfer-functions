@@ -1,0 +1,72 @@
+[
+  {
+    "path": "analyses/primary/results/transfer_phenotypes.parquet",
+    "sha256": "4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f",
+    "hash_normalization": "binary"
+  },
+  {
+    "path": "analyses/response_calibration/results/all_method_scores.parquet",
+    "sha256": "e14439b1678fd4bb112b18e1425ad4492654f4ae79a6fdf030ee7d59e9d5f27c",
+    "hash_normalization": "binary"
+  },
+  {
+    "path": "analyses/response_calibration/results/prediction_metrics.csv",
+    "sha256": "1809ee0fdde3c8f9424c3863787a1b5a31fefaba8e45b2d8b00f93ef28d86a08",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/primary/results/transfer_stability_summary.csv",
+    "sha256": "a8ceb6f09021e52ac92b18279228650292a2fc77bc5bc50c93d0ca583e80bebd",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/response_calibration/results/calibration_bins.csv",
+    "sha256": "20fe8c7614664259e570f76488c321e3cdf6e54375d1281e0c706faa0988a75b",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/response_calibration/results/coverage_diagnostics.csv",
+    "sha256": "e9f18f0e42a74bdb47559d29cdd00c9ed7e05adc8d11474779e9b0b44e6c7f6a",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/score_benchmark/results/held_state_performance.csv",
+    "sha256": "7864097d1879eb8ed0856680dfa8a5f3bea217fdf36111ec242f191b30393012",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/score_benchmark/results/paired_method_differences.csv",
+    "sha256": "e83fa7cbe6671e4389f8ecd1a426ad9d88dfa6701ba53cb9acdbfa0127280179",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/negative_transfer/results/all_target_diagnostics.parquet",
+    "sha256": "2dd0033b8c10d6fd32b982b6b4b404056be40921f3a91464b6cc46adf467dbe6",
+    "hash_normalization": "binary"
+  },
+  {
+    "path": "analyses/negative_transfer/results/stratum_effects.csv",
+    "sha256": "57f5fb626268cf6bdcd82a55249fb7a67e238cda73c007a0889dc0f511026db0",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/negative_transfer/results/target_influence.csv",
+    "sha256": "eaf2d8a90ea17fe5229117227a968444aa3346fdcd94b97c220fbc7700343fdf",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/negative_transfer/results/calibration.csv",
+    "sha256": "4220d157df79f90bbaf69b759fb69bc08f70cfbe26da2e39acd709cd278da6c9",
+    "hash_normalization": "lf_utf8"
+  },
+  {
+    "path": "analyses/vectors/results/context_rerouting_pairs.parquet",
+    "sha256": "b3845ac971b20991a0be5635d00d56c2593b67c746a8c9c517adc9c16e58c745",
+    "hash_normalization": "binary"
+  },
+  {
+    "path": "analyses/vectors/results/composition_sensitivity_summary.csv",
+    "sha256": "c3c9444037804cd592b71a694181ddb8051afff30772b8a973c83cb4424ecc00",
+    "hash_normalization": "lf_utf8"
+  }
+]

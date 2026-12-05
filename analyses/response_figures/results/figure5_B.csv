@@ -1,0 +1,4 @@
+left_state,right_state,sum,size
+Rest,Stim8hr,2671,4635
+Rest,Stim48hr,2647,4633
+Stim8hr,Stim48hr,2850,4833

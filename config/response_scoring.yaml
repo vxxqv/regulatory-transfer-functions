@@ -1,0 +1,85 @@
+version: 1
+protocol_date: 2026-12-05
+status: frozen_before_new_comparative_outcomes
+source: analyses/primary/results/transfer_phenotypes.parquet
+source_sha256: 4327ea47df56278e92a60c8e4a26c41f5ff2d8f4e4786108e23e8998d0f97b3f
+seed: 20261205
+states: [Rest, Stim8hr, Stim48hr]
+methods: [raw, state, efficacy, ridge, historical_hgb, calibrated_hgb]
+real_folds: 10
+simulation_folds: 5
+selection_fraction: 0.10
+primary_comparator: ridge
+primary_candidate: calibrated_hgb
+ridge_alphas: [0.1, 1.0, 10.0, 100.0]
+ridge_inner_folds: 3
+boosting:
+  learning_rate: 0.05
+  max_iter: 250
+  max_leaf_nodes: 15
+  l2_regularization: 1.0
+calibration:
+  target_fraction: 0.25
+  confidence: 0.95
+  interval: split_conformal_maximum_absolute_log_burden_residual_per_target
+  standardisation: held_out_calibration_residual_standard_deviation_by_state
+  support_quantiles: [0.01, 0.99]
+  minimum_calibration_targets: 20
+  uncertain_score: outside_training_support_or_unseen_state_or_insufficient_calibration
+  biological_measurement_interval: unavailable
+simulation:
+  targets: 160
+  states: 3
+  gene_count: 320
+  severities: [baseline, stress]
+  families: [null_observability, latent_response, signal_confounding, nonlinear_nuisance, sparse_heteroscedastic, state_change, composition_change, guide_error, missing_universe, covariate_shift, influential_targets, adverse_detection]
+  detection_families: [composition_change, missing_universe, adverse_detection]
+  pilot_replicates: 1
+  pilot_families: [latent_response, adverse_detection]
+  pilot_seed: 73105
+  production_seed: 202612051
+  minimum_replicates: 40
+  maximum_replicates: 200
+  production_budget_seconds: 1800
+  production_rule: floor(budget_seconds / (24 * pilot_median_seconds_per_dataset * 1.25)); clipped to maximum; stop if below minimum
+  primary_metric: fraction_of_selected_rows_outside_true_state_specific_bottom_decile
+  primary_effect: comparator_error_minus_candidate_error
+  practical_margin: 0.05
+  margin_interpretation: one_additional_correct_target_per_twenty_prioritised
+  uncertainty: paired_simulation_realisation_bootstrap
+  null_truth: no_rank_truth_when_latent_response_is_constant
+real_comparison:
+  scope: state_withheld_from_target_selection_not_unseen_state_model_prediction
+  selection: mean_within_state_score_percentile_in_two_states
+  evaluation: held_state_log_burden_and_separately_cross_fitted_ridge_residual
+  primary_effect: ridge_selected_adjusted_burden_minus_candidate_selected_adjusted_burden
+  practical_margin: 0.10
+  margin_units: held_state_ridge_residual_standard_deviation
+  fixed_score_bootstrap: 2000
+  reselect_each_bootstrap: true
+  measurement_variance: unavailable
+  matched_permutations: 1000
+  match_variables: training_state_mean_cis_strength_and_expression_quintiles
+inference:
+  alpha: 0.05
+  exploratory_correction: benjamini_hochberg_within_declared_metric_family
+  coprimary_correction: holm_two_core_comparisons
+  interval: percentile_95
+  independent_unit_simulation: generated_dataset
+  independent_unit_real: perturbed_target
+  maximum_post_failure_amendments: 1
+  stop_on_inadequate_precision: report_unresolved
+external:
+  prior_gates: config/independent_confirmation.yaml
+  inspected_datasets: [CD4, K562, RPE1, Th1_Th2_eight_target, BEELINE]
+  metadata_candidate_cap: 10
+  download_cap_gib: 5
+  working_storage_cap_gib: 20
+  bypass_existing_integrity_gate: false
+negative_transfer:
+  predictions: analyses/external_benchmark/results/all_eligible_target_predictions.parquet
+  refit: false
+  paired_bootstrap: 2000
+  strata: response_degree_quartile_and_cis_strength_quartile_where_available
+  target_influence: leave_one_target_delta_r2
+  outcomes: [paired_squared_error, r2, calibration_slope, mean_error]

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-05",
+  "metadata_rules_sha256": "d2e7b94a0c4be09f21b65eb090ae16ddc586a545f5324eea7e23b6deef27d149",
+  "old_manifest_unchanged": true,
+  "independent_studies": 1,
+  "contexts": 2,
+  "outcome_arrays_opened": false,
+  "models_fitted": 0,
+  "candidates": [
+    {
+      "candidate_id": "PIE_Nadig_hepg2_20261022",
+      "accession": "GSE264667",
+      "context": "hepg2",
+      "role": "metadata_only_candidate",
+      "previous_outcome_inspection": false,
+      "new_outcome_inspection": false,
+      "provider_url": "https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential/resolve/5119439699a8a02b0f6ebe593cf0dd373891bd37/de/hepg2.parquet",
+      "provider_sha256": "e7aa41777c2edb717983203802179bf8eca3760696259a0365b9f04ab94d7b89",
+      "local_sha256": "e7aa41777c2edb717983203802179bf8eca3760696259a0365b9f04ab94d7b89",
+      "bytes": 270954797,
+      "columns_read": [
+        "target",
+        "feature",
+        "target_ncells",
+        "ref_ncells"
+      ],
+      "schema_columns": [
+        "target",
+        "feature",
+        "target_mean",
+        "ref_mean",
+        "target_ncells",
+        "ref_ncells",
+        "log2_fold_change",
+        "p_value",
+        "Ueffect",
+        "p_adj"
+      ],
+      "targets": 1253,
+      "mapped_targets_before_cell_filter": 278,
+      "eligible_targets": 130,
+      "eligible_targets_with_200_cells": 12,
+      "genes_in_full_table": 6642,
+      "minimum_genes_eligible": 6642,
+      "minimum_control_cells": 4976,
+      "target_metadata_sha256": "7e56dff7bc5828ebd6d1f836edd08ca461525a0b3708e4bd21f64275beeb78db",
+      "mapping_sha256": "32bf6fe5ce3fa2fa563635334865604686708f6a588fd9bd19898bec16e6d0c9",
+      "non_targeting_controls": "provider_readme_non_targeting_reference",
+      "guide_resolved": false,
+      "donor_resolved": false,
+      "matched_activation_states": 1,
+      "licence": "no_dataset_licence_stated_in_pinned_provider_card",
+      "target_count_gate": true,
+      "gate_status": "unavailable_incompatible_response_definition",
+      "source_metadata": "https://huggingface.co/datasets/arcinstitute/PIE_replogle_nadig_essential/blob/5119439699a8a02b0f6ebe593cf0dd373891bd37/README.md",
+      "selection_rank": 1,
+      "selected": false
+    }
+  ],
+  "incomplete_acquisitions": [
+    {
+      "context": "jurkat",
+      "bytes_present": 201326592,
+      "provider_bytes": 322822645,
+      "verified": false,
+      "metadata_columns_opened": false,
+      "status": "acquisition_stopped_at_response_definition_gate"
+    }
+  ],
+  "response_definition_gate": {
+    "required": "Welch t test of log-normalized expression; BH below 0.05 and absolute mean difference above 0.10",
+    "released": "Mann-Whitney U test with CP10k normalization; no log-expression variance supplied",
+    "decision": "unavailable",
+    "reason": "Released summaries cannot reconstruct the required response definition and covariates exactly.",
+    "new_harmonized_protocol_required": true
+  },
+  "scope": "Technical portability only. Cell-line contexts are not independent primary T-cell state replication.",
+  "metadata_rules_sha256_lf": "d241b9816dbca9db26ec15d571fe2c74c430d73f30da4574054e0e35a930e6e7",
+  "metadata_rules_hash_scope": "raw hash at execution; LF text hash is portable across Git checkouts"
+}

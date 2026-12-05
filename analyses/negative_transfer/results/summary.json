@@ -1,0 +1,17 @@
+{
+  "targets": 490,
+  "full_r2": 0.07136436872399088,
+  "reduced_r2": 0.190944938113208,
+  "r2_improvement": 0.11958056938921713,
+  "ci_low": 0.014976729306538811,
+  "ci_high": 0.29357855027782226,
+  "leave_one_target_minimum_improvement": 0.04619852062601637,
+  "leave_one_target_maximum_improvement": 0.1266838346314363,
+  "targets_improved": 252,
+  "targets_worsened": 238,
+  "response_degree_error_association": 0.049914561811098004,
+  "status": "previously_inspected_development_evidence",
+  "model_fits": 0,
+  "feature_audit": "Source transfer features use CD4 only, alongside RPE1 cell count, control expression and on-target effect. Full-atlas CD4 representation is transductive with respect to target identity; the external readout is fitted within RPE1 target folds, not zero-shot.",
+  "interpretation": "Identifies predictive negative transfer from the vector block, not a causal biological explanation."
+}

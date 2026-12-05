@@ -1,0 +1,16 @@
+{
+  "rows": 15807,
+  "targets": 6105,
+  "target_simultaneous_coverage": 0.9515151515151515,
+  "coverage_target_bootstrap_low": 0.9462735462735463,
+  "coverage_target_bootstrap_high": 0.9565970515970516,
+  "nominal_coverage": 0.95,
+  "flagged_observations": 835,
+  "flagged_targets": 600,
+  "mean_interval_width": 6.123486937652599,
+  "seconds": 5.136241700034589,
+  "historical_models_refit": false,
+  "candidate_status": "experimental_simulation_resource_gate_failed",
+  "scope": "conditional fixed-model prediction intervals for log significant-gene burden; not cis measurement or mechanistic uncertainty",
+  "coverage_assumption": "exchangeable perturbed targets with the represented state pattern; no conditional or external coverage guarantee"
+}
